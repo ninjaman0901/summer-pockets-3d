@@ -1,0 +1,31 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=795
+PASS official grounded launch
+PASS 15 or 22 school yard
+PASS 22 starts within E range at normal eye
+LEG start at yard to door handle distance=0.65496826171875 drop=0.0 at=(-8.350006, 0.008102, 18.39606)
+PASS start at yard to door handle
+PASS physical closed gate and E interaction
+PASS actual gate swings open
+LEG leave the gate distance=1.45491027832031 drop=0.0 at=(-8.350006, 0.008102, 19.94206)
+PASS leave the gate
+LEG one continuous right bend distance=18.8221651799977 drop=4.05132484436035 at=(-19.34009, -4.043222, 31.18759)
+PASS one continuous right bend
+PASS outward first, then visitor right along pool
+LEG first doorway distance=2.41529677156359 drop=0.0228443145752 at=(-19.38474, -4.066067, 33.69353)
+PASS first doorway
+REAL_GATE_FIRST 21.2374619515613 drop=4.07416915893555
+PASS no uphill lip on gradual gate descent
+LEG second entrance distance=12.8904962269589 drop=0.92950439453125 at=(-26.3942, -4.995571, 34.88089)
+PASS second entrance
+LEG third entrance distance=14.1828872803599 drop=0.45772171020508 at=(-34.25589, -5.453293, 34.43269)
+PASS third entrance
+LEG round residential corner to middle street distance=31.0796230696142 drop=2.5035228729248 at=(-41.56026, -7.956816, 43.28067)
+PASS round residential corner to middle street
+LEG back through houses distance=30.3459798805416 drop=-3.33717155456543 at=(-24.09918, -4.619644, 31.16541)
+PASS back through houses
+LEG return uphill through same gate distance=25.8849862245843 drop=-4.62847709655762 at=(-8.350037, 0.008833, 17.44701)
+PASS return uphill through same gate
+PASS zero airborne frames and no artificial movement
+POOL_GRADE 17/17 steps=2153 distance=137.731313173659 max_move=0.09493079036474 airborne=0 reverse_step=0.00082206726074 photos=0

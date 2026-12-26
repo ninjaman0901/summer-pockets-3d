@@ -1,0 +1,35 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=916
+CANOPY_ROOTS rooted=4211 span_trimmed=112 clearance_reject=87 moved=6 retired_berth_rocks=19
+PASS wharf 840 rays; missed=0 steep=0 1.53m_max_grade=9.50% ends_max_dy=0.061 m
+PASS shopcut 1893 rays; missed=0 steep=0 1.53m_max_grade=12.56% ends_max_dy=0.132 m
+PASS jetty 30 rays; missed=0 steep=0 1.53m_max_grade=3.15% ends_max_dy=0.047 m
+PASS northbay 1059 rays; missed=0 steep=0 1.53m_max_grade=28.64% ends_max_dy=0.040 m
+PASS shore 408 rays; missed=0 steep=0 1.53m_max_grade=21.87% ends_max_dy=0.094 m
+PASS culvert 4371 rays; missed=0 steep=0 1.53m_max_grade=15.76% ends_max_dy=0.027 m
+PASS port 198 rays; missed=0 steep=0 1.53m_max_grade=3.90% ends_max_dy=0.057 m
+PASS pierout 369 rays; missed=0 steep=0 1.53m_max_grade=6.26% ends_max_dy=0.032 m
+PASS headland 318 rays; missed=0 steep=0 1.53m_max_grade=4.17% ends_max_dy=0.051 m
+PASS outlook 1581 rays; missed=0 steep=0 1.53m_max_grade=11.36% ends_max_dy=0.036 m
+PASS cliff 831 rays; missed=0 steep=0 1.53m_max_grade=4.26% ends_max_dy=0.029 m
+PASS grove 480 rays; missed=0 steep=0 1.53m_max_grade=11.61% ends_max_dy=0.014 m
+PASS cape_wood 192 rays; missed=0 steep=0 1.53m_max_grade=32.19% ends_max_dy=0.147 m
+PASS wharfwest 9921 rays; missed=0 steep=0 1.53m_max_grade=12.15% ends_max_dy=0.138 m
+PASS orchards 171 rays; missed=0 steep=0 1.53m_max_grade=27.11% ends_max_dy=0.026 m
+PASS fishing 75 rays; missed=0 steep=0 1.53m_max_grade=9.41% ends_max_dy=0.040 m
+PASS outercape 279 rays; missed=0 steep=0 1.53m_max_grade=19.18% ends_max_dy=0.031 m
+SUPPORT rays=23016 missed=0 steep=0 lateral_height_span=0.34383964538574 centre_err=0.08238697052002 max_1.53_grade=0.32187601503495 at (-96.65186, 5.720601, 289.3069)
+PASS shopcut run=false contact=true grounded=true return=true max_out=1.005m
+PASS shopcut run=true contact=true grounded=true return=true max_out=1.004m
+PASS northbay run=false contact=true grounded=true return=true max_out=1.020m
+PASS northbay run=true contact=true grounded=true return=true max_out=1.029m
+PASS culvert run=false contact=true grounded=true return=true max_out=0.945m
+PASS culvert run=true contact=true grounded=true return=true max_out=0.946m
+PASS pierout run=false contact=true grounded=true return=true max_out=0.907m
+PASS pierout run=true contact=true grounded=true return=true max_out=0.910m
+PASS outlook run=false contact=true grounded=true return=true max_out=1.029m
+PASS outlook run=true contact=true grounded=true return=true max_out=1.025m
+PASS wharfwest run=false contact=true grounded=true return=true max_out=1.055m
+PASS wharfwest run=true contact=true grounded=true return=true max_out=1.060m
+BOUNDARY 29/29 rail_dry_starts=12

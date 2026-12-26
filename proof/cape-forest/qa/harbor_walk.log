@@ -1,0 +1,16 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=916
+CANOPY_ROOTS rooted=4211 span_trimmed=112 clearance_reject=87 moved=6 retired_berth_rocks=19
+PASS default village-facing start
+PASS docking state
+PASS straight across bow and back
+PASS lamp walk, low wall and gantry view
+PASS grate and wall opening to mooring ledge
+PASS lawn to gangway
+PASS descend onto float
+PASS walk to small craft and outer end
+PASS under blue frame then up the ramp
+PASS through open corridor under waiting roof
+PASS no teleport or fall
+HARBOR WALK empty=false 11/11 frames=5083 meters=268.643530417234 airborne=0

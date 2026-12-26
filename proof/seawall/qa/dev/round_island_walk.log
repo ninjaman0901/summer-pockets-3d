@@ -1,0 +1,20 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PASS contract describes a long round-island loop, not a short local alias
+PASS contract separates designed ferry-to-ring and lighthouse road
+PASS ring geometrically closes back to the same junction
+PASS lighthouse route meets the ring at the documented B junction, not the port
+PASS lighthouse side road does not form a second designed ring junction
+PORT4_ROADSIDE_READY batches=795
+PASS production normal scene spawns visitor
+PASS signed lighthouse turn is actually instantiated by the B junction and labels both directions
+PASS ordinary start faces the axial stone stair from centered pier, actual (40.0, 1.994607, 5.0)
+PASS straight approach toward lighthouse is physically blocked at the dock, actual (36.511, 1.99594, 11.17906)
+PASS walk from dock straight upstairs and into round-island road
+RING forward visited both locations=true length_m=1971.4614381399 end=(-7.955861, 6.503097, 5.010408)
+PASS physically complete one clockwise lap, including Kato court and lighthouse spur out/back
+RING reverse visited both locations=true length_m=1971.25534677599 end=(-8.036132, 6.50739, 4.911927)
+PASS physically complete reverse lap to the same junction including Kato and lighthouse
+PASS return back to the pier over the same stair connector
+PASS all accepted walk routes are continuous movement without flight/teleport or meaningful fall
+SP_PORT4_RING 14/14 frames=58059 total_m=4044.87212047353 max_frame_m=0.09328731894493 max_unsupported=0

@@ -1,0 +1,23 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=878
+PASS standard port and camera
+PASS visible meshes in MountainTrail
+PASS visible meshes in MountainGrove
+PASS port to upper junction (47.7m) at (-7.834689, 6.508715, 5.000799) expected (-8.0, 6.5, 5.0)
+PASS ring to ForestPass (198.4m) at (-150.0537, 4.649272, 69.00649) expected (-150.0, 4.65, 69.0)
+PASS ForestPass to the new uphill fork (78.7m) at (-205.4712, 14.26309, 103.203) expected (-205.656, 14.3, 103.284)
+PASS from the foot to wooded terrace (28.0m) at (-193.5623, 16.83152, 128.4951) expected (-193.463, 16.84563, 128.6546)
+PASS first rock bank (43.8m) at (-156.8133, 26.7195, 143.7109) expected (-156.6167, 26.75923, 143.6724)
+PASS first switchback (40.0m) at (-120.2018, 35.25673, 138.4478) expected (-120.1901, 35.28198, 138.2834)
+PASS upper traverse and switchback (41.9m) at (-153.6385, 41.93148, 122.6336) expected (-153.6176, 41.95395, 122.4587)
+PASS open ridge (38.8m) at (-118.1381, 45.9363, 116.3612) expected (-117.9366, 45.94579, 116.3345)
+PASS hilltop tree (12.9m) at (-105.1959, 46.00094, 115.0291) expected (-105.0, 46.0, 115.0)
+PASS down both hairpins (205.6m) at (-205.5866, 14.27602, 103.2858) expected (-205.656, 14.27998, 103.284)
+PASS other half of existing ForestPass (107.7m) at (-276.9244, 4.099747, 70.01906) expected (-277.0, 4.1, 70.0)
+PASS return via school road (325.4m) at (-8.047011, 6.504431, 4.946363) expected (-8.0, 6.5, 5.0)
+PASS ordinary return to pier (47.8m) at (39.83792, 1.995908, 4.999999) expected (40.0, 2.0, 5.0)
+PASS finished on the original pier
+PASS real crest height and uninterrupted ascent
+PASS no flight, major discontinuity, water or reset
+MOUNTAIN_TOUR 19/19 legs=13 ticks=16765 horizontal_m=1218.59485989937 gain_from_ring=41.3516697883606 gain_from_trailhead=31.7378511428833 summit=46.0009422302246 flight=0 longest_air=0 max_step=0.09532036632299 max_dy=0.04430246353149 max_y=46.0025215148926

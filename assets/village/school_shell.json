@@ -1,0 +1,163 @@
+{
+  "axes": "school local metres, +Z goes to gate, west half X < 0. Dimensions are authored.",
+  "origin": [
+    -297.0,
+    26.4,
+    -146.0
+  ],
+  "yaw": 180.0,
+  "gate": [
+    -8.35,
+    0.0,
+    20.0
+  ],
+  "gate_handle_radius_x": 3.18,
+  "gate_hinge_span": 5.676,
+  "gate_leaf_length": 2.799,
+  "pool_water": [
+    [
+      -41.75,
+      0.022,
+      13.0
+    ],
+    [
+      -16.75,
+      0.022,
+      23.08
+    ]
+  ],
+  "pool_gate": [
+    -14.18,
+    0.16,
+    8.635
+  ],
+  "fence_vault": [
+    [
+      -13.18,
+      0.0,
+      17.4
+    ],
+    [
+      -15.36,
+      0.16,
+      17.4
+    ]
+  ],
+  "hut_climb": [
+    [
+      -37.477,
+      0.16,
+      8.35
+    ],
+    [
+      -39.087,
+      2.84,
+      8.35
+    ]
+  ],
+  "hut_span": [
+    -39.087,
+    2.84,
+    6.6
+  ],
+  "blue_climb": [
+    [
+      -23.475,
+      3.09,
+      1.481
+    ],
+    [
+      -23.12,
+      7.247,
+      -0.63
+    ]
+  ],
+  "bridge_spine": [
+    [
+      -20.6416,
+      6.884,
+      -10.5
+    ],
+    [
+      -9.39,
+      6.884,
+      -10.5
+    ]
+  ],
+  "gable_climb": [
+    [
+      -10.42,
+      6.884,
+      -10.5
+    ],
+    [
+      -8.58,
+      7.414,
+      -10.5
+    ]
+  ],
+  "attic_entry": [
+    [
+      3.584,
+      8.035,
+      -9.16
+    ],
+    [
+      5.427,
+      8.03,
+      -9.16
+    ]
+  ],
+  "attic_crawl_y": 8.877,
+  "floor": {
+    "x": [
+      5.06,
+      12.26
+    ],
+    "z": [
+      -15.34,
+      -3.34
+    ],
+    "height": 8.03,
+    "outer_peak": 12.54
+  },
+  "dormers": [
+    [
+      4.426,
+      -9.16
+    ],
+    [
+      4.426,
+      -5.57
+    ],
+    [
+      12.894,
+      -9.16
+    ],
+    [
+      12.894,
+      -5.57
+    ]
+  ],
+  "attic_outlook": [
+    4.82,
+    9.483,
+    -5.67
+  ],
+  "attic_eye": [
+    4.533,
+    11.133,
+    -5.657
+  ],
+  "entry_sash_nodes": [
+    "EntrySashTimber",
+    "EntrySashGlass"
+  ],
+  "entry_sash_hi": 10.121,
+  "attic_sash_nodes": [
+    "SchoolSashTimber",
+    "SchoolSashGlass"
+  ],
+  "attic_sash_throw_y": 1.394,
+  "attic_sash_hi": 11.342
+}

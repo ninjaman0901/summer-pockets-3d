@@ -1,0 +1,69 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=916
+CANOPY_ROOTS rooted=4211 span_trimmed=112 clearance_reject=87 moved=6 retired_berth_rocks=19
+FOOTPRINT IslandRingRoad n=12108 old_hint_miss=0 lateral=0.82
+FOOTPRINT HeadlandFootpath n=4233 old_hint_miss=0 lateral=0.82
+FOOTPRINT PortRingConnector n=78 old_hint_miss=0 lateral=0.82
+HINT port/row0 (0.333333, 6.13, 0.12842)
+HINT port/row0 (0.0, 6.138, 0.12842)
+FOOTPRINT port/row0 n=357 old_hint_miss=37 lateral=0.72158
+FOOTPRINT port/row1 n=294 old_hint_miss=0 lateral=0.72158
+FOOTPRINT port/row2 n=234 old_hint_miss=0 lateral=0.72158
+FOOTPRINT port/gangway n=72 old_hint_miss=0 lateral=0.662
+FOOTPRINT port/slips n=411 old_hint_miss=0 lateral=0.662
+FOOTPRINT port/behind n=378 old_hint_miss=0 lateral=0.78116
+FOOTPRINT port/east_yard n=66 old_hint_miss=0 lateral=0.76792
+FOOTPRINT CountryRoad n=3306 old_hint_miss=0 lateral=0.82
+FOOTPRINT HarborRoad n=2604 old_hint_miss=0 lateral=0.82
+FOOTPRINT SchoolRoad n=3513 old_hint_miss=0 lateral=0.82
+FOOTPRINT ValleyRoad n=2604 old_hint_miss=0 lateral=0.82
+FOOTPRINT BeachRoad n=2793 old_hint_miss=0 lateral=0.82
+FOOTPRINT WestRoad n=3567 old_hint_miss=0 lateral=0.82
+FOOTPRINT VillageStreet n=1101 old_hint_miss=0 lateral=0.82
+FOOTPRINT MarketStreet n=750 old_hint_miss=0 lateral=0.82
+FOOTPRINT SchoolLane n=1884 old_hint_miss=0 lateral=0.82
+FOOTPRINT CapeRoad n=4053 old_hint_miss=0 lateral=0.82
+FOOTPRINT ReservoirWalk n=2163 old_hint_miss=0 lateral=0.82
+FOOTPRINT BeachWalk n=99 old_hint_miss=0 lateral=0.82
+FOOTPRINT JettyLane n=1011 old_hint_miss=0 lateral=0.82
+HINT ForestPass (-274.0266, 5.181, 75.22745)
+HINT ForestPass (-274.1162, 5.137, 75.00245)
+FOOTPRINT ForestPass n=2082 old_hint_miss=25 lateral=0.82
+FOOTPRINT FishingLane n=570 old_hint_miss=0 lateral=0.82
+FOOTPRINT ShrineSteps n=1245 old_hint_miss=0 lateral=0.6951
+FOOTPRINT LanternBeach n=153 old_hint_miss=0 lateral=0.6951
+FOOTPRINT ShrineDescent n=627 old_hint_miss=0 lateral=0.6951
+FOOTPRINT coast/wharf n=1119 old_hint_miss=0 lateral=0.82
+FOOTPRINT coast/shopcut n=2838 old_hint_miss=0 lateral=0.82
+FOOTPRINT coast/jetty n=39 old_hint_miss=0 lateral=0.82
+FOOTPRINT coast/northbay n=1587 old_hint_miss=0 lateral=0.82
+FOOTPRINT coast/shore n=540 old_hint_miss=0 lateral=0.82
+FOOTPRINT coast/culvert n=6555 old_hint_miss=0 lateral=0.82
+FOOTPRINT coast/port n=264 old_hint_miss=0 lateral=0.82
+FOOTPRINT coast/pierout n=552 old_hint_miss=0 lateral=0.82
+FOOTPRINT coast/headland n=423 old_hint_miss=0 lateral=0.82
+FOOTPRINT coast/outlook n=2370 old_hint_miss=0 lateral=0.82
+FOOTPRINT coast/cliff n=1107 old_hint_miss=0 lateral=0.82
+FOOTPRINT coast/grove n=639 old_hint_miss=0 lateral=0.82
+FOOTPRINT coast/cape_wood n=255 old_hint_miss=0 lateral=0.82
+FOOTPRINT coast/wharfwest n=14880 old_hint_miss=0 lateral=0.82
+FOOTPRINT coast/orchards n=255 old_hint_miss=0 lateral=0.76792
+FOOTPRINT coast/fishing n=111 old_hint_miss=0 lateral=0.76792
+FOOTPRINT coast/outercape n=417 old_hint_miss=0 lateral=0.76792
+FOOTPRINT village/west n=783 old_hint_miss=0 lateral=0.82
+FOOTPRINT village/ridge n=975 old_hint_miss=0 lateral=0.82
+FOOTPRINT village/east n=786 old_hint_miss=0 lateral=0.82
+FOOTPRINT village/alley n=147 old_hint_miss=0 lateral=0.82
+FOOTPRINT village/down n=735 old_hint_miss=0 lateral=0.82
+FOOTPRINT village/waterfront n=819 old_hint_miss=0 lateral=0.82
+FOOTPRINT village/entry n=717 old_hint_miss=0 lateral=0.82
+FOOTPRINT village/ramp n=255 old_hint_miss=0 lateral=0.82
+FOOTPRINT school n=3396 old_hint_miss=0 lateral=0.82
+FOOTPRINT mountain n=2454 old_hint_miss=0 lateral=0.82
+PASS 17 wall backs at five transverse offsets / 11 depths; rays=935 missed=0 peak_fit=0.0214
+PASS original short turn rail, keeper, lip and tree framework kept
+PASS live rooted trees=4211 unseated=0
+PASS old hint heights recovered on imported surfaces=62/62
+PASS full-width trunk and revetment physical intrusions=0
+FOREST_FIT 5/5 roads=55 probes=97374 legacy_height_misses=62 resolved=62 bodies=0 triangle_batches=1655 old=false

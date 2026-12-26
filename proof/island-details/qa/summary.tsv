@@ -1,0 +1,30 @@
+case	exit	wall_seconds	last_report
+fork	0	6	VILLAGE_QA 9/9 steps=1028 horizontal_m=50.0535378735512 largest_frame_m=0.05501441285014 max_air=0 flight_frames=0 min_y=21.5860538482666 waypoints=26 max_waypoint_y_error=0.05463409423828
+shop	0	9	VILLAGE_QA 23/23 steps=4775 horizontal_m=263.896529707126 largest_frame_m=0.09555258601904 max_air=0 flight_frames=0 min_y=1.43613600730896 waypoints=85 max_waypoint_y_error=0.07354068756104
+ascent	0	7	ASCENT 32/32 walk=109.801357239485 climbs=45.4799693027162 maximum tick=0.06848335266113 air on ordinary walks=0
+attic	0	8	WINDOW_QA 25/25 walked=7.7963365027681 assisted metres=4.36886493908241 max_tick=0.05422076582909 sash_delta=1.27999997138977 photos=0
+seal	0	8	SEAL_QA 9/9
+gate	0	9	POOL_GRADE 17/17 steps=2153 distance=137.731313173659 max_move=0.09493079036474 airborne=0 reverse_step=0.00082206726074 photos=0
+profile	0	6	PROFILE CHECKS 16/16 samples=1510 wrong_surface=0
+stations	0	6	EQUAL_STATIONS 4/4 n=700 unexpected=0
+homes	0	9	POOL_GRADE 30/30 steps=2819 distance=200.332176919095 max_move=0.0935313552618 airborne=0 reverse_step=0.0 photos=0
+schoolwalk	0	10	POOL_GRADE 6/6 steps=3759 distance=319.311462828889 max_move=0.09357772022486 airborne=0 reverse_step=0.0 photos=0
+atlas	0	6	ATLAS_22 readout=318.570338748395 G=318.570251464844 old spur=0 M toggle and floor=true
+seawall	0	8	VILLAGE_QA 11/11 steps=4543 horizontal_m=236.538253927603 largest_frame_m=0.0541449598968 max_air=0 flight_frames=0 min_y=1.43613600730896 waypoints=32 max_waypoint_y_error=0.08650851249695
+hamlet	0	7	VILLAGE_QA 13/13 steps=5386 horizontal_m=349.890618992969 largest_frame_m=0.09171545505524 max_air=0 flight_frames=0 min_y=1.43613600730896 waypoints=32 max_waypoint_y_error=0.1078599691391
+lane	0	22	VILLAGE_QA 49/49 steps=43901 horizontal_m=3239.69598714309 largest_frame_m=0.09359864145517 max_air=0 flight_frames=0 min_y=1.43611145019531 waypoints=1054 max_waypoint_y_error=0.12448787689209
+berth	0	9	HARBOR WALK empty=false 11/11 frames=5083 meters=268.643510820344 airborne=0
+empty	0	7	HARBOR WALK empty=true 10/10 frames=4371 meters=231.164159283973 airborne=0
+cape	0	12	CAPE_WALK 17/17 frames=14830 m=1151.33817260899 largest stride=0.09452597796917 unsupported=0
+controls	0	7	CAPE_CONTROLS 11/11 headless
+hillside	0	9	MARKET STREET 67/67 travelled=255.918537269346 max jump=0.0901053994894 unsupported=0
+mountain	0	16	MOUNTAIN_TOUR 19/19 legs=13 ticks=16765 horizontal_m=1218.59485989937 gain_from_ring=41.3516697883606 gain_from_trailhead=31.7378511428833 summit=46.0009422302246 flight=0 longest_air=0 max_step=0.09532036632299 max_dy=0.04430246353149 max_y=46
+outer	0	15	WEST_SOUTH_TOUR 26/26 legs=21 ticks=21273 metres=1694.40003199497 flight=0 longest_air=0 max_step=0.09607558697462 max_dy=0.04430246353149 min_y=1.45032501220703
+south	0	7	SHORE_EDGE 22/22 steps=2847 distance=186.106104084291 max_step=0.096959464252 max_air=0
+fishing	0	7	SHELL 8/8
+shelf	0	7	OUTER_SHELF 28/28 steps=4418 distance=284.772891230881 max_step=0.09404496848583 max_air=0
+naruse	0	7	NARUSE COURT 25/25 travelled=101.427218506346 max_m=0.09437900036573 unsupported=0
+grove	0	7	MOUNTAIN_GROVE 25/25
+landing	0	7	MOUNTAIN_LANDING 7/7 hidden=96 max_gap_m=11.7286853790283
+surface	0	39	MOUNTAIN_SURFACE 28/28 total_m=3129.08045935538 hike_ticks=37764 flight=0 long_air=0 max_step=0.09170754998922 max_dy=0.0351676940918 top=46.0024833679199
+ring	0	25	SP_PORT4_RING 14/14 frames=58055 total_m=4044.79828959797 max_frame_m=0.09345664083958 max_unsupported=0

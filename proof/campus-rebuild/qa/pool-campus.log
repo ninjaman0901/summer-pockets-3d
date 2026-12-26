@@ -1,0 +1,40 @@
+Guard start 12:46:08 68250
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=878
+PASS school water only: shader in use
+PASS 25 m basin with inset water
+PASS foliage separate from masonry
+No landing: /root/SummerIsland/Landmarks/B03_School/SchoolPoolNoLanding
+No landing: /root/SummerIsland/Landmarks/B03_School/LadderRail
+No landing: /root/SummerIsland/Landmarks/B03_School/OutlookSill
+No landing: /root/SummerIsland/Landmarks/B03_School/AtticDesk/DeskBody
+No landing: /root/SummerIsland/Landmarks/NaruseCourt/ExteriorOnly
+No landing: /root/SummerIsland/Landmarks/OuterShelf/CapeRock
+No landing: /root/SummerIsland/Landmarks/OuterShelf/ShelterWall
+PASS no extra restriction on reservoir, coast, village or new sites
+PASS no F landing on water or overhanging handrails
+PASS graded GateRoad below same pool-lap XZ
+APRON_ACTIVE_GRADE (-10.80005, -1.923586, 28.60001)
+PASS known height of approved slope at this approach
+PASS start on last span of school lane
+PASS open the outer school gate before pool lap
+After school gate, court, ramp and pool gate (-15.2851, 0.160757, 12.1825)
+PASS school gate, court, ramp and pool gate
+After turn toward water (-18.43179, 0.160757, 12.1985)
+PASS turn toward water
+PASS stand on dry raised apron
+PASS edge reliably stops walking at water
+Above swimming pool (-18.43179, 2.071377, 18.5237)
+PASS fly over water within ordinary drop range
+PASS F restores previous dry deck rather than standing on water
+After both sides and both ends (-15.38254, 0.160938, 12.50162)
+PASS both sides and both ends
+After reverse at running speed (-15.3454, 0.160938, 12.33839)
+PASS reverse at running speed
+After walk out both gates (-8.357483, -0.401917, 22.4153)
+PASS walk out both gates
+PASS return to road
+PASS physical ground contact
+B03_POOL 20/20 walking metres 252.525684667984 maximum airborne ticks 0
+Cooling holds 5 end 70500

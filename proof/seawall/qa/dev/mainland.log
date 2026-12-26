@@ -1,0 +1,14 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=795
+PASS lane details do not invent new blockers
+PASS present: LaneRunoff
+PASS LaneRunoff surface samples=3288 misses=0 clearance 0.0210–0.0975m
+PASS present: EntryStones
+PASS EntryStones surface samples=174 misses=0 clearance 0.0403–0.1051m
+PASS stone aprons meet all 9 door sills
+PASS present: GrateIron
+PASS GrateIron surface samples=96 misses=0 clearance 0.0907–0.1051m
+PASS present: HillWires
+PASS lowest overhead service y=6.245
+MAINLAND 10/10

@@ -1,0 +1,12 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=795
+PASS door open
+SECTION mid [metres, drop] [[0.0, 0.0], [1.0, 0.081], [2.0, 0.316], [3.0, 0.565], [4.0, 0.815], [5.0, 1.063], [6.0, 1.298], [7.0, 1.498], [8.0, 1.673], [9.0, 1.837], [10.0, 2.009], [11.0, 2.206], [12.0, 2.434], [13.0, 2.667], [14.0, 2.904], [15.0, 3.144], [16.0, 3.386], [17.0, 3.628], [18.0, 3.866], [19.0, 4.067], [20.0, 4.072], [21.0, 4.078], [21.593, 4.088]]
+SECTION mid max rise=0.0 max step=0.01245880126953 grade=0.24917602539063 n=433
+PASS no reverse, shelf or concealed drop in mid
+SECTION near wall [metres, drop] [[0.0, 0.0], [1.0, 0.126], [2.0, 0.496], [3.0, 0.928], [4.0, 1.367], [5.0, 1.777], [6.0, 2.11], [7.0, 2.44], [8.0, 2.732], [9.0, 3.002], [10.0, 3.253], [11.0, 3.488], [12.0, 3.731], [13.0, 3.952], [13.271, 4.006]]
+SECTION near wall max rise=0.0 max step=0.02251815795898 grade=0.45036315917969 n=267
+PASS no reverse, shelf or concealed drop in near wall
+PASS no surrogate ground in either section
+EQUAL_STATIONS 4/4 n=700 unexpected=0

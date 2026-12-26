@@ -1,0 +1,18 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+OpenGL API 4.6 (Core Profile) Mesa 26.3.2-arch3.3 - Compatibility - Using Device: AMD - AMD Radeon Graphics (radeonsi, renoir, ACO, DRM 3.64, 7.3.9-1-cachyos)
+
+PORT4_ROADSIDE_READY batches=878
+PASS 23 startup, no view override
+PASS grounded player lens 23-table
+PHOTO 23-table school feet (8.35199, 7.420057, -5.740005) eye (8.35199, 9.070059, -5.740005) FOV 17.7000007629395
+PASS live render 23-table
+PASS ordinary standing eye after taking a step
+PASS grounded player lens standing
+PHOTO standing school feet (8.774872, 7.420057, -5.488663) eye (8.774872, 9.070059, -5.488663) FOV 65.0
+PASS live render standing
+PASS full view of loft from entry side
+PASS grounded player lens loft
+PHOTO loft school feet (8.201935, 7.420057, -6.818451) eye (8.201935, 9.070059, -6.818451) FOV 65.0
+PASS live render loft
+PASS grounded between photos
+TABLE_CAMERA 10/10

@@ -1,0 +1,25 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=916
+CANOPY_ROOTS rooted=4211 span_trimmed=112 clearance_reject=87 moved=6 retired_berth_rocks=19
+PASS shipping quay spawn
+PASS quay_finish met=67.538 frames=763 airborne=0 err=0.064 actual=(-587.3291, 1.487233, -338.7995)
+PASS wharfwest met=1420.191 frames=15799 airborne=0 err=0.092 actual=(-112.7149, 3.11539, 298.5253)
+PASS cape_wood met=25.616 frames=301 airborne=0 err=0.079 actual=(-96.52181, 6.494915, 282.448)
+PASS grove met=64.599 frames=731 airborne=0 err=0.031 actual=(-53.20416, 4.430192, 241.9495)
+PASS cliff met=112.578 frames=1263 airborne=0 err=0.074 actual=(0.278038, 3.735915, 164.7685)
+PASS outlook met=225.515 frames=2521 airborne=0 err=0.054 actual=(98.04908, 2.716419, 63.8335)
+PASS headland met=42.827 frames=488 airborne=0 err=0.120 actual=(78.4196, 2.754581, 46.59082)
+PASS pierout met=51.622 frames=587 airborne=0 err=0.050 actual=(40.12058, 2.050126, 14.80227)
+PASS port met=25.640 frames=300 airborne=0 err=0.071 actual=(28.50653, 2.030243, -2.898873)
+PASS culvert met=625.019 frames=6968 airborne=0 err=0.066 actual=(-105.7958, 1.426356, -228.3927)
+PASS shore met=53.869 frames=615 airborne=0 err=0.075 actual=(-153.6197, 2.367792, -226.0777)
+PASS northbay met=151.114 frames=1697 airborne=0 err=0.081 actual=(-250.8142, 2.317405, -290.2213)
+PASS jetty met=3.654 frames=53 airborne=0 err=0.078 actual=(-254.1972, 2.316517, -291.5387)
+PASS shopcut met=270.302 frames=3018 airborne=0 err=0.081 actual=(-474.2097, 2.164077, -337.1453)
+PASS quay_depart met=47.375 frames=550 airborne=0 err=0.060 actual=(-519.7401, 1.43691, -338.6647)
+SEAWALL_AUDIT reverse=true distance_m=3187.46014689119 closure_m=0.06012547388673 frames=35654 flight=0 air=0 largest_tick=0.09546745568514 peak_tick_grade=0.62886318219405 y_min=1.08774566650391 y_max=6.63755369186401 +m=36.5969214439392 -m=36.59614777565
+PASS actual closed circuit, all coast interfaces reached
+PASS flight and position discontinuity check
+PASS ground support and dry minimum
+VILLAGE_QA 19/19 steps=35654 horizontal_m=3187.46014689119 largest_frame_m=0.09546745568514 max_air=0 flight_frames=0 min_y=1.08774566650391 waypoints=1959 max_waypoint_y_error=0.07570862770081

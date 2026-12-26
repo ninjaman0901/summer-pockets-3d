@@ -1,0 +1,10 @@
+AUTHORED ASSETS unchanged: 73 changed: ['B03_School.glb', 'LaneUpper.glb', 'LittleShop.glb']
+PRESERVED pool paving, mesh fence, both sash batches and safety sill
+LINK 2730 supported walk-sheet samples, Y 4.2377..4.6520 m
+REAR LINK B03Plaster low corners 276 Y -0.03400000184774399
+REAR LINK HillsideLimits-colonly low corners 144 Y -0.03400000184774399
+PRESERVED footprint, signs, machines and all collisions except one refitted post (24 vertices)
+LINES both broken ends gone, two true veranda returns and three roadway connections meet
+PRESERVED alley collision footprint; lowered only the one left wall by 0.462 m
+BOWERS 108 actual individual plant transforms confined to upper alley and village rail
+DETAIL_GEOMETRY_OK

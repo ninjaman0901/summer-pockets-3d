@@ -1,0 +1,38 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=878
+PASS within gate handle range, no movement yet
+PASS normal E interaction and rotation
+PROFILE offset=-0.9 length=17.5587397888303 elevation change=-4.05283355712891 min/max fall=0.00039849186157/0.26563567380476 uphill_step=0.0
+PASS continuously down on offset -0.9
+PROFILE offset=-0.45 length=18.2604189403355 elevation change=-4.06387138366699 min/max fall=0.00039849186157/0.25517979048232 uphill_step=0.0
+PASS continuously down on offset -0.45
+PROFILE offset=0.0 length=18.9620955809951 elevation change=-4.06693267822266 min/max fall=0.00039849186157/0.24917299955297 uphill_step=0.0
+PASS continuously down on offset 0.0
+PROFILE offset=0.45 length=19.6637721136212 elevation change=-4.06779098510742 min/max fall=0.00039849186157/0.2490612147583 uphill_step=0.0
+PASS continuously down on offset 0.45
+PROFILE offset=0.9 length=20.3654518462718 elevation change=-4.0694522857666 min/max fall=0.00039849186157/0.2490612147583 uphill_step=0.0
+PASS continuously down on offset 0.9
+FIRST HOME gate=0.00800132751465 road=-4.07963371276855 doorstep=-3.963 ridge=0.126 eye above ridge=1.53200132751465
+PASS first house outside ground is lower, roof is below a standing gate eye
+HOUSE 1 ground=-4.07963371276855 gate drop=4.0876350402832 roof=0.126
+PASS actual threshold on grade 1
+HOUSE 2 ground=-5.02239799499512 gate drop=5.03039932250977 roof=-0.715
+PASS actual threshold on grade 2
+HOUSE 3 ground=-5.4999942779541 gate drop=5.50799560546875 roof=-1.097
+PASS actual threshold on grade 3
+HOUSE 6 ground=-6.28886222839355 gate drop=6.2968635559082 roof=-1.801
+PASS actual threshold on grade 6
+HOUSE 9 ground=-7.98460578918457 gate drop=7.99260711669922 roof=-3.62
+PASS actual threshold on grade 9
+HOUSE 12 ground=-8.29949569702148 gate drop=8.30749702453613 roof=-4.039
+PASS actual threshold on grade 12
+HOUSE 14 ground=-9.99411392211914 gate drop=10.0021152496338 roof=-5.358
+PASS actual threshold on grade 14
+WALL perceived height at (-13.75, 25.72) 2.24371379089355
+WALL perceived height at (-17.2, 29.15) 3.65063136291504
+WALL perceived height at (-24.03, 29.37) 4.71431582641602
+WALL perceived height at (-33.17, 29.44) 5.3504986114502
+WALL perceived height at (-41.72, 29.54) 5.9457020111084
+PASS only the true surface under all five tracks
+PROFILE CHECKS 16/16 samples=1510 wrong_surface=0

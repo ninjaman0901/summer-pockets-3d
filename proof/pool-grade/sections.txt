@@ -1,0 +1,35 @@
+SECTION mid [metres, drop] [[0.0, 0.0], [1.0, 0.081], [2.0, 0.316], [3.0, 0.565], [4.0, 0.815], [5.0, 1.063], [6.0, 1.298], [7.0, 1.498], [8.0, 1.673], [9.0, 1.837], [10.0, 2.009], [11.0, 2.206], [12.0, 2.434], [13.0, 2.667], [14.0, 2.904], [15.0, 3.144], [16.0, 3.386], [17.0, 3.628], [18.0, 3.866], [19.0, 4.067], [20.0, 4.072], [21.0, 4.078], [21.593, 4.088]]
+SECTION mid max rise=0.0 max step=0.01245880126953 grade=0.24917602539063 n=433
+SECTION near wall [metres, drop] [[0.0, 0.0], [1.0, 0.126], [2.0, 0.496], [3.0, 0.928], [4.0, 1.367], [5.0, 1.777], [6.0, 2.11], [7.0, 2.44], [8.0, 2.732], [9.0, 3.002], [10.0, 3.253], [11.0, 3.488], [12.0, 3.731], [13.0, 3.952], [13.271, 4.006]]
+SECTION near wall max rise=0.0 max step=0.02251815795898 grade=0.45036315917969 n=267
+EQUAL_STATIONS 4/4 n=700 unexpected=0
+ROAD_COVERAGE woods=2200 retired throat=247 invalid=0 pool=3360 margin=0.75000882148743 vertices=87830
+POOL_SEAL 1133 stations; cross-rays=2266 largest_delta=0.01387405395508 smallest_embed=1.28839091261772 lowest_wall=0.14959567260742 failures=0
+TRUE GRADE 0.2491111475361 reverse=0.0 drop=4.0876350402832
+SEAL_QA 9/9
+ATLAS_22 readout=318.570338748395 G=318.570251464844 old spur=0 M toggle and floor=true
+PHOTO 22_inside feet (-8.350006, 0.008102, 17.64999) eye (-8.350006, 1.658102, 17.64999) yaw 187.125 pitch -12.9
+PHOTO 07_gate_out feet (-8.350006, 0.008102, 19.94206) eye (-8.350006, 1.658102, 19.94206) yaw 189.4 pitch -13.8
+PHOTO 08_first_door_return feet (-19.38474, -4.066067, 33.69353) eye (-19.38474, -2.416067, 33.69353) yaw 65.5 pitch 11.65
+REAL_GATE_FIRST 21.2373722949997 drop=4.07416915893555
+POOL_GRADE 20/20 steps=2174 distance=137.73224640172 max_move=0.09492491930723 airborne=0 reverse_step=0.00082206726074 photos=3
+PHOTO 20_from_turn feet (-11.26501, -2.078775, 29.46806) eye (-11.26501, -0.428776, 29.46806) yaw -96.85 pitch -9.6
+PHOTO 01_pool_report feet (-9.134216, -1.874056, 31.8667) eye (-9.134216, -0.224056, 31.8667) yaw -49.4 pitch -4.22
+PHOTO 01b_toe feet (-9.134216, -1.874056, 31.8667) eye (-9.134216, -0.224056, 31.8667) yaw -51.3 pitch -14.7
+PHOTO 02_forest_report feet (-14.00311, -2.78548, 31.81886) eye (-14.00311, -1.135481, 31.81886) yaw 64.23 pitch -3.68
+PHOTO 02b_footing feet (-14.00311, -2.78548, 31.81886) eye (-14.00311, -1.135481, 31.81886) yaw 59.75 pitch -14.36
+PHOTO 02c_gate_trees feet (-14.00311, -2.78548, 31.81886) eye (-14.00311, -1.135481, 31.81886) yaw 57.25 pitch 8.84
+PHOTO 03_wall_and_houses feet (-19.35745, -4.046972, 31.29926) eye (-19.35745, -2.396973, 31.29926) yaw -94.0 pitch -5.6
+PHOTO 04_chamfer_return feet (-19.35745, -4.046972, 31.29926) eye (-19.35745, -2.396973, 31.29926) yaw 63.0 pitch 6.95
+PHOTO 05_long_wall feet (-31.61801, -5.138702, 31.27069) eye (-31.61801, -3.488703, 31.27069) yaw 76.0 pitch 6.8
+PHOTO 06_village feet (-31.61801, -5.138702, 31.27069) eye (-31.61801, -3.488703, 31.27069) yaw -108.0 pitch -8.1
+POOL_GRADE 17/17 steps=596 distance=25.4256918057799 max_move=0.05363259464502 airborne=0 reverse_step=0.0 photos=10
+DOORFRONTS 14/14
+POOL_GRADE 30/30 steps=2819 distance=200.332176919095 max_move=0.0935313552618 airborne=0 reverse_step=0.0 photos=0
+POOL_GRADE 6/6 steps=3759 distance=319.311462828889 max_move=0.09357772022486 airborne=0 reverse_step=0.0 photos=0
+house footings 14 contacts 33656 min burial 0.17999 m
+top porch 14 contacts 33656 min burial 0.17814 m
+lower steps 15 contacts 36060 min burial 0.17927 m
+FOUNDATION TRUE CONTACT 103372 samples; pass
+ASCENT 32/32 walk=109.806008787826 climbs=45.457512570254 maximum tick=0.06848335266113 air on ordinary walks=0
+WINDOW_QA 25/25 walked=7.7963365027681 assisted metres=4.36886493908241 max_tick=0.05422076582909 sash_delta=1.27999997138977 photos=0

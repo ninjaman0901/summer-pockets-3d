@@ -1,0 +1,59 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=916
+CANOPY_ROOTS rooted=4211 span_trimmed=112 clearance_reject=87 moved=6 retired_berth_rocks=19
+PASS normal launch
+PASS live district C01_Headland
+PASS live district C02_Dam
+PASS live district B03_School
+PASS live district C06_Fields
+PASS live district C03_Seahouse
+PASS live district C04_Breakwater
+PASS pier to upper junction (47.7m) at (-7.834689, 6.508715, 5.000799) expected (-8.0, 6.5, 5.0)
+PASS first south bend (31.0m) at (-8.990342, 5.123992, 35.83419) expected (-9.0, 5.1, 36.0)
+PASS HarborRoad from ring (114.8m) at (103.5246, 2.640466, 52.43874) expected (103.577, 2.64, 52.496)
+PASS C01 lookout (29.8m) at (131.4535, 1.341883, 57.76427) expected (131.65, 1.17, 57.7)
+PASS C01 return to HarborRoad (29.5m) at (103.7704, 2.636998, 52.5084) expected (103.577, 2.64, 52.496)
+PASS HarborRoad leaves coast, back to ring (114.9m) at (-8.991852, 5.101935, 36.01051) expected (-9.0, 5.1, 36.0)
+PASS CountryRoad from harbour (142.8m) at (-148.9662, 5.370132, 22.57411) expected (-148.927, 5.37, 22.595)
+PASS C06 north access (20.1m) at (-149.0, 4.80084, 42.80611) expected (-149.0, 4.8, 43.0)
+PASS C06 west farm lane (18.7m) at (-167.8247, 4.80084, 42.9973) expected (-168.0, 4.8, 43.0)
+PASS C06 east farm lane (37.6m) at (-130.1747, 4.80084, 42.99999) expected (-130.0, 4.8, 43.0)
+PASS C06 south farm lane (30.4m) at (-148.9977, 4.79585, 54.83775) expected (-149.0, 4.8, 55.0)
+PASS C06 lane between houses to ForestPass (16.5m) at (-149.8483, 4.647914, 68.85526) expected (-150.0, 4.65, 69.0)
+PASS ForestPass end to end from ring (186.8m) at (-276.9041, 4.100575, 70.17987) expected (-277.0, 4.1, 70.0)
+PASS ring east to B03 approach (316.9m) at (-342.5121, 4.089323, -188.7171) expected (-342.35, 4.092, -188.894)
+PASS B03 climb from ring (109.8m) at (-288.6425, 26.18282, -167.6723) expected (-288.65, 26.17138, -167.68)
+PASS B03 court and pool gate (52.6m) at (-281.7335, 26.56072, -158.1404) expected (-281.62, 26.56, -158.34)
+PASS B03 near edge (3.7m) at (-277.9487, 26.56072, -158.1867) expected (-277.77, 26.56, -158.19)
+PASS B03 splash guard reached (-277.9487, 26.55984, -158.674) (min z=-158.674)
+PASS B03 splash guard back (0.3m) at (-277.8427, 26.56081, -158.3653) expected (-277.77, 26.56, -158.19)
+PASS B03 full dry lap (82.1m) at (-281.6172, 26.56081, -158.5016) expected (-281.62, 26.56, -158.34)
+PASS B03 both gates (23.0m) at (-288.6425, 25.99836, -168.4143) expected (-288.65, 25.94221, -168.6)
+PASS B03 down to ring (110.6m) at (-342.3614, 4.092062, -188.8426) expected (-342.35, 4.092, -188.894)
+PASS ring west to ReservoirWalk (125.9m) at (-329.0711, 4.348959, -78.00844) expected (-329.0, 4.35, -78.0)
+PASS ReservoirWalk from ring (90.0m) at (-248.5435, 6.294505, -80.46126) expected (-248.601, 6.294, -80.504)
+PASS C02 Pond0 dam crest (21.4m) at (-247.0033, 6.650574, -101.8048) expected (-247.0, 6.65, -102.0)
+PASS C02 waterside safety rail reached (-247.0033, 6.650574, -103.3659) (min z=-103.366)
+PASS C02 waterside safety rail back (1.1m) at (-247.0006, 6.650901, -102.1934) expected (-247.0, 6.65, -102.0)
+PASS C02 crest west (13.7m) at (-260.8085, 6.650901, -102.0039) expected (-261.0, 6.65, -102.0)
+PASS C02 crest east (27.5m) at (-233.1857, 6.650901, -102.0) expected (-233.0, 6.65, -102.0)
+PASS C02 back to ReservoirWalk (35.0m) at (-248.5993, 6.293433, -80.71256) expected (-248.601, 6.294, -80.504)
+PASS ReservoirWalk to ValleyRoad (114.6m) at (-143.0124, 4.368817, -118.958) expected (-143.0, 4.35, -119.0)
+PASS ValleyRoad to north ring (53.6m) at (-151.9604, 3.900337, -172.0335) expected (-152.0, 3.9, -172.0)
+PASS west ring to beach (98.2m) at (-239.0181, 4.15079, -201.9547) expected (-239.0, 4.15, -202.0)
+PASS west approach of BeachRoad (124.4m) at (-114.9977, 2.700568, -205.9899) expected (-115.0, 2.7, -206.0)
+PASS BeachWalk (8.7m) at (-115.0, 1.161115, -214.8114) expected (-115.0, 1.05, -215.0)
+PASS C03 canopy (37.6m) at (-143.9887, 2.350833, -221.8814) expected (-144.0, 2.35, -221.72)
+PASS C03 exit (8.2m) at (-139.185, 2.2186, -227.0887) expected (-139.0, 2.18, -227.2)
+PASS C04 breakwater (51.8m) at (-111.0, 1.47696, -252.4117) expected (-111.0, 1.49, -252.34)
+PASS C04 cable reached (-111.0, 1.47696, -252.8447) (min z=-252.845)
+PASS C04 cable back (0.2m) at (-111.0, 1.477822, -252.5253) expected (-111.0, 1.49, -252.34)
+PASS C04 shore (29.6m) at (-114.8501, 1.371015, -224.1782) expected (-115.0, 1.48, -224.0)
+PASS back to BeachRoad (17.9m) at (-115.0, 2.701484, -205.9542) expected (-115.0, 2.7, -206.0)
+PASS east approach of BeachRoad (145.0m) at (-44.92725, 4.29651, -135.0541) expected (-45.0, 4.3, -135.0)
+PASS north ring to junction (190.7m) at (-7.940267, 6.504927, 4.990833) expected (-8.0, 6.5, 5.0)
+PASS upper junction back to pier (47.7m) at (39.83624, 1.995824, 5.000001) expected (40.0, 2.0, 5.0)
+PASS single input-driven circuit
+PASS no unexpected fall, position reset, or jump
+SP_P1_WALKABOUT_COAST 54/54 legs=42 frames=40137 total_m=2764.96903137211 max_step=0.0959323272109 no_ground=0

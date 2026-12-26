@@ -1,0 +1,41 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/island_direction_board.gd" id="1"]
+
+[node name="IslandRoadSigns" type="Node3D"]
+
+[node name="ArrivalRingJunction" type="Node3D" parent="."]
+position = Vector3(-4.6, 6.31, 7.49)
+rotation_degrees = Vector3(0, 125, 0)
+script = ExtResource("1")
+top_caption = "SEASIDE"
+top_arrow = 1
+bottom_caption = "TOWN HALL"
+bottom_arrow = -1
+top_uses_sea_blue = true
+
+[node name="SingleLighthouseFork" type="Node3D" parent="."]
+position = Vector3(-24, 4.1, 66.05)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("1")
+top_caption = "LIGHTHOUSE"
+top_arrow = -1
+top_double_faced = true
+
+[node name="WestBayLaneTurn" type="Node3D" parent="."]
+position = Vector3(-673.4, 4.734, -247.0)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("1")
+top_caption = "BAY LANE"
+top_arrow = 1
+top_double_faced = true
+top_uses_sea_blue = true
+
+[node name="EastBayLaneTurn" type="Node3D" parent="."]
+position = Vector3(-427.4, 4.17, -245.6)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("1")
+top_caption = "BAY LANE"
+top_arrow = 1
+top_double_faced = true
+top_uses_sea_blue = true

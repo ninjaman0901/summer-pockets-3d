@@ -1,0 +1,29 @@
+Guard start 13:00:13 68000
+school GLB 31 groups 143446 triangles
+collision groups: RoofWalk-colonly, SchoolPoolNoLanding-colonly, LadderRail-colonly, HillsideLimits-colonly, PoolFence-colonly, DormerSides-colonly, OutlookSill-colonly
+timber roof: no intrusive trunk or branches across the walking plane
+10 E anchors match 10
+86.40 square metres gross plan; six floor and two raised-platform contacts
+four real window openings; operable western leaves separated by 3.59 m
+entry and opposite foot bays: 136 vertical sections clear; timber and floor collision match
+no extra front bridge: 36 visual and collision lines
+rear corridor roof: 50 contact lines, max surface error 0.0
+route local -13.18 17.4 height 0.008
+route local -15.36 17.4 height 0.16
+route local -37.477 8.35 height 0.16
+route local -39.087 8.35 height 2.84
+route local -23.475 1.481 height 3.093
+route local -29.279 -9.989 height 9.5911
+route local -10.42 -10.5 height 6.884
+route local -8.58 -10.5 height 7.4157
+route local 3.584 -9.16 height 8.0328
+pool inset water under the raised shoulder: original 0.022 m
+changed or added in assets/scenes/source_blender: assets/village/B03_School.glb assets/village/campus_canopies.json assets/village/school_shell.json
+unchanged across collections 202 including 48 unchanged binary meshes. Includes table, quay, ship, shop, village, GateRoad, wall and C04.
+CAMPUS_MESH PASS
+Still-life model 8f334632e1f36b553a97931ef740f8097b65e68fec5829a71dd8651b367cc000
+Campus school mesh bd8765f826e4840d98b7aad20f080492a04106b9236de4cf4672a81e9e554bfc
+Narrow-phase triangle tests: 134
+Clear: 10 desk groups against 142930 original building/collision triangle boxes above the floor.
+Aisle: x 8.75 + radius 0.29; desktop starts at x 9.269, leaving 229 mm.
+Cooling holds 2 end 71375

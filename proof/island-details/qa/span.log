@@ -1,0 +1,82 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=878
+court to open middle bay end (-15.06042, 0.013292, 2.747208)
+PASS court to open middle bay
+under blue transom and old rear bridge end (-15.21991, 0.013292, -11.48972)
+PASS under blue transom and old rear bridge
+return under western bay and across three bays end (-11.38193, 0.008841, 17.19662)
+PASS return under western bay and across three bays
+court to fence end (-12.97284, 0.008841, 17.36902)
+PASS court to fence
+climb 0 nearest 0 at (-12.97284, 0.008841, 17.36902)
+climb landed (-15.35999, 0.160858, 17.39999) target (-15.36, 0.16, 17.4)
+PASS E ground contact 0
+tile apron to white hut end (-20.263, 0.160858, 8.527206)
+PASS tile apron to white hut
+climb 2 nearest 2 at (-20.263, 0.160858, 8.527206)
+climb landed (-18.92999, 2.640858, 8.350006) target (-18.93, 2.64, 8.35)
+PASS E ground contact 2
+flat roof to beams end (-17.53244, 2.75103, 0.343048)
+PASS flat roof to beams
+climb 4 nearest 4 at (-17.53244, 2.75103, 0.343048)
+climb landed (-17.45001, 4.300175, -1.259995) target (-17.45, 4.28, -1.26)
+PASS E ground contact 4
+outer front seam and its west end end (-19.62408, 4.451458, -4.340805)
+PASS outer front seam and its west end
+PASS rear slope actually supports feet
+both new slopes to the east and back end (-17.30231, 4.413998, -1.756577)
+PASS both new slopes to the east and back
+PASS front slope actually supports feet
+walk metal ridge end (-10.29681, 4.461817, -4.489105)
+PASS walk metal ridge
+climb 6 nearest 6 at (-10.29681, 4.461817, -4.489105)
+climb landed (-8.679993, 7.044893, -4.830002) target (-8.68, 6.99, -4.83)
+PASS E ground contact 6
+walk up tiled western ridge end (-6.116791, 8.518911, -8.134537)
+PASS walk up tiled western ridge
+PASS real grey ridge elevation
+ridge to pool-side left dormer end (6.27182, 7.91403, -6.716202)
+PASS ridge to pool-side left dormer
+climb 8 nearest 8 at (6.27182, 7.91403, -6.716202)
+climb landed (7.959991, 7.420858, -6.539993) target (7.96, 7.42, -6.54)
+PASS E ground contact 8
+PASS stand up after entering
+walk inside to adjacent window end (7.558838, 7.560507, -4.515076)
+PASS walk inside to adjacent window
+PASS reach separate sliding sash
+PASS physically open/close other sash true
+PASS physically open/close other sash false
+PASS physically open/close other sash true
+walk back to original raised sash end (8.161224, 7.420835, -6.457077)
+PASS walk back to original raised sash
+climb 9 nearest 9 at (8.161224, 7.420835, -6.457077)
+climb landed (6.440002, 7.831728, -6.539993) target (6.44, 7.801, -6.54)
+PASS E ground contact 9
+PASS stand up after leaving
+return to ridge end (-5.73761, 8.518133, -8.146942)
+PASS return to ridge
+return to wall ladder end (-8.657532, 7.123041, -4.998642)
+PASS return to wall ladder
+climb 7 nearest 7 at (-8.657532, 7.123041, -4.998642)
+climb landed (-10.23001, 4.461859, -4.649994) target (-10.23, 4.46, -4.65)
+PASS E ground contact 7
+back on blue roof end (-17.42291, 4.341366, -1.437088)
+PASS back on blue roof
+climb 5 nearest 5 at (-17.42291, 4.341366, -1.437088)
+climb landed (-17.45001, 2.765598, 0.180008) target (-17.45, 2.8, 0.18)
+PASS E ground contact 5
+shed to hut end (-18.92993, 2.640835, 8.182587)
+PASS shed to hut
+climb 3 nearest 3 at (-18.92993, 2.640835, 8.182587)
+climb landed (-20.26999, 0.160858, 8.350006) target (-20.27, 0.16, 8.35)
+PASS E ground contact 3
+hut to net end (-15.37274, 0.160858, 17.2337)
+PASS hut to net
+climb 1 nearest 1 at (-15.37274, 0.160858, 17.2337)
+climb landed (-13.17999, 0.008858, 17.39999) target (-13.18, 0.0, 17.4)
+PASS E ground contact 1
+exit to the campus gate end (-9.972382, 0.008858, 17.95558)
+PASS exit to the campus gate
+PASS full bidirectional climb, no hard jump
+ASCENT 39/39 walk=203.862987576984 climbs=45.4840603322373 maximum tick=0.06848335266113 air on ordinary walks=0

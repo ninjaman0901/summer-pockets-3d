@@ -1,0 +1,54 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=795
+PASS 16 starts facing the first E prompt
+climb 0 nearest 0 at (-12.28, 0.008102, 17.39999)
+climb landed (-15.35999, 0.160858, 17.39999) target (-15.36, 0.16, 17.4)
+PASS E ground contact 0
+guide →   绕过泳池短边   6 m at (-15.35999, 0.160858, 17.39999)
+guide ↑   绕过泳池短边   4 m at (-15.41415, 0.160858, 16.2126)
+guide ↑   绕过泳池短边   0 m at (-15.57666, 0.160858, 12.21632)
+guide ↑   沿池边去最左的白屋   19 m at (-17.85352, 0.160858, 11.88907)
+guide ↑   沿池边去最左的白屋   15 m at (-21.84979, 0.160858, 12.05043)
+guide ↑   沿池边去最左的白屋   11 m at (-25.84607, 0.160858, 12.21179)
+guide ↑   沿池边去最左的白屋   7 m at (-29.84235, 0.160858, 12.37315)
+arrived 2 metres=29.68059694767 E   ·   爬上白色设备屋 at (-37.26077, 0.160858, 9.360626)
+PASS compass alone to 2
+climb 2 nearest 2 at (-37.26077, 0.160858, 9.310776)
+climb landed (-39.08701, 2.840858, 8.349976) target (-39.087, 2.84, 8.35)
+PASS E ground contact 2
+guide ↑   过树间木棚到体育馆前檐   9 m at (-39.08701, 2.840858, 8.349976)
+guide ↗   过树间木棚到体育馆前檐   0 m at (-38.88989, 3.09259, -0.614075)
+guide ↑   沿白色平顶走向外梯   14 m at (-37.72256, 3.09259, -0.923737)
+guide ↑   沿白色平顶走向外梯   9 m at (-32.3942, 3.09259, -1.13887)
+guide ↖   沿白色平顶走向外梯   5 m at (-28.56833, 3.093943, -0.34404)
+arrived 4 metres=24.3069289326668 E   ·   沿外梯攀上体育馆 at (-24.3002, 3.093943, 1.064636)
+PASS compass alone to 4
+climb 4 nearest 4 at (-24.25034, 3.093943, 1.064636)
+climb landed (-23.12, 7.260023, -0.630005) target (-23.12, 7.247, -0.63)
+PASS E ground contact 4
+guide ↙   走上蓝灰屋脊，去体育馆后侧   11 m at (-23.12, 7.260023, -0.630005)
+guide ↑   走上蓝灰屋脊，去体育馆后侧   10 m at (-23.98929, 7.567228, -1.457199)
+guide ↖   走上蓝灰屋脊，去体育馆后侧   5 m at (-26.56174, 8.558653, -5.609238)
+guide ↑   沿后连廊到木校舍   14 m at (-24.6998, 8.250948, -10.63657)
+guide ↑   沿后连廊到木校舍   10 m at (-20.86774, 7.097601, -10.7903)
+guide ↗   沿后连廊到木校舍   1 m at (-11.66086, 6.773191, -10.97717)
+arrived 6 metres=30.0865612775087 E   ·   跨上校舍灰瓦 at (-11.43311, 6.806566, -10.84537)
+PASS compass alone to 6
+climb 6 nearest 6 at (-11.4158, 6.809431, -10.83401)
+climb landed (-8.579987, 7.445051, -10.5) target (-8.58, 7.414, -10.5)
+PASS E ground contact 6
+guide ↑   登上灰瓦屋脊   3 m at (-8.579987, 7.445051, -10.5)
+arrived 8 metres=12.4374716579914 E   ·   俯身翻窗进阁楼 at (2.979401, 8.21501, -8.827911)
+PASS compass alone to 8
+climb 8 nearest 8 at (3.029266, 8.21501, -8.827911)
+climb landed (5.427002, 8.030859, -9.160004) target (5.427, 8.03, -9.16)
+PASS E ground contact 8
+guide ↑   进入秘密基地 · 桌在左边柜前   3 m at (5.427002, 8.030859, -9.160004)
+guide ↑   进入秘密基地 · 桌在左边柜前   1 m at (6.614349, 8.030859, -9.213791)
+guide →   沿木箱旁的走道到隔壁窗   4 m at (7.946442, 8.030859, -9.267578)
+arrived 10 metres=8.78991347551346 E   ·   推窗看海 at (5.831879, 9.321699, -5.60257)
+PASS compass alone to 10
+PASS push adjacent sash
+PASS normal controls all the way to the bay
+HUD_GUIDE 13/13 ordinary_walk=105.677749097813 assisted=29.7523713232949 air=0

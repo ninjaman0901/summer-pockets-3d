@@ -1,0 +1,100 @@
+IslandRingRoad faces=103104 through=0 peak=-0.006668 location=[-10.703,7.607,13.000]
+HeadlandFootpath faces=36032 through=81 peak=0.097030 location=[-48.000,4.272,238.556]
+Refined HeadlandFootpath new points 86 plan area delta -0.000001702m²
+PortRingConnector faces=1664 through=0 peak=-0.015199 location=[-4.000,6.773,3.218]
+HarborLane0 faces=9920 through=15 peak=0.034418 location=[12.000,4.163,-0.272]
+Refined HarborLane0 new points 15 plan area delta 0.000000000m²
+HarborLane1 faces=7744 through=30 peak=0.037556 location=[5.567,5.511,10.433]
+Refined HarborLane1 new points 29 plan area delta 0.000000000m²
+HarborLane2 faces=6528 through=0 peak=-0.017900 location=[-11.201,7.500,-3.000]
+CountryRoad faces=28032 through=0 peak=-0.025641 location=[-14.815,5.179,33.630]
+HarborRoad faces=21632 through=0 peak=-0.016804 location=[-4.000,5.129,34.978]
+SchoolRoad faces=29376 through=0 peak=-0.037257 location=[-128.000,4.935,-40.984]
+ValleyRoad faces=21952 through=0 peak=-0.038472 location=[-109.020,4.894,17.000]
+BeachRoad faces=23616 through=0 peak=-0.005248 location=[-110.000,2.721,-208.274]
+WestRoad faces=30144 through=0 peak=-0.023706 location=[-389.003,3.274,-3.502]
+VillageStreet faces=9536 through=0 peak=-0.047766 location=[-397.324,3.680,43.324]
+MarketStreet faces=6400 through=0 peak=-0.045342 location=[-388.000,3.355,-1.898]
+SchoolLane faces=15744 through=0 peak=-0.051098 location=[-262.973,4.350,5.000]
+CapeRoad faces=34688 through=0 peak=-0.052453 location=[-338.985,4.236,-199.015]
+ReservoirWalk faces=17984 through=0 peak=-0.046125 location=[-324.000,4.605,-84.507]
+BeachWalk faces=960 through=0 peak=-0.016655 location=[-113.700,2.406,-208.000]
+JettyLane faces=8512 through=0 peak=-0.052490 location=[-241.801,4.226,-208.000]
+ForestPass faces=16960 through=2 peak=0.001175 location=[-190.337,13.213,108.337]
+Refined ForestPass new points 1 plan area delta 0.000000000m²
+FishingLane faces=4672 through=0 peak=-0.054887 location=[-402.012,3.222,-35.988]
+RIBBON_SURVEY strips=21 faces=435200 through_1mm=128
+IslandRingRoad faces=103104 through=0 peak=-0.006668 location=[-10.703,7.607,13.000]
+HeadlandFootpath faces=36198 through=0 peak=-0.002460 location=[-44.222,3.908,189.778]
+PortRingConnector faces=1664 through=0 peak=-0.015199 location=[-4.000,6.773,3.218]
+HarborLane0 faces=9949 through=0 peak=-0.012000 location=[12.000,4.210,-0.272]
+HarborLane1 faces=7800 through=0 peak=-0.005485 location=[19.966,2.481,9.966]
+HarborLane2 faces=6528 through=0 peak=-0.017900 location=[-11.201,7.500,-3.000]
+CountryRoad faces=28032 through=0 peak=-0.025641 location=[-14.815,5.179,33.630]
+HarborRoad faces=21632 through=0 peak=-0.016804 location=[-4.000,5.129,34.978]
+SchoolRoad faces=29376 through=0 peak=-0.037257 location=[-128.000,4.935,-40.984]
+ValleyRoad faces=21952 through=0 peak=-0.038472 location=[-109.020,4.894,17.000]
+BeachRoad faces=23616 through=0 peak=-0.005248 location=[-110.000,2.721,-208.274]
+WestRoad faces=30144 through=0 peak=-0.023706 location=[-389.003,3.274,-3.502]
+VillageStreet faces=9536 through=0 peak=-0.047766 location=[-397.324,3.680,43.324]
+MarketStreet faces=6400 through=0 peak=-0.045342 location=[-388.000,3.355,-1.898]
+SchoolLane faces=15744 through=0 peak=-0.051098 location=[-262.973,4.350,5.000]
+CapeRoad faces=34688 through=0 peak=-0.052453 location=[-338.985,4.236,-199.015]
+ReservoirWalk faces=17984 through=0 peak=-0.046125 location=[-324.000,4.605,-84.507]
+BeachWalk faces=960 through=0 peak=-0.016655 location=[-113.700,2.406,-208.000]
+JettyLane faces=8512 through=0 peak=-0.052490 location=[-241.801,4.226,-208.000]
+ForestPass faces=16962 through=0 peak=-0.001703 location=[-190.454,13.300,108.454]
+FishingLane faces=4672 through=0 peak=-0.054887 location=[-402.012,3.222,-35.988]
+RIBBON_SURVEY strips=21 faces=435453 through_1mm=0
+PASS two native cape links; no old seawall legs in live itinerary
+grove horizontal_m=64.677
+cape_wood horizontal_m=25.670
+PASS cape nature creates no colliders, rails, wall or road
+PASS Seawall.glb zero seawall or barrier vertices in cape exclusion (incl. hidden collision)
+PASS SeawallFinish.glb zero seawall or barrier vertices in cape exclusion (incl. hidden collision)
+PASS shopcut stations=316 lip/edge/inside max_gap_m=0.00000000
+PASS northbay stations=177 lip/edge/inside max_gap_m=0.00000000
+PASS culvert stations=729 lip/edge/inside max_gap_m=0.00000000
+PASS pierout stations=62 lip/edge/inside max_gap_m=0.00000000
+PASS outlook stations=264 lip/edge/inside max_gap_m=0.00000000
+PASS wharfwest stations=1654 lip/edge/inside max_gap_m=0.00000000
+PASS orchards stations=29 lip/edge/inside max_gap_m=0.00000000
+PASS fishing stations=13 lip/edge/inside max_gap_m=0.00000000
+PASS outercape stations=47 lip/edge/inside max_gap_m=0.00000000
+CONTINUITY 3291 sections / 6582 seams / 360002 source vertices incl. collision faces
+PASS berth apron uses the same physical and visual surfaces
+PASS native ground: 159 vertical adjustments within small-boat inlet and 72 within port courtyards; no cape changes
+PAD Tile (23, -2.9) low=-0.04576 high=0.00000 sill=0.00000
+PAD Fish (16, -2.9) low=-0.10302 high=0.04251 sill=0.06259
+PAD Tile (9, -2.9) low=-0.14905 high=0.08786 sill=0.10059
+PAD Cafe (16, 12.9) low=-0.04254 high=0.07861 sill=0.09073
+PAD Blue (9, 12.9) low=-0.06781 high=0.09247 sill=0.10583
+PAD Tile (2, 12.9) low=-0.03775 high=0.09268 sill=0.10601
+PAD Blue (-15.6, 8.25) low=-0.00000 high=0.07609 sill=0.08111
+PAD Grocery (-15.6, 1.25) low=0.00000 high=0.10750 sill=0.11459
+PAD Tile (-15.6, -5.75) low=-0.03650 high=0.05303 sill=0.05818
+PAD Blue (-7.9, -10.65) low=-0.00860 high=0.03160 sill=0.03321
+PAD EXTREMES foundation -0.14905...0.10750; window envelope 0.11459
+PAD PRIOR foundation max=1.06013; window envelope 1.21363
+PAD all original vertices retained; ring vertices and indices unchanged; nearest road half-plane -1.06059, uphill of fitted corner cut -0.487
+PAD OK: ten lots kept; the entire timber base top and sill envelopes clear the native terrain
+PASS 44 unchanged GLBs, edited=['LaneUpper.glb', 'LittleShop.glb', 'Seawall.glb', 'SeawallFinish.glb', 'ground.glb'], extra=['CapeForest.glb']
+PASS torii planter only (stone gate, homes and all other sets unchanged): {'VillageWalls': 576, 'HillsideLimits-colonly': 24, 'Gardens': 1254}
+PASS torii geometry: no face removal, same index buffers
+PASS shop: every non-ivy mesh and collider unchanged, including orientation and footprint
+PASS raised ivy tip only, no lateral displacement
+CAPE_MESH_OK
+Surf_shopcut-col triangles=8190 native_contact=7807 over_1mm=0 peak=-0.022100m at=(-471.621,2.187,-337.580) base=ShopPaving-col
+Surf_northbay-col triangles=4576 native_contact=4576 over_1mm=0 peak=-0.017288m at=(-153.866,2.367,-226.000) base=IslandGround-col
+Surf_culvert-col triangles=18928 native_contact=18928 over_1mm=0 peak=-0.015239m at=(-105.321,1.439,-227.321) base=IslandGround-col
+Surf_pierout-col triangles=1586 native_contact=1586 over_1mm=0 peak=-0.023000m at=(79.636,2.749,46.223) base=IslandGround-col
+Surf_outlook-col triangles=6838 native_contact=6838 over_1mm=0 peak=-0.022941m at=(0.881,3.740,166.238) base=IslandGround-col
+Surf_wharfwest-col triangles=42978 native_contact=42978 over_1mm=0 peak=-0.012974m at=(-114.000,3.374,296.483) base=IslandGround-col
+Surf_orchards-col triangles=728 native_contact=728 over_1mm=0 peak=-0.023000m at=(-373.167,3.297,113.065) base=IslandGround-col
+Surf_fishing-col triangles=312 native_contact=312 over_1mm=0 peak=-0.023000m at=(-448.501,2.094,-52.011) base=IslandGround-col
+Surf_outercape-col triangles=1196 native_contact=1196 over_1mm=0 peak=-0.022999m at=(-713.971,4.227,-228.788) base=IslandGround-col
+Masonry_Berth-col triangles=177 native_contact=138 over_1mm=0 peak=-3.128057m at=(49.594,4.089,-24.813) base=IslandGround-col
+SandSlip triangles=5160 native_contact=5160 over_1mm=0 peak=-0.004924m at=(-49.710,3.221,308.000) base=IslandGround-col
+DEPTH total=90669 triangles_with_native_overlap_over_1mm=0
+CAPE_START marinaview day view=9 vacant=false feet=(76.21699, 1.995083, -5.66214) FOV=65.0 ok=true
+Assets: ready.

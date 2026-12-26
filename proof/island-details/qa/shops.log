@@ -1,0 +1,13 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=878
+SHOP_VIEW shopwalk feet=(-509.85, 1.436836, -338.76) fov=57.0 ok=true
+SHOP_VIEW seaboard feet=(-494.9994, 1.494125, -338.8102) fov=55.0 ok=true
+SHOP_VIEW split feet=(-465.05, 6.563174, -334.67) fov=39.5999984741211 ok=true
+SHOP_VIEW lower feet=(-471.68, 2.813691, -327.25) fov=58.0 ok=true
+SHOP_VIEW shoproad feet=(-471.106, 3.254064, -312.63) fov=48.0 ok=true
+SHOP_VIEW reverse feet=(-472.27, 3.244, -304.38) fov=34.0999984741211 ok=true
+SHOP_VIEW shop feet=(-480.54, 3.241, -308.85) fov=22.9500007629395 ok=true
+SHOP_VIEW flag feet=(-480.05, 3.246568, -303.97) fov=46.2000007629395 ok=true
+SHOP_VIEW eaves feet=(-478.87, 3.246568, -303.8) fov=50.2000007629395 ok=true
+SHOP_FRAMES 10/10

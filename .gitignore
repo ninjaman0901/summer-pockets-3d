@@ -1,0 +1,15 @@
+.godot/
+.import/
+.mono/
+/captures/
+/exports/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+
+# Local notes (never publish)
+HANDOFF.md
+GEMINI.md
+*.local.md

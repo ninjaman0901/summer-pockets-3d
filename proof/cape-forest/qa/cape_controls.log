@@ -1,0 +1,18 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=915
+CANOPY_ROOTS rooted=4214 span_trimmed=111 clearance_reject=84 moved=6 retired_berth_rocks=19
+Lookout game:/CapeView/GalleryEye (-84.0, 18.6, 327.0)
+PASS L enters overlook, disables feet
+PASS W in lookout doesn't move feet
+PASS T time cycle 1
+PASS T time cycle 2
+PASS T time cycle 0
+Gallery game:/CapeView/GalleryEye (-68.5, 17.03, 321.69)
+PASS L switches to gallery
+PASS L restores walking camera
+PASS escape back to ground
+PASS overview from L
+PASS overview safety return
+PASS feet responsive after views
+CAPE_CONTROLS 11/11 headless

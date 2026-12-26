@@ -1,0 +1,38 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=916
+CANOPY_ROOTS rooted=4211 span_trimmed=112 clearance_reject=87 moved=6 retired_berth_rocks=19
+PASS actual start at official 18
+walk from 18 to exterior left sash end (3.408783, 8.061796, -9.160004)
+PASS walk from 18 to exterior left sash
+PASS no flight on walk from 18 to exterior left sash
+PASS lookout movement anchor 8
+PASS real E transfers through left dormer 8
+PASS normal stance restores after entering
+walk inside to adjacent window end (4.779846, 9.483236, -5.666458)
+PASS walk inside to adjacent window
+PASS adjacent sliding pane begins down
+ACTUAL ATTIC EYE (4.779846, 11.13324, -5.666458) offset=1.65000152587891 fov=65.0
+PASS closed window same grounded camera
+PASS no flight on walk inside to adjacent window
+ATTIC_INTERACTION marker=10 allowed=true mouse=0
+PASS reach actual neighboring sash at ground eye level
+PASS independent real E toggles window true
+PASS independent real E toggles window false
+PASS independent real E toggles window true
+PASS actual lower sash rises at least 1.2m
+PASS opening neighboring window does not move feet
+ACTUAL ATTIC EYE (4.53299, 11.13324, -5.656998) offset=1.65000152587891 fov=65.0
+PASS outlook uses grounded visitor eyes, normal FOV
+walk back to original raised sash end (5.616577, 8.030844, -9.142212)
+PASS walk back to original raised sash
+PASS no flight on walk back to original raised sash
+PASS walk original entry course backwards
+PASS lookout movement anchor 9
+PASS real E transfers through left dormer 9
+PASS exit through same physical left opening
+PASS normal stance restores after leaving
+PASS real roof-to-attic-and-back, no hard jump
+WINDOW_QA 25/25 walked=17.2370799118653 assisted metres=7.16634506382979 max_tick=0.05658777058125 sash_delta=1.39400005340576 photos=0

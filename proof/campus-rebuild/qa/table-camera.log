@@ -1,0 +1,42 @@
+Guard start 13:00:26 69000
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+OpenGL API 4.6 (Core Profile) Mesa 26.3.2-arch3.3 - Compatibility - Using Device: AMD - AMD Radeon Graphics (radeonsi, renoir, ACO, DRM 3.64, 7.3.9-1-cachyos)
+
+PORT4_ROADSIDE_READY batches=878
+PASS 23 startup, no view override
+PASS grounded player lens 23-table
+PHOTO 23-table school feet (8.506989, 8.030058, -11.74001) eye (8.506989, 9.680059, -11.74001) FOV 17.7000007629395
+PASS live render 23-table
+PASS ordinary standing eye after taking a step
+PASS grounded player lens standing
+PHOTO standing school feet (8.925049, 8.030058, -11.47946) eye (8.925049, 9.680059, -11.47946) FOV 65.0
+PASS live render standing
+PASS full view of loft from entry side
+PASS grounded player lens loft
+PHOTO loft school feet (8.196869, 8.030058, -9.354034) eye (8.196869, 9.680059, -9.354034) FOV 65.0
+PASS live render loft
+PASS walk to B04 aisle, no zoom
+PASS grounded player lens B04-aisle
+PHOTO B04-aisle school feet (7.994263, 8.030058, -7.873306) eye (7.994263, 9.680059, -7.873306) FOV 65.0
+PASS live render B04-aisle
+PASS grounded player lens B05-entry
+PHOTO B05-entry school feet (7.994263, 8.030058, -7.873306) eye (7.994263, 9.680059, -7.873306) FOV 65.0
+PASS live render B05-entry
+PASS front edge of crates at B04
+PASS grounded player lens B04-room
+PHOTO B04-room school feet (7.86618, 8.030058, -7.135773) eye (7.86618, 9.680059, -7.135773) FOV 65.0
+PASS live render B04-room
+PASS walk to the full room view, same as 24
+PASS grounded player lens 24-loft
+PHOTO 24-loft school feet (8.236389, 8.030058, -4.979111) eye (8.236389, 9.680059, -4.979111) FOV 65.0
+PASS live render 24-loft
+PASS grounded player lens 24-west
+PHOTO 24-west school feet (8.236389, 8.030058, -4.979111) eye (8.236389, 9.680059, -4.979111) FOV 65.0
+PASS live render 24-west
+PASS turn back to the high window and dust covers
+PASS grounded player lens 24-return
+PHOTO 24-return school feet (8.394989, 8.030058, -10.46994) eye (8.394989, 9.680059, -10.46994) FOV 65.0
+PASS live render 24-return
+PASS grounded between photos
+TABLE_CAMERA 26/26
+Cooling holds 4 end 69000

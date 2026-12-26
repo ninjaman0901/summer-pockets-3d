@@ -1,0 +1,76 @@
+# Non-Commercial Fan Project License & Copyright Notice
+# 非商业二次创作开源协议与版权声明
+
+===============================================================================
+1. COPYRIGHT & FAN-WORK NOTICE / 原作版权声明
+===============================================================================
+
+"Summer Pockets" and "Summer Pockets REFLECTION BLUE" — including all original
+intellectual property, titles, world-building, island/location concepts, story,
+and character settings — are the exclusive copyright and trademarks of:
+
+    Visual Arts Co., Ltd. (株式会社ビジュアルアーツ) / Key
+
+This repository is an independent, unofficial, strictly NON-COMMERCIAL fan
+tribute 3D exploration project built with Godot 4.4.1.
+
+- This repository does NOT contain any official copyrighted binaries, scripts,
+  images, textures, 3D models, audio, music, voices, or video files extracted
+  from any Visual Arts / Key product.
+- Commercial use of any part of this project is STRICTLY PROHIBITED.
+- All usage and redistribution must strictly comply with Visual Arts Co., Ltd.
+  and Key's official Fan Content / Derivative Work Guidelines.
+- If Visual Arts Co., Ltd., Key, or any authorized rights holder requests
+  modification or removal of this repository or any part of it, it will be
+  complied with promptly and unconditionally.
+
+本项目为基于《Summer Pockets》（含《Summer Pockets REFLECTION BLUE》）的
+非官方、非商业性质粉丝二次创作 3D 鸟白岛漫游工程。
+原作及其世界观、地点设定与相关知识产权的版权均归 Visual Arts 公司
+（株式会社ビジュアルアーツ）及 Key 社所有。
+本仓库不包含任何官方游戏程序、图片、贴图、模型、音频或视频素材。
+严禁将本项目用于任何形式的商业用途、盈利性分发或侵害原作权益的行为。
+
+===============================================================================
+2. LICENSE FOR ORIGINAL FAN-AUTHORED CODE & ASSETS / 原创代码与自建资产许可
+===============================================================================
+
+Subject to the copyright ownership of Visual Arts Co., Ltd. / Key stated in
+Section 1 above, all original source code, shaders, scripts, documentation, and
+independently authored 3D geometry in this repository are licensed under the:
+
+    Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+    (CC BY-NC-SA 4.0)
+
+Full legal text:
+    https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+Summary of Terms (not a substitute for the full license):
+
+  You are free to:
+  - Share — copy and redistribute the material in any medium or format
+  - Adapt — remix, transform, and build upon the material
+
+  Under the following terms:
+  - Attribution (BY) — You must give appropriate credit, provide a link to the
+    license, and clearly retain the Visual Arts Co., Ltd. / Key copyright
+    notice above.
+  - NonCommercial (NC) — You may NOT use the material for commercial purposes
+    (严禁任何商业用途、付费售卖、商业引流或盈利性分发).
+  - ShareAlike (SA) — If you remix, transform, or build upon the material, you
+    must distribute your contributions under the same Non-Commercial license.
+  - No additional restrictions — You may not apply legal terms or technological
+    measures that legally restrict others from doing anything the license
+    permits.
+
+===============================================================================
+3. DISCLAIMER OF WARRANTY / 免责声明
+===============================================================================
+
+THIS SOFTWARE AND ITS ASSETS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES
+OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.

@@ -1,0 +1,29 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=795
+PASS reapplying a grove does not duplicate it
+PASS solid authored trunks, stone alcove, spring
+PASS OldFork visible mesh
+PASS CitronCrown visible mesh
+PASS CitronSprays visible mesh
+PASS StoneAlcove visible mesh
+PASS PebbleOffering visible mesh
+PASS TrailWood visible mesh
+PASS ForestCover visible mesh
+PASS HedgeSprays visible mesh
+PASS LayeredHedge visible mesh
+PASS MossStone visible mesh
+PASS NestHouse visible mesh
+PASS SwordGrass visible mesh
+PASS Runnel visible mesh
+PASS forest pair separate from the summit citrus
+PASS ground contacts 43 missing 0 largest gap 0.0000m
+PASS all stem centers have solid trunks
+PASS nest solid contact
+PASS alcove solid contact
+PASS spring_bank solid contact
+PASS cairn solid contact
+PASS runnel meets ground, not a suspended rigid column
+PASS broad asymmetrical crown rather than a sphere
+PASS cleared player capsule slots 4090, blocked 0
+MOUNTAIN_GROVE 25/25

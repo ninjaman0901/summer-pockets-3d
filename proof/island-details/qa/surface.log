@@ -1,0 +1,32 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=878
+PASS ordinary berth start
+PASS mountain-only floor rays=4005 missed=0 max_y_delta=0.0615 min_normal_y=0.9280
+PASS pier to ring (47.7m) at (-8.006271, 6.501521, 5.000502) expected (-8.0, 6.5, 5.0)
+PASS ring to ForestPass (198.3m) at (-149.9895, 4.650756, 69.00826) expected (-150.0, 4.65, 69.0)
+PASS ForestPass to branch (78.7m) at (-205.6543, 14.2799, 103.2178) expected (-205.656, 14.3, 103.284)
+PASS ascent 0.00 run=false (205.8m) at (-105.1936, 46.00094, 115.0289) expected (-105.0, 46.0, 115.0)
+PASS summit reached from existing trail
+PASS descent 0.00 run=false (205.5m) at (-205.5455, 14.27794, 103.4764) expected (-205.656, 14.27998, 103.284)
+PASS ascent 1.35 run=false (208.6m) at (-105.0334, 46.0007, 116.3696) expected (-104.8632, 46.0, 116.343)
+PASS summit reached from existing trail
+PASS descent 1.35 run=false (207.2m) at (-206.7755, 14.41451, 104.0339) expected (-206.8864, 14.27998, 103.8395)
+PASS ascent -1.35 run=false (206.6m) at (-105.3069, 46.00087, 113.6834) expected (-105.1368, 46.0, 113.657)
+PASS summit reached from existing trail
+PASS descent -1.35 run=false (203.8m) at (-204.3124, 14.14833, 102.9265) expected (-204.4256, 14.27998, 102.7285)
+PASS ascent 0.00 run=true (207.3m) at (-105.0117, 46.00089, 115.0302) expected (-105.0, 46.0, 115.0)
+PASS summit reached from existing trail
+PASS descent 0.00 run=true (205.8m) at (-205.6064, 14.27652, 103.2424) expected (-205.656, 14.27998, 103.284)
+PASS ascent 1.35 run=true (209.0m) at (-104.8293, 46.00085, 116.3686) expected (-104.8632, 46.0, 116.343)
+PASS summit reached from existing trail
+PASS descent 1.35 run=true (207.4m) at (-206.8035, 14.41259, 103.8715) expected (-206.8864, 14.27998, 103.8395)
+PASS ascent -1.35 run=true (206.8m) at (-105.0755, 46.00026, 113.6797) expected (-105.1368, 46.0, 113.657)
+PASS summit reached from existing trail
+PASS descent -1.35 run=true (204.1m) at (-204.3422, 14.14681, 102.7609) expected (-204.4256, 14.27998, 102.7285)
+PASS down through ForestPass (80.5m) at (-150.0607, 4.650209, 68.9875) expected (-150.0, 4.65, 69.0)
+PASS ring from ForestPass (198.4m) at (-8.058004, 6.50296, 4.979755) expected (-8.0, 6.5, 5.0)
+PASS return to same berth (47.8m) at (40.04298, 1.994634, 5.0) expected (40.0, 2.0, 5.0)
+PASS pier to mountain and back
+PASS continuous hiking
+MOUNTAIN_SURFACE 28/28 total_m=3129.08045935538 hike_ticks=37764 flight=0 long_air=0 max_step=0.09170754998922 max_dy=0.0351676940918 top=46.0024833679199

@@ -1,0 +1,19 @@
+Guard start 12:43:04 68000
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=878
+PASS open gate before measuring its sill
+PASS retired switchback, mesh and body all absent
+PASS no additional strip or collider under lower houses
+PASS single material-and-collision surface from gate through village
+ROAD_COVERAGE woods=2200 retired throat=247 invalid=0 pool=3360 margin=0.75000882148743 vertices=87830
+PASS no asphalt on the old left-hand spur or its throat, including the signed shader field
+PASS poolside path continuous across the former apron
+POOL_SEAL 1133 stations; cross-rays=2266 largest_delta=0.01387405395508 smallest_embed=1.28839091261772 lowest_wall=0.14959567260742 failures=0
+PASS every tested front, chamfer and side toe has real physical contact across the grade
+PASS no exposed slabs or secondary collider at the reported holes
+GATE SEAM /root/SummerIsland/Landmarks/SchoolBanks/SchoolBank/StaticBody3D (-8.350006, 0.008001, 20.0)
+TRUE GRADE 0.2491111475361 reverse=0.0 drop=4.0876350402832
+PASS no uphill kick or vertical discontinuity from gate to house
+SEAL_QA 9/9
+Cooling holds 4 end 69875

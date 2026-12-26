@@ -1,0 +1,26 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=878
+PASS new beach rail and table colliders are present
+PASS no dirt veneer across road
+PASS matching table edge at -136.68
+PASS matching table edge at -151.32
+PASS terrain-fitted pavement triangles 2745, missed 0, lift 0.0118 to 0.0350m
+PASS BeachRoad down onto the paved fork
+PASS first bend (-119.7339, 1.521679, -223.4753)
+PASS blocked from land on east run at (-119.927, 1.522587, -224.6718) clearance=0.42824707031249
+PASS landward verge (-127.5385, 1.413118, -225.9647)
+PASS blocked from land on west run at (-127.5385, 1.309929, -227.1407) clearance=0.41931396484375
+PASS through centre sand gate (-123.5389, 1.160228, -228.8715)
+PASS seaward western run (-127.4037, 1.152064, -228.9601)
+PASS blocked from sea on west run at (-127.373, 1.245351, -227.8904) clearance=0.330380859375
+PASS seaward eastern run (-120.0075, 1.360118, -226.6206)
+PASS blocked from sea on east run at (-119.911, 1.446684, -225.5263) clearance=0.43626037597656
+PASS east exit onto C04 (-110.9998, 1.476852, -242.523)
+PASS C04 back to the road fork (-115.2945, 1.050858, -217.3585)
+PASS full path to the deck (-144.0009, 2.350743, -221.6803)
+PASS back beside the ice shop (-137.7173, 0.997146, -231.6252)
+PASS unblocked beach frontage (-134.6517, 2.240424, -226.9067)
+PASS west exit to inland gate (-115.0016, 2.490568, -207.1714)
+PASS continuous footing, no reset or warp
+SHORE_EDGE 22/22 steps=2847 distance=186.106104084291 max_step=0.096959464252 max_air=0

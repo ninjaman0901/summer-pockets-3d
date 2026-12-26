@@ -1,0 +1,17 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=795
+PASS normal launch at port
+PASS normal pier to stairs and ring and new slope to school
+PASS actual E gate opens after continuous walk
+PASS full school approach from roadside through gate and pool gate
+PASS walk one clockwise swimming pool loop
+PASS run anticlockwise
+Wet grid violations 0/6069
+PASS no surface or underwater F landing at seven heights
+Dry-point unexpected rejections 0/106
+PASS dry deck landing clear throughout both long sides
+PASS exit both gates on foot
+PASS continuous return down stair to pier
+PASS no teleport, fall, flight
+B03_SPINE 11/11 metres=1834.29303027876 frames=21711 max_air=0 max_step=0.09594632685184 end=(40.05078, 1.994632, 5.0)

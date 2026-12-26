@@ -1,0 +1,29 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=795
+PASS Naruse exterior loaded
+PASS exterior, roof, glass and garden
+PASS solid near (2.0, 1.45, -0.7)
+PASS solid near (-4.55, 0.82, 4.35)
+PASS solid near (6.0, 1.04, 3.82)
+PASS solid near (-2.0, 0.13, 7.2)
+PASS flight recovers outside sealed volume at (-381.19, 5.054, -43.0)
+PASS flight recovers outside sealed volume at (-384.26, 5.025, -39.58)
+PASS flight recovers outside sealed volume at (-381.08, 4.919, -48.1)
+PASS flight recovers outside sealed volume at (-384.26, 4.205, -43.0)
+PASS walk from WestRoad offset 0.0
+PASS reached stone court
+PASS cross garden to veranda
+PASS return from veranda
+PASS return along staircase offset 0.0
+PASS arrived at street
+PASS walk from WestRoad offset -0.94
+PASS reached stone court
+PASS return along staircase offset -0.94
+PASS arrived at street
+PASS walk from WestRoad offset 0.94
+PASS reached stone court
+PASS return along staircase offset 0.94
+PASS arrived at street
+PASS continuous stairs, no jumps
+NARUSE COURT 25/25 travelled=101.427182832966 max_m=0.0943818539381 unsupported=0

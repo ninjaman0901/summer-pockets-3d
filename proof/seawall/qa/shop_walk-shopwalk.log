@@ -1,0 +1,27 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=793
+PASS start on previous seawall
+PASS native collision ShopGround
+PASS native collision ShopRoute
+PASS native collision LittleShop
+PASS glass door ray hits the front low rail, not a house
+PASS old quay to lower lane via red shed: horizontal 61.46 m; height 1.44 -> 3.25; target error 0.14; position (-471.1111, 3.253397, -312.334)
+PASS angled lower road to the transverse shop apron: horizontal 7.99 m; height 3.25 -> 3.23; target error 0.14; position (-475.031, 3.229873, -305.6674)
+PASS under the shop beam: horizontal 2.47 m; height 3.23 -> 3.25; target error 0.16; position (-477.0252, 3.246412, -304.2153)
+PASS cross the open court toward the separate oblique ivy door: horizontal 4.64 m; height 3.25 -> 3.23; target error 0.13; position (-478.634, 3.230293, -308.3773)
+PASS return to the court: horizontal 2.30 m; height 3.23 -> 3.23; target error 0.11; position (-478.4553, 3.230293, -306.0906)
+PASS real tapering gap between the two separate footprints: horizontal 8.55 m; height 3.23 -> 3.23; target error 0.09; position (-481.0349, 3.234385, -299.541)
+PASS return through the gap: horizontal 6.87 m; height 3.23 -> 3.24; target error 0.13; position (-480.0954, 3.240423, -305.7088)
+PASS return away from the open court around the rail: horizontal 10.36 m; height 3.24 -> 3.25; target error 0.14; position (-471.8163, 3.245551, -309.7415)
+PASS walk over the public curve toward the existing veranda: horizontal 6.49 m; height 3.25 -> 3.25; target error 0.12; position (-468.5171, 3.253568, -306.9217)
+PASS back from the veranda: horizontal 2.59 m; height 3.25 -> 3.24; target error 0.09; position (-471.1068, 3.237844, -307.0229)
+PASS opposite balcony and bend: horizontal 20.93 m; height 3.24 -> 3.25; target error 0.13; position (-468.3557, 3.24693, -292.313)
+PASS return from bend: horizontal 18.04 m; height 3.25 -> 3.25; target error 0.14; position (-471.659, 3.246896, -309.6702)
+PASS optional fork climb: horizontal 25.35 m; height 3.25 -> 6.57; target error 0.12; position (-464.0373, 6.569318, -333.0903)
+PASS descend to common junction: horizontal 23.48 m; height 6.57 -> 3.25; target error 0.15; position (-470.89, 3.250509, -311.3821)
+PASS return along lower road: horizontal 50.75 m; height 3.25 -> 1.46; target error 0.13; position (-498.1283, 1.463165, -338.8)
+PASS back at old quay: horizontal 11.62 m; height 1.46 -> 1.44; target error 0.11; position (-509.7511, 1.436223, -338.7606)
+PASS flight and position discontinuity check
+PASS ground support and dry minimum
+VILLAGE_QA 23/23 steps=4775 horizontal_m=263.894897439051 largest_frame_m=0.09842678159475 max_air=0 flight_frames=0 min_y=1.43613600730896 waypoints=85 max_waypoint_y_error=0.08221983909607

@@ -1,0 +1,53 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=793
+PASS ordinary passenger landing
+PASS pier_stairs: horizontal 48.10 m; height 1.99 -> 6.50; target error 0.10; position (-8.096336, 6.501595, 5.0)
+PASS ring_to_cape: horizontal 520.66 m; height 6.50 -> 4.20; target error 0.03; position (-335.0196, 4.200526, -196.0274)
+PASS cape_to_west_entrance: horizontal 360.60 m; height 4.20 -> 4.74; target error 0.07; position (-674.7917, 4.744938, -242.907)
+PASS west_climb: horizontal 86.85 m; height 4.74 -> 21.58; target error 0.10; position (-604.0939, 21.58477, -273.9999)
+PASS upper_lane_overlook_to_mirror: horizontal 41.98 m; height 21.58 -> 21.59; target error 0.11; position (-562.1122, 21.58679, -273.9999)
+PASS right_alley_torii: horizontal 15.46 m; height 21.59 -> 23.59; target error 0.14; position (-562.0001, 23.58704, -258.5433)
+PASS return_from_torii: horizontal 15.35 m; height 23.59 -> 21.59; target error 0.11; position (-562.0001, 21.58694, -273.8949)
+PASS return_to_upper_start: horizontal 42.13 m; height 21.59 -> 21.59; target error 0.13; position (-604.1305, 21.58678, -274.0)
+PASS straight_past_alley_to_downhill_junction: horizontal 72.01 m; height 21.59 -> 21.59; target error 0.12; position (-532.1157, 21.58694, -274.0)
+PASS sparse_further_straight: horizontal 36.00 m; height 21.59 -> 21.59; target error 0.12; position (-496.1177, 21.58694, -274.0)
+PASS sparse_return: horizontal 35.78 m; height 21.59 -> 21.59; target error 0.10; position (-531.9023, 21.58694, -274.0)
+PASS X/Z heading: right alley, left descent, through lane continues straight
+PASS slope bends right into shore
+PASS physical descent exceeds 16 m
+PASS return_to_approach: horizontal 29.98 m; height 21.59 -> 21.59; target error 0.12; position (-561.8815, 21.58694, -274.0)
+PASS walk_past_mirror_left_and_down: horizontal 106.04 m; height 21.59 -> 1.44; target error 0.10; position (-511.5943, 1.436643, -338.7584)
+PASS walk_quay_west: horizontal 15.31 m; height 1.44 -> 1.44; target error 0.10; position (-526.9034, 1.436643, -338.7995)
+PASS cable guard blocks walk at x -527.0; advance 1.43, wall=true, feet=(-526.9034, 1.436643, -340.2309)
+PASS return_from_guard: horizontal 1.33 m; height 1.44 -> 1.44; target error 0.10; position (-526.9884, 1.43691, -338.9008)
+PASS quay_west_to_lamp: horizontal 23.90 m; height 1.44 -> 1.44; target error 0.11; position (-550.8862, 1.43691, -338.8009)
+PASS cable guard blocks sprint at x -551.0; advance 1.43, wall=true, feet=(-550.8862, 1.436111, -340.2309)
+PASS return_from_guard: horizontal 1.33 m; height 1.44 -> 1.44; target error 0.10; position (-550.9862, 1.436841, -338.9015)
+PASS quay_west_end: horizontal 35.90 m; height 1.44 -> 1.44; target error 0.11; position (-586.8866, 1.436841, -338.8)
+PASS turn_east_return: horizontal 75.51 m; height 1.44 -> 1.44; target error 0.12; position (-511.3788, 1.436841, -338.8)
+PASS walk_quay_east: horizontal 16.25 m; height 1.44 -> 1.49; target error 0.14; position (-495.1322, 1.494304, -338.8)
+PASS return_to_slope_foot: horizontal 16.25 m; height 1.49 -> 1.44; target error 0.12; position (-511.385, 1.436338, -338.8)
+PASS walk_to_cable_gap: horizontal 4.85 m; height 1.44 -> 1.44; target error 0.11; position (-516.2384, 1.436338, -338.8)
+PASS cable guard blocks sprint at x -516.3; advance 1.43, wall=true, feet=(-516.2384, 1.436338, -340.2316)
+PASS return_from_guard: horizontal 1.33 m; height 1.44 -> 1.44; target error 0.10; position (-516.3364, 1.436874, -338.9022)
+PASS back_to_slope_foot: horizontal 4.69 m; height 1.44 -> 1.44; target error 0.14; position (-511.6428, 1.436874, -338.8047)
+PASS cable guard blocks walk at x -511.5; advance 1.43, wall=true, feet=(-511.6428, 1.43611, -340.2311)
+PASS return_from_guard: horizontal 1.34 m; height 1.44 -> 1.44; target error 0.11; position (-511.5175, 1.436841, -338.904)
+PASS walk_back_up: horizontal 76.30 m; height 1.44 -> 21.59; target error 0.10; position (-532.0001, 21.5869, -274.0962)
+PASS run_back_to_approach: horizontal 30.08 m; height 21.59 -> 21.59; target error 0.08; position (-562.0751, 21.5869, -274.0)
+PASS run_past_mirror_left_and_down: horizontal 106.68 m; height 21.59 -> 1.44; target error 0.13; position (-511.3712, 1.436348, -338.7751)
+PASS run_back_up: horizontal 76.61 m; height 1.44 -> 21.59; target error 0.09; position (-532.0002, 21.58635, -273.9127)
+PASS past_turn_to_east_link: horizontal 35.89 m; height 21.59 -> 21.59; target error 0.11; position (-496.1089, 21.58694, -273.9999)
+PASS east_descent: horizontal 87.68 m; height 21.59 -> 4.16; target error 0.12; position (-424.7804, 4.158743, -241.4758)
+PASS east_return_climb: horizontal 87.72 m; height 4.16 -> 21.59; target error 0.13; position (-496.1293, 21.58692, -274.0007)
+PASS back_through_ridge: horizontal 107.99 m; height 21.59 -> 21.59; target error 0.12; position (-604.1198, 21.58678, -274.0)
+PASS west_return_descent: horizontal 86.73 m; height 21.59 -> 4.75; target error 0.14; position (-674.7876, 4.745313, -242.9956)
+PASS cape_road_underpass: horizontal 259.81 m; height 4.75 -> 4.16; target error 0.10; position (-424.6659, 4.158191, -241.388)
+PASS return_to_ring: horizontal 100.89 m; height 4.16 -> 4.20; target error 0.09; position (-334.9081, 4.200916, -196.0218)
+PASS ring_to_village: horizontal 520.53 m; height 4.20 -> 6.50; target error 0.04; position (-7.969108, 6.502927, 5.031763)
+PASS return_to_ferry: horizontal 48.11 m; height 6.50 -> 2.00; target error 0.13; position (40.132, 1.99563, 5.0)
+PASS back at normal spawn
+PASS flight and position discontinuity check
+PASS ground support and dry minimum
+VILLAGE_QA 49/49 steps=43901 horizontal_m=3239.69600362005 largest_frame_m=0.09359864145517 max_air=0 flight_frames=0 min_y=1.43611025810242 waypoints=1054 max_waypoint_y_error=0.12448787689209

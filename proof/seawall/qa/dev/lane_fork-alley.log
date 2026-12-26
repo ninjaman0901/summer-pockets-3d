@@ -1,0 +1,13 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=795
+PASS ordinary alley start
+PASS enter_alley: horizontal 2.83 m; height 21.59 -> 21.59; target error 0.12; position (-562.0013, 21.58605, -269.1234)
+PASS right_through_gate: horizontal 11.91 m; height 21.59 -> 23.59; target error 0.14; position (-564.1941, 23.58694, -258.6396)
+PASS return_through_gate: horizontal 11.65 m; height 23.59 -> 21.62; target error 0.14; position (-562.024, 21.62461, -268.8627)
+PASS left_without_gate: horizontal 10.34 m; height 21.62 -> 23.59; target error 0.12; position (-562.0001, 23.58653, -258.5182)
+PASS return_from_left: horizontal 10.35 m; height 23.59 -> 21.62; target error 0.14; position (-562.0001, 21.62435, -268.8636)
+PASS exit_alley: horizontal 2.98 m; height 21.62 -> 21.59; target error 0.10; position (-562.0188, 21.58638, -271.8461)
+PASS flight and position discontinuity check
+PASS ground support and dry minimum
+VILLAGE_QA 9/9 steps=1028 horizontal_m=50.0535378735512 largest_frame_m=0.05501441285014 max_air=0 flight_frames=0 min_y=21.5860538482666 waypoints=26 max_waypoint_y_error=0.05463409423828

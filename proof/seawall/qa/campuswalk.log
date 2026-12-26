@@ -1,0 +1,160 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=793
+PASS official 16 starting point
+court to fence end (-12.97284, 0.008102, 17.39999)
+PASS court to fence
+PASS normal 1.65 m, 65-degree walking eye: A05-pool-screen
+GROUND_VIEW A05-pool-screen feet=(-12.97284, 0.008102, 17.39999) eye=(-12.97284, 1.658102, 17.39999) local target=(-28.912, 1.42, 15.088) fov=65.0
+PASS rendered actual engine output: A05-pool-screen
+climb 0 nearest 0 at (-12.97284, 0.008102, 17.39999)
+climb landed (-15.35999, 0.160858, 17.39999) target (-15.36, 0.16, 17.4)
+PASS E ground contact 0
+tile apron to west equipment room end (-37.46426, 0.160858, 8.507446)
+PASS tile apron to west equipment room
+PASS normal 1.65 m, 65-degree walking eye: A07-equipment
+GROUND_VIEW A07-equipment feet=(-37.46426, 0.160858, 8.507446) eye=(-37.46426, 1.810858, 8.507446) local target=(-40.0, 2.877, 8.43) fov=65.0
+PASS rendered actual engine output: A07-equipment
+climb 2 nearest 2 at (-37.46426, 0.160858, 8.507446)
+climb landed (-39.08701, 2.840858, 8.349976) target (-39.087, 2.84, 8.35)
+PASS E ground contact 2
+PASS normal 1.65 m, 65-degree walking eye: A10-cover
+GROUND_VIEW A10-cover feet=(-39.08701, 2.840858, 8.349976) eye=(-39.08701, 4.490858, 8.349976) local target=(-37.851, 3.307, -1.159) fov=65.0
+PASS rendered actual engine output: A10-cover
+timber cover to west end of gym annex end (-38.58377, 3.093174, -0.770294)
+PASS timber cover to west end of gym annex
+PASS normal 1.65 m, 65-degree walking eye: R1-white-annex
+GROUND_VIEW R1-white-annex feet=(-38.58377, 3.093174, -0.770294) eye=(-38.58377, 4.743174, -0.770294) local target=(-23.475, 4.978, 1.481) fov=65.0
+PASS rendered actual engine output: R1-white-annex
+whole gym frontage to ladder end (-23.66269, 3.093174, 1.427597)
+PASS whole gym frontage to ladder
+PASS normal 1.65 m, 65-degree walking eye: R1-gym-ladder
+GROUND_VIEW R1-gym-ladder feet=(-23.66269, 3.093174, 1.427597) eye=(-23.66269, 4.743174, 1.427597) local target=(-23.12, 7.247, -0.63) fov=65.0
+PASS rendered actual engine output: R1-gym-ladder
+climb 4 nearest 4 at (-23.66269, 3.093174, 1.427597)
+climb landed (-23.12, 7.260023, -0.630005) target (-23.12, 7.247, -0.63)
+PASS E ground contact 4
+PASS normal 1.65 m, 65-degree walking eye: R1-blue-gym
+GROUND_VIEW R1-blue-gym feet=(-23.12, 7.260023, -0.630005) eye=(-23.12, 8.910025, -0.630005) local target=(-29.197, 9.103, -10.479) fov=65.0
+PASS rendered actual engine output: R1-blue-gym
+ascent to blue metal spine end (-29.20343, 9.573709, -9.82019)
+PASS ascent to blue metal spine
+PASS normal 1.65 m, 65-degree walking eye: R1-rear-bridge
+GROUND_VIEW R1-rear-bridge feet=(-29.20343, 9.573709, -9.82019) eye=(-29.20343, 11.22371, -9.82019) local target=(-7.86, 7.27, -10.496) fov=65.0
+PASS rendered actual engine output: R1-rear-bridge
+PASS actual height on the gym apex
+walk down to only rear connector end (-18.42035, 6.883627, -10.49998)
+PASS walk down to only rear connector
+PASS normal 1.65 m, 65-degree walking eye: A14-metal
+GROUND_VIEW A14-metal feet=(-18.42035, 6.883627, -10.49998) eye=(-18.42035, 8.533628, -10.49998) local target=(-5.006, 7.92, -10.478) fov=65.0
+PASS rendered actual engine output: A14-metal
+PASS rear connector carries the player
+under the classroom eave end (-10.57932, 6.883627, -10.49998)
+PASS under the classroom eave
+climb 6 nearest 6 at (-10.57932, 6.883627, -10.49998)
+climb landed (-8.579987, 7.445051, -10.5) target (-8.58, 7.414, -10.5)
+PASS E ground contact 6
+walk up tiled western ridge end (-6.118469, 8.512709, -8.169083)
+PASS walk up tiled western ridge
+PASS normal 1.65 m, 65-degree walking eye: A15-gray-tile
+GROUND_VIEW A15-gray-tile feet=(-6.118469, 8.512709, -8.169083) eye=(-6.118469, 10.16271, -8.169083) local target=(5.74, 9.843, -8.82) fov=65.0
+PASS rendered actual engine output: A15-gray-tile
+PASS real grey ridge elevation
+ridge to pool-side left dormer end (3.44223, 8.10372, -9.06958)
+PASS ridge to pool-side left dormer
+PASS normal 1.65 m, 65-degree walking eye: A17-left-sash
+GROUND_VIEW A17-left-sash feet=(3.44223, 8.10372, -9.06958) eye=(3.44223, 9.753721, -9.06958) local target=(6.34, 9.315, -9.16) fov=65.0
+PASS rendered actual engine output: A17-left-sash
+climb 8 nearest 8 at (3.44223, 8.10372, -9.06958)
+climb landed (5.427002, 8.030859, -9.160004) target (5.427, 8.03, -9.16)
+PASS E ground contact 8
+PASS normal 1.65 m, 65-degree walking eye: B09-inside
+GROUND_VIEW B09-inside feet=(5.427002, 8.030859, -9.160004) eye=(5.427002, 9.680861, -9.160004) local target=(8.9, 9.012, -11.84) fov=65.0
+PASS rendered actual engine output: B09-inside
+PASS stand up after entering
+walk inside to adjacent window end (4.780273, 9.483252, -5.671036)
+PASS walk inside to adjacent window
+PASS independent closed sash
+PASS normal 1.65 m, 65-degree walking eye: B10-closed
+GROUND_VIEW B10-closed feet=(4.780273, 9.483252, -5.671036) eye=(4.780273, 11.13325, -5.671036) local target=(-55.12, 5.45, 35.114) fov=65.0
+PASS rendered actual engine output: B10-closed
+PASS reach separate sliding sash
+PASS physically open/close other sash true
+PASS physically open/close other sash false
+PASS physically open/close other sash true
+PASS independent opened sash before B11/B12
+PASS normal 1.65 m, 65-degree walking eye: B11-bay
+GROUND_VIEW B11-bay feet=(4.780273, 9.483252, -5.671036) eye=(4.53299, 11.13325, -5.656998) local target=(-55.12, 6.485, 24.418) fov=65.0
+PASS rendered actual engine output: B11-bay
+C04_PROJECTION target=(-111.0, 1.477, -231.5) screen=(651.6065, 416.4967) in_frame=true
+C04_PROJECTION target=(-111.0, 1.477, -253.5) screen=(601.3226, 412.2524) in_frame=true
+C04_PROJECTION target=(-109.992, 4.11, -251.714) screen=(606.4996, 405.5987) in_frame=true
+C04_RAY 6 first=/root/SummerIsland/Landmarks/C04_Breakwater/CableRail at (-112.719, 2.253192, -237.1189)
+C04_RAY 9 first=/root/SummerIsland/Landmarks/C04_Breakwater/CableRail at (-112.719, 2.253192, -240.0919)
+C04_RAY 12 first=/root/SummerIsland/Landmarks/C04_Breakwater/CableRail at (-112.719, 2.253192, -243.0648)
+C04_RAY 15 first=/root/SummerIsland/Landmarks/C04_Breakwater/CableRail at (-112.719, 2.253192, -246.0378)
+C04_RAY 18 first=/root/SummerIsland/Landmarks/C04_Breakwater/CableRail at (-112.719, 2.253192, -249.0107)
+C04_RAY 21 first=/root/SummerIsland/Landmarks/C04_Breakwater/CableRail at (-112.719, 2.253192, -251.9836)
+C04_PHYSICAL_LINES 6/6
+PASS normal 1.65 m, 65-degree walking eye: B12-village
+GROUND_VIEW B12-village feet=(4.780273, 9.483252, -5.671036) eye=(4.53299, 11.13325, -5.656998) local target=(-48.218, 2.314, 36.385) fov=65.0
+PASS rendered actual engine output: B12-village
+PASS normal 1.65 m, 65-degree walking eye: B12-wide
+GROUND_VIEW B12-wide feet=(4.780273, 9.483252, -5.671036) eye=(4.53299, 11.13325, -5.656998) local target=(-57.94, 9.873, 17.226) fov=65.0
+PASS rendered actual engine output: B12-wide
+walk back to original raised sash end (5.627808, 8.030844, -9.144012)
+PASS walk back to original raised sash
+climb 9 nearest 9 at (5.627808, 8.030844, -9.144012)
+climb landed (3.583984, 8.062155, -9.160004) target (3.584, 8.035, -9.16)
+PASS E ground contact 9
+PASS stand up after leaving
+return to ridge end (-5.752075, 8.515772, -8.154587)
+PASS return to ridge
+return to wall ladder end (-8.551361, 7.543413, -10.28571)
+PASS return to wall ladder
+climb 7 nearest 7 at (-8.551361, 7.543413, -10.28571)
+climb landed (-10.42001, 6.884367, -10.5) target (-10.42, 6.884, -10.5)
+PASS E ground contact 7
+back on blue roof end (-23.2901, 7.321348, -0.783356)
+PASS back on blue roof
+climb 5 nearest 5 at (-23.2901, 7.321348, -0.783356)
+climb landed (-23.47501, 3.093859, 1.481003) target (-23.475, 3.09, 1.481)
+PASS E ground contact 5
+gym front to timber cover end (-38.84766, 3.090834, 0.481857)
+PASS gym front to timber cover
+cover to hut end (-39.08014, 2.840813, 8.15155)
+PASS cover to hut
+climb 3 nearest 3 at (-39.08014, 2.840813, 8.15155)
+climb landed (-37.47699, 0.160858, 8.349976) target (-37.477, 0.16, 8.35)
+PASS E ground contact 3
+hut to net end (-15.37277, 0.160858, 17.23)
+PASS hut to net
+climb 1 nearest 1 at (-15.37277, 0.160858, 17.23)
+climb landed (-13.17999, 0.008858, 17.39999) target (-13.18, 0.0, 17.4)
+PASS E ground contact 1
+exit to the campus gate end (-9.972382, 0.008858, 17.95558)
+PASS exit to the campus gate
+PASS full bidirectional climb without jumps
+CAMPUS_TO_WINDOW_AND_BACK 217.815549316816 metres + E links 52.6521345704095 metres; air=0
+PASS the notched sweep includes the real branch mesh
+PASS official 17 optical gallery view
+PASS rendered actual engine output: 17-campus
+PASS rendered actual engine output: 17-previous-axis
+PASS back to same on-foot player
+return to see the wooden classroom end (-6.529999, 0.008858, 10.48924)
+PASS return to see the wooden classroom
+PASS standing angle to clock tower
+PASS normal 1.65 m, 65-degree walking eye: A12-clock
+GROUND_VIEW A12-clock feet=(-6.529999, 0.008858, 10.48924) eye=(-6.529999, 1.658857, 10.48924) local target=(5.917, 6.979, -3.741) fov=65.0
+PASS rendered actual engine output: A12-clock
+back to the gate after looking up end (-8.28891, 0.008858, 17.80307)
+PASS back to the gate after looking up
+PASS return to user gate
+PASS real gate on same route
+outside the gate, looking down end (-8.34549, -0.153742, 21.4174)
+PASS outside the gate, looking down
+PASS stood on the correct side of the gate
+PASS normal 1.65 m, 65-degree walking eye: A01-gate
+GROUND_VIEW A01-gate feet=(-8.34549, -0.153742, 21.4174) eye=(-8.34549, 1.496258, 21.4174) local target=(-21.209, -10.41, 94.0) fov=65.0
+PASS rendered actual engine output: A01-gate
+CAMPUS_ROUTE 87/87 ordinary_walk=236.941846449859 climbs=52.6521345704095 max_tick=0.0684928894043 max_unsupported=0 images=19

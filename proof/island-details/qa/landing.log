@@ -1,0 +1,14 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=878
+PASS walking and hill probes share the physical surface
+PASS physical mountain soil present
+PASS no hidden-floor return: 0 of 96 accepted
+PASS visible mountain surface still landable: 96 of 96
+AIR above (-205.656, 15.27998, 103.284) feet (-205.667, 15.32793, 103.2884)
+PASS ordinary flight exit on original ForestPass
+AIR above (-130.5961, 32.87124, 145.5643) feet (-130.6457, 32.81664, 145.5363)
+PASS normal flight exit onto slope
+AIR above (-130.5961, 21.14256, 145.5643) feet (-130.6457, 21.20418, 145.5363)
+PASS unsafe exit returns to last dry slope
+MOUNTAIN_LANDING 7/7 hidden=96 max_gap_m=11.7286853790283

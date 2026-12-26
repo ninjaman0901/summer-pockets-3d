@@ -1,0 +1,5 @@
+Same horizontal trajectories:  41 three-lane points: 72450
+Excluded obsolete or changed routes: coast/culvert, coast/lowlight, coast/sand, coast/wharfwest, coast/orchards, coast/fishing, coast/outercape
+Included: IslandRingRoad, HeadlandFootpath, PortRingConnector, CountryRoad, HarborRoad, SchoolRoad, ValleyRoad, BeachRoad, WestRoad, VillageStreet, MarketStreet, SchoolLane, CapeRoad, ReservoirWalk, BeachWalk, JettyLane, ForestPass, FishingLane, ShrineSteps, LanternBeach, ShrineDescent, coast/wharf, coast/shopcut, coast/jetty, coast/northbay, coast/shore, coast/port, coast/pierout, coast/headland, coast/outlook, coast/cliff, village/west, village/ridge, village/east, village/alley, village/down, village/waterfront, village/entry, village/ramp, school, mountain
+TRIANGLE_AUDIT routes=41 tracks=72450 batches=1547 instances=57116 triangles=3970486 body_hits=249 center_hits=74 eye_hits=167 mesh_route_pairs=79
+TRIANGLE_AUDIT routes=41 tracks=72450 batches=1655 instances=33920 triangles=7511819 body_hits=0 center_hits=0 eye_hits=0 mesh_route_pairs=0

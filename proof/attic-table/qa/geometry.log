@@ -1,0 +1,19 @@
+Individually formed links: 176
+diary bounds [-0.3208   0.      -0.00157] [-0.16406  0.02721  0.19649]
+cloth bounds [-0.27991  0.      -0.33706] [-0.02334  0.04276  0.27266]
+diary cloth minimum separating plane gap (mm) 6.17
+chest bounds [0.028   0.      0.00406] [0.25    0.23559 0.224  ]
+diary chest minimum separating plane gap (mm) 192.06
+cloth chest minimum separating plane gap (mm) 53.49
+Four feet on floor at B03 y 7.421
+        SchoolDesk   1676 vertices   1934 triangles
+       EnamelFrame   2256 vertices   2984 triangles
+      DiaryLeather   2772 vertices   3772 triangles
+       DecklePages   1595 vertices   2134 triangles
+      WalnutStaves    720 vertices   1056 triangles
+         LinenKnot   3238 vertices   5584 triangles
+    BurnishedBrass   6540 vertices   7370 triangles
+       ChestWalnut   1878 vertices   2024 triangles
+       ForgedChain  17742 vertices  35484 triangles
+       ShieldLocks   2220 vertices   2256 triangles
+Result: assets/village/AtticDesk.glb 2022016 bytes; 64598 triangles

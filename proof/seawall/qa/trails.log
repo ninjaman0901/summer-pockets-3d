@@ -1,0 +1,41 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=793
+PASS CountryRoad outbound
+PASS CountryRoad return
+PASS HarborRoad outbound
+PASS HarborRoad return
+PASS SchoolRoad outbound
+PASS SchoolRoad return
+PASS ValleyRoad outbound
+PASS ValleyRoad return
+PASS BeachRoad outbound
+PASS BeachRoad return
+PASS WestRoad outbound
+PASS WestRoad return
+PASS VillageStreet outbound
+PASS VillageStreet return
+PASS MarketStreet outbound
+PASS MarketStreet return
+PASS SchoolLane outbound
+PASS SchoolLane return
+PASS CapeRoad outbound
+PASS CapeRoad return
+PASS ReservoirWalk outbound
+PASS ReservoirWalk return
+PASS BeachWalk outbound
+PASS BeachWalk return
+PASS JettyLane outbound
+PASS JettyLane return
+PASS ForestPass outbound
+PASS ForestPass return
+PASS FishingLane outbound
+PASS FishingLane return
+PASS ShrineSteps outbound
+PASS ShrineSteps return
+PASS LanternBeach outbound
+PASS LanternBeach return
+PASS ShrineDescent outbound
+PASS ShrineDescent return
+PASS ground contact
+Trails 37/37 unsupported ticks 0

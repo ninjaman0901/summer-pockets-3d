@@ -1,0 +1,44 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=878
+EYE coastal feet (-53.81, 4.103672, 211.4) angle 56.0 optical 0 ok true
+EYE boats feet (102.0, 0.776914, -20.7) angle 23.0 optical 0 ok true
+EYE inlet feet (67.8, 1.995049, -3.42) angle 24.0 optical 0 ok true
+EYE shrine feet (-102.94, 34.00078, 206.71) angle 50.5 optical 0 ok true
+EYE light feet (-52.239, 3.306875, 305.232) angle 58.0 optical 0 ok true
+EYE tower feet (-65.3, 4.500782, 317.32) angle 51.0 optical 1 ok true
+EYE lane feet (-598.0, 21.58648, -274.68) angle 54.0 optical 0 ok true
+EYE water feet (-516.35, 1.436836, -338.68) angle 39.0 optical 3 ok true
+EYE shopwalk feet (-509.85, 1.436836, -338.76) angle 57.0 optical 0 ok true
+EYE shop feet (-480.54, 3.241, -308.85) angle 22.9500007629395 optical 0 ok true
+EYE schoolwalk feet (-471.6, 3.246943, -303.5) angle 65.0 optical 0 ok true
+EYE schoolgate feet (-283.8, 25.73141, -168.57) angle 35.0 optical 0 ok true
+EYE campus feet (-288.65, 26.40848, -163.65) angle 59.0 optical 0 ok true
+EYE poolside feet (-284.72, 26.40848, -163.4) angle 63.0 optical 0 ok true
+EYE campusview feet (-288.65, 26.40848, -163.65) angle 32.7999992370605 optical 7 ok true
+EYE dormer feet (-302.88, 34.23176, -139.46) angle 60.0 optical 0 ok true
+EYE pooldescent feet (-285.735, 24.3217, -175.4681) angle 65.0 optical 0 ok true
+EYE lowerlane feet (-253.85, 18.51125, -187.6) angle 64.0 optical 0 ok true
+EYE gateexit feet (-288.65, 26.40848, -163.65) angle 65.0 optical 0 ok true
+EYE alley feet (-562.02, 21.58648, -271.95) angle 56.0 optical 0 ok true
+EYE rooftops feet (-594.0, 21.58648, -275.36) angle 52.0 optical 0 ok true
+EYE bay feet (-596.0, 21.58648, -275.35) angle 49.0 optical 0 ok true
+EYE pan feet (-532.11, 7.984726, -316.0) angle 39.0 optical 4 ok true
+EYE low feet (-533.26, 13.38442, -302.0) angle 58.0 optical 5 ok true
+EYE quay feet (-519.8, 1.436836, -338.66) angle 58.0 optical 0 ok true
+EYE mirror feet (-556.3, 21.58648, -273.94) angle 53.0 optical 0 ok true
+EYE green feet (-532.59, 10.75692, -309.0) angle 48.0 optical 0 ok true
+EYE reverse feet (-472.27, 3.244, -304.38) angle 34.0999984741211 optical 0 ok true
+EYE shoproad feet (-471.106, 3.254064, -312.63) angle 48.0 optical 0 ok true
+EYE eaves feet (-478.87, 3.246568, -303.8) angle 50.2000007629395 optical 0 ok true
+EYE flag feet (-480.05, 3.246568, -303.97) angle 46.2000007629395 optical 0 ok true
+EYE seaboard feet (-494.9994, 1.494125, -338.8102) angle 24.0 optical 6 ok true
+EYE slope feet (-532.0, 21.58648, -275.45) angle 57.0 optical 0 ok true
+EYE uphill feet (-533.5, 15.53775, -296.0) angle 48.0 optical 0 ok true
+EYE descent feet (-533.26, 13.38442, -302.0) angle 56.0 optical 0 ok true
+EYE roof feet (-533.23, 16.93676, -292.0) angle 46.0 optical 0 ok true
+EYE bend feet (-531.43, 5.270734, -323.0) angle 56.0 optical 0 ok true
+EYE lower feet (-471.68, 2.813691, -327.25) angle 58.0 optical 0 ok true
+EYE split feet (-465.05, 6.563174, -334.67) angle 39.5999984741211 optical 0 ok true
+EYE arrival feet (40.0, 1.99528, 5.0) angle 65.0 optical 0 ok true
+REAL_EYES 40 failures 0 vacant false

@@ -1,0 +1,11 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=916
+CANOPY_ROOTS rooted=4211 span_trimmed=112 clearance_reject=87 moved=6 retired_berth_rocks=19
+PASS arrive at ferry
+PASS port stairs to the upper street
+PASS between the houses; through both former humps and back
+COURTYARDS metres=53.2363351122476 at (-10.48316, 7.706379, -4.953168)
+PASS home to the ferry
+PASS normal grounded movement
+PORT_GARDENS 5/5 frames=3311 metres=173.407896174584 unsupported=0 max_move=0.05546545609832

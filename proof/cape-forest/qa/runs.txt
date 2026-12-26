@@ -1,0 +1,21 @@
+bay_split-bayfork  VILLAGE_QA 8/8 steps=6121 horizontal_m=542.666142364964 largest_frame_m=0.09460420161486 max_air=0 flight_frames=0 min_y=4.15856790542603 waypoints=324 max_waypoint_y_error=0.06257057189941
+mountain_grove  MOUNTAIN_GROVE 25/25
+cape_controls  CAPE_CONTROLS 11/11 headless
+gate_attic-dormer  WINDOW_QA 25/25 walked=17.2370799118653 assisted metres=7.16634506382979 max_tick=0.05658777058125 sash_delta=1.39400005340576 photos=0
+attic_table-dormer  WINDOW_QA 42/42 walked=22.552289343439 assisted metres=7.16629136935808 max_tick=0.05745532363653 sash_delta=1.39400005340576 photos=0
+coast_atlas-seawall  SEAWALL_ATLAS length=3187.64923612276 nodes=3561 spurs=3 floor and M test=true
+perimeter-back  VILLAGE_QA 19/19 steps=35654 horizontal_m=3187.46014689119 largest_frame_m=0.09546745568514 max_air=0 flight_frames=0 min_y=1.08774566650391 waypoints=1959 max_waypoint_y_error=0.07570862770081
+lane_fork-alley  VILLAGE_QA 9/9 steps=1028 horizontal_m=50.0535378735512 largest_frame_m=0.05501441285014 max_air=0 flight_frames=0 min_y=21.5860538482666 waypoints=26 max_waypoint_y_error=0.05463409423828
+lane_network  NETWORK 37/37 roads=18 frames=122500 length=6479.04613208049 air=0 flight=0 max_step=0.05665350332856
+p1_continuous_coast  SP_P1_WALKABOUT_COAST 54/54 legs=42 frames=40137 total_m=2764.96903137211 max_step=0.0959323272109 no_ground=0
+singlegrade-gateexit  POOL_GRADE 17/17 steps=2153 distance=137.731313173659 max_move=0.09493079036474 airborne=0 reverse_step=0.00082206726074 photos=0
+seal-campus  SEAL_QA 9/9
+shop_walk-shopwalk  VILLAGE_QA 23/23 steps=4775 horizontal_m=263.881065026857 largest_frame_m=0.10063123703003 max_air=0 flight_frames=0 min_y=1.43613600730896 waypoints=85 max_waypoint_y_error=0.09095859527588
+cape_walk  CAPE_WALK 17/17 frames=14831 m=1151.37090431619 largest stride=0.09451250731945 unsupported=0
+perimeter-front  VILLAGE_QA 19/19 steps=35622 horizontal_m=3185.87324537896 largest_frame_m=0.09469892829657 max_air=0 flight_frames=0 min_y=1.08598661422729 waypoints=1958 max_waypoint_y_error=0.09482288360596
+harbor_walk-vacant  HARBOR WALK empty=true 10/10 frames=4371 meters=231.163463587873 airborne=0
+harbor_walk  HARBOR WALK empty=false 11/11 frames=5083 meters=268.643530417234 airborne=0
+port_gardens  PORT_GARDENS 5/5 frames=3311 metres=173.407896174584 unsupported=0 max_move=0.05546545609832
+seawall_contacts  BOUNDARY 29/29 rail_dry_starts=12
+coast_links  VILLAGE_QA 8/8 steps=2983 horizontal_m=193.50082451012 largest_frame_m=0.09490407258272 max_air=0 flight_frames=0 min_y=1.96979951858521 waypoints=232 max_waypoint_y_error=0.06491422653198
+fishing_track  SHELL 8/8

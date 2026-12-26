@@ -1,0 +1,55 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=793
+PASS actual start at official 18
+walk from 18 to exterior left sash end (3.408783, 8.061796, -9.160004)
+PASS walk from 18 to exterior left sash
+PASS no flight on walk from 18 to exterior left sash
+PASS lookout movement anchor 8
+PASS real E transfers through left dormer 8
+PASS normal stance restores after entering
+PASS table lives in this school attic
+PASS physical mesh and finish SchoolDesk
+PASS physical mesh and finish EnamelFrame
+PASS physical mesh and finish DiaryLeather
+PASS physical mesh and finish DecklePages
+PASS physical mesh and finish WalnutStaves
+PASS physical mesh and finish LinenKnot
+PASS physical mesh and finish BurnishedBrass
+PASS physical mesh and finish ChestWalnut
+PASS physical mesh and finish ForgedChain
+PASS physical mesh and finish ShieldLocks
+approach the new desk from the entrance end (8.755676, 8.030859, -11.26918)
+PASS approach the new desk from the entrance
+PASS no flight on approach the new desk from the entrance
+ACTUAL ATTIC EYE (8.755676, 9.680861, -11.26918) offset=1.65000152587891 fov=65.0
+PASS reach the side of the desk on foot
+PASS desktop has edge collision and cannot be a flight landing
+PASS three unobstructed sight lines from a walking pose
+DESK_BUMP foot (8.97876, 8.030859, -11.26918) clearance 0.290240234375
+PASS capsule stops normally against desk
+walk inside to adjacent window end (4.788177, 9.483053, -5.662201)
+PASS walk inside to adjacent window
+PASS adjacent sliding pane begins down
+ACTUAL ATTIC EYE (4.788177, 11.13305, -5.662201) offset=1.65000152587891 fov=65.0
+PASS closed window same grounded camera
+PASS no flight on walk inside to adjacent window
+ATTIC_INTERACTION marker=10 allowed=true mouse=0
+PASS reach actual neighboring sash at ground eye level
+PASS independent real E toggles window true
+PASS independent real E toggles window false
+PASS independent real E toggles window true
+PASS actual lower sash rises at least 1.2m
+PASS opening neighboring window does not move feet
+ACTUAL ATTIC EYE (4.53299, 11.13305, -5.656998) offset=1.65000152587891 fov=65.0
+PASS outlook uses grounded visitor eyes, normal FOV
+walk back to original raised sash end (5.616516, 8.03084, -9.142212)
+PASS walk back to original raised sash
+PASS no flight on walk back to original raised sash
+PASS walk original entry course backwards
+PASS lookout movement anchor 9
+PASS real E transfers through left dormer 9
+PASS exit through same physical left opening
+PASS normal stance restores after leaving
+PASS real roof-to-attic-and-back, no hard jump
+WINDOW_QA 42/42 walked=22.552289343439 assisted metres=7.16629136935808 max_tick=0.05745532363653 sash_delta=1.39400005340576 photos=0

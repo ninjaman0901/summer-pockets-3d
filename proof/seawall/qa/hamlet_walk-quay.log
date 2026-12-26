@@ -1,0 +1,17 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=793
+PASS shore region attached
+PASS hamlet region attached
+PASS normal quay start
+PASS quay to step: horizontal 55.39 m; height 1.44 -> 1.44; target error 0.08; position (-575.1924, 1.436136, -338.66)
+PASS shore to coastal alleys: horizontal 27.23 m; height 1.44 -> 4.56; target error 0.14; position (-575.2924, 4.564283, -311.4603)
+PASS second tier east to west: horizontal 29.61 m; height 4.56 -> 4.55; target error 0.11; position (-604.8977, 4.552767, -311.321)
+PASS west to east: horizontal 29.73 m; height 4.55 -> 4.58; target error 0.14; position (-575.1631, 4.5761, -311.32)
+PASS eastern cross lane and third tier: horizontal 87.48 m; height 4.58 -> 5.29; target error 0.14; position (-604.8561, 5.289386, -302.9201)
+PASS return to middle: horizontal 37.40 m; height 5.29 -> 4.59; target error 0.12; position (-575.3096, 4.586532, -311.1992)
+PASS return to water: horizontal 27.60 m; height 4.59 -> 1.44; target error 0.11; position (-575.1099, 1.436833, -338.7698)
+PASS return to quay start: horizontal 55.45 m; height 1.44 -> 1.44; target error 0.14; position (-519.6646, 1.436833, -338.6603)
+PASS flight and position discontinuity check
+PASS ground support and dry minimum
+VILLAGE_QA 13/13 steps=5386 horizontal_m=349.886928411201 largest_frame_m=0.09171545505524 max_air=0 flight_frames=0 min_y=1.43613600730896 waypoints=32 max_waypoint_y_error=0.10787212848663

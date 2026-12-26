@@ -1,0 +1,65 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Shader" path="res://lighting/summer_sky.gdshader" id="1_sky"]
+[ext_resource type="Texture2D" path="res://lighting/painted_day_sky.png" id="2_paint"]
+[ext_resource type="Shader" path="res://lighting/summer_sea.gdshader" id="3_water"]
+[ext_resource type="Texture2D" path="res://lighting/coastal_distance.png" id="4_coast"]
+
+[sub_resource type="ShaderMaterial" id="SkyPaint"]
+shader = ExtResource("1_sky")
+shader_parameter/painted_day_sky = ExtResource("2_paint")
+
+[sub_resource type="Sky" id="DaySky"]
+radiance_size = 2
+process_mode = 1
+sky_material = SubResource("SkyPaint")
+
+[sub_resource type="Environment" id="EnvironmentDay"]
+background_mode = 2
+sky = SubResource("DaySky")
+ambient_light_source = 2
+ambient_light_color = Color(0.73, 0.82, 0.93, 1)
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 0.84
+reflected_light_source = 2
+tonemap_mode = 0
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.70, 0.84, 0.92, 1)
+fog_light_energy = 1.0
+fog_sky_affect = 0.0
+fog_sun_scatter = 0.0
+fog_density = 0.0012
+fog_depth_curve = 1.25
+fog_depth_begin = 20.0
+fog_depth_end = 720.0
+
+[sub_resource type="ShaderMaterial" id="SeaFinish"]
+shader = ExtResource("3_water")
+shader_parameter/coastal_distance = ExtResource("4_coast")
+
+[sub_resource type="PlaneMesh" id="SeaPlane"]
+material = SubResource("SeaFinish")
+size = Vector2(4300, 4300)
+
+[node name="SummerDaylight" type="Node3D"]
+
+[node name="PaintedSkyAndAir" type="WorldEnvironment" parent="."]
+environment = SubResource("EnvironmentDay")
+
+[node name="SummerSun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.855211, 0.750492, 0)
+light_color = Color(1, 0.941, 0.818, 1)
+light_energy = 0.66
+light_specular = 0.32
+shadow_enabled = true
+shadow_bias = 0.135
+shadow_normal_bias = 1.28
+shadow_opacity = 0.80
+shadow_blur = 1.15
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 100.0
+
+[node name="SetoInlandSea" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("SeaPlane")

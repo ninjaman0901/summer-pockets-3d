@@ -1,0 +1,12 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=793
+PASS orchards_from_lane: horizontal 31.29 m; height 3.30 -> 2.70; target error 0.15; position (-394.7938, 2.695785, 122.9812)
+PASS orchards_to_lane: horizontal 31.70 m; height 2.70 -> 3.31; target error 0.03; position (-373.7756, 3.306219, 112.5434)
+PASS fishing_from_lane: horizontal 17.54 m; height 2.10 -> 2.30; target error 0.14; position (-444.0471, 2.301298, -63.95064)
+PASS fishing_to_lane: horizontal 17.88 m; height 2.30 -> 2.08; target error 0.10; position (-449.0041, 2.080469, -51.90505)
+PASS outercape_from_lane: horizontal 47.21 m; height 4.23 -> 3.41; target error 0.15; position (-752.47, 3.410779, -217.5974)
+PASS outercape_to_lane: horizontal 47.72 m; height 3.41 -> 4.20; target error 0.13; position (-713.8698, 4.202528, -228.0057)
+PASS flight and position discontinuity check
+PASS ground support and dry minimum
+VILLAGE_QA 8/8 steps=2981 horizontal_m=193.340970407706 largest_frame_m=0.09432584047318 max_air=0 flight_frames=0 min_y=2.08046936988831 waypoints=232 max_waypoint_y_error=0.06784296035767

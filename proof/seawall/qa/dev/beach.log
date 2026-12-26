@@ -1,0 +1,16 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=795
+PASS solid C03_Seahouse
+PASS solid C04_Breakwater
+PASS BeachWalk to sand
+PASS reach shaved ice under the canopy
+PASS sand grade at the counter
+PASS exit without crossing posts
+PASS run down the breakwater beyond the waterline
+PASS stable at sea end
+PASS end cable retains visitor
+PASS return to shore
+PASS regain beach road
+PASS continuous floor without open-sea reset
+BEACH 12/12 meters=154.150391847827 max_air=0 max_step=0.09324829280376

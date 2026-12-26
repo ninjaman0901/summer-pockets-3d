@@ -1,0 +1,11 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=795
+PASS official grounded launch
+PASS one G route: shop through lower homes, never an old spur
+PASS entire shop route on actual controls
+PASS open from outside by E
+LEG walk into school distance=4.47425852715969 drop=-0.2231388092041 at=(-8.350037, 0.007408, 17.10092)
+PASS walk into school
+PASS continuous shop to gate, no teleport
+POOL_GRADE 6/6 steps=3759 distance=319.311462828889 max_move=0.09357772022486 airborne=0 reverse_step=0.0 photos=0

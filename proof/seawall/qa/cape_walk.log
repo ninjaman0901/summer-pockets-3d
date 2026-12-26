@@ -1,0 +1,21 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=793
+PASS ordinary arrival, not a bookmark
+PASS from ferry to shrine turn, 337.4m, reached (-53.94287, 4.088873, 207.9914)
+PASS switchback to the torii, 109.0m, reached (-102.9937, 34.00071, 207.1855)
+PASS shrine landing altitude
+PASS clear tower sight from actual visitor eye +1.5m
+PASS clear tower sight from actual visitor eye +5.5m
+PASS clear tower sight from actual visitor eye +10.5m
+PASS pass between pillars to coast, 57.5m, reached (-89.02209, 5.326105, 262.8241)
+PASS round wooded knoll, 77.6m, reached (-52.18957, 3.403462, 307.5151)
+PASS through rail opening to sand, 12.1m, reached (-49.91594, 0.831148, 317.7163)
+PASS climb from beach, 12.2m, reached (-52.19609, 3.403461, 307.4968)
+PASS lighthouse door, 23.0m, reached (-69.28426, 4.500804, 319.9513)
+PASS west overlook bench, 4.2m, reached (-70.68245, 4.500936, 316.4937)
+PASS return to yard, 5.5m, reached (-65.50247, 4.500942, 317.3233)
+PASS return via revetment bend, 175.5m, reached (-53.97873, 4.089021, 207.9489)
+PASS walk back to landing, 337.4m, reached (40.06063, 1.995104, 5.0)
+PASS no sustained unsupported frames or teleport
+CAPE_WALK 17/17 frames=14836 m=1151.39528724086 largest stride=0.09670593589544 unsupported=0

@@ -1,0 +1,16 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=878
+PASS start on previous seawall
+PASS native collision ShopGround
+PASS native collision ShopRoute
+PASS native collision LittleShop
+PASS glass door ray hits the front low rail, not a house
+PASS old quay to lower lane via red shed: horizontal 61.48 m; height 1.44 -> 3.25; target error 0.12; position (-471.1121, 3.25332, -312.3111)
+PASS angled lower road to the transverse shop apron: horizontal 7.93 m; height 3.25 -> 3.23; target error 0.17; position (-475.0098, 3.230133, -305.6817)
+ROUTE BLOCKED under the shop beam aiming (-477.15, 3.24, -304.11) actual=(-476.0063, 3.246516, -304.9365)
+  CONTACT /root/SummerIsland/Landmarks/LittleShop/ShopStructure at (-476.226, 4.756894, -304.744) n=(0.75244, 0.0, -0.658661)
+FAIL under the shop beam: horizontal 1.25 m; height 3.23 -> 3.25; target error 1.41; position (-476.0063, 3.246516, -304.9365)
+PASS flight and position discontinuity check
+PASS ground support and dry minimum
+VILLAGE_QA 9/10 steps=1432 horizontal_m=70.6567955343053 largest_frame_m=0.05536834895611 max_air=0 flight_frames=0 min_y=1.43613600730896 waypoints=18 max_waypoint_y_error=0.03586399555206

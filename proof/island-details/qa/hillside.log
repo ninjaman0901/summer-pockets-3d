@@ -1,0 +1,71 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=878
+PASS only selected MarketStreet homes, index=14
+PASS door 14 reached at (-341.6446, 4.102944, -5.885264)
+PASS return 14 to lane
+PASS solid 14 local x -2.56, z 2.74
+PASS solid 14 local x 2.56, z 2.74
+PASS solid 14 local x 1.25, z 2.89
+PASS solid 14 local x -1.39, z 1.91
+PASS only selected MarketStreet homes, index=15
+PASS door 15 reached at (-349.5897, 4.093482, -5.897251)
+PASS return 15 to lane
+PASS solid 15 local x -2.56, z 2.74
+PASS solid 15 local x 2.56, z 2.74
+PASS solid 15 local x 1.25, z 2.89
+PASS solid 15 local x -1.39, z 1.91
+PASS only selected MarketStreet homes, index=16
+PASS door 16 reached at (-357.5848, 4.083533, -5.884785)
+PASS return 16 to lane
+PASS solid 16 local x -2.56, z 2.74
+PASS solid 16 local x 2.56, z 2.74
+PASS solid 16 local x 1.25, z 2.89
+PASS solid 16 local x -1.39, z 1.91
+PASS only selected MarketStreet homes, index=17
+PASS door 17 reached at (-365.6498, 4.020707, -5.880309)
+PASS return 17 to lane
+PASS solid 17 local x -2.56, z 2.74
+PASS solid 17 local x 2.56, z 2.74
+PASS solid 17 local x 1.25, z 2.89
+PASS solid 17 local x -1.39, z 1.91
+PASS only selected MarketStreet homes, index=18
+PASS door 18 reached at (-346.3667, 4.098452, -18.11185)
+PASS return 18 to lane
+PASS solid 18 local x -2.56, z 2.74
+PASS solid 18 local x 2.56, z 2.74
+PASS solid 18 local x 1.25, z 2.89
+PASS solid 18 local x -1.39, z 1.91
+PASS only selected MarketStreet homes, index=19
+PASS door 19 reached at (-354.3885, 4.090281, -18.09368)
+PASS return 19 to lane
+PASS solid 19 local x -2.56, z 2.74
+PASS solid 19 local x 2.56, z 2.74
+PASS solid 19 local x 1.25, z 2.89
+PASS solid 19 local x -1.39, z 1.91
+PASS only selected MarketStreet homes, index=20
+PASS door 20 reached at (-362.3855, 4.071059, -18.13096)
+PASS return 20 to lane
+PASS solid 20 local x -2.56, z 2.74
+PASS solid 20 local x 2.56, z 2.74
+PASS solid 20 local x 1.25, z 2.89
+PASS solid 20 local x -1.39, z 1.91
+PASS only selected MarketStreet homes, index=21
+PASS door 21 reached at (-370.3431, 4.079947, -18.12613)
+PASS return 21 to lane
+PASS solid 21 local x -2.56, z 2.74
+PASS solid 21 local x 2.56, z 2.74
+PASS solid 21 local x 1.25, z 2.89
+PASS solid 21 local x -1.39, z 1.91
+PASS only selected MarketStreet homes, index=22
+PASS door 22 reached at (-378.2808, 4.10091, -18.11775)
+PASS return 22 to lane
+PASS solid 22 local x -2.56, z 2.74
+PASS solid 22 local x 2.56, z 2.74
+PASS solid 22 local x 1.25, z 2.89
+PASS solid 22 local x -1.39, z 1.91
+PASS nine distinct exteriors, no other lots
+PASS walk through the street
+PASS run back without relocating
+PASS continuous floor contact
+MARKET STREET 67/67 travelled=255.918537269346 max jump=0.0901053994894 unsupported=0

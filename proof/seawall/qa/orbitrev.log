@@ -1,0 +1,24 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=793
+PASS shipping quay spawn
+PASS quay_finish met=67.538 frames=763 airborne=0 err=0.064 actual=(-587.3284, 1.487201, -338.7993)
+PASS wharfwest met=1513.564 frames=16837 airborne=0 err=0.075 actual=(-49.99538, 0.821593, 317.8251)
+PASS sand met=3.113 frames=47 airborne=0 err=0.121 actual=(-49.04769, 1.042471, 314.884)
+PASS lowlight met=87.450 frames=986 airborne=0 err=0.066 actual=(-53.23516, 4.455064, 241.971)
+PASS cliff met=112.656 frames=1264 airborne=0 err=0.096 actual=(0.294336, 3.737272, 164.7394)
+PASS outlook met=225.516 frames=2521 airborne=0 err=0.063 actual=(98.04029, 2.714552, 63.81923)
+PASS headland met=42.823 frames=488 airborne=0 err=0.109 actual=(78.43059, 2.754987, 46.59102)
+PASS pierout met=51.624 frames=587 airborne=0 err=0.050 actual=(40.12178, 2.05017, 14.8042)
+PASS port met=25.641 frames=300 airborne=0 err=0.071 actual=(28.50653, 2.03013, -2.898799)
+PASS culvert met=624.021 frames=6957 airborne=0 err=0.131 actual=(-105.8598, 1.41826, -228.3947)
+PASS shore met=53.869 frames=615 airborne=0 err=0.140 actual=(-153.6871, 2.36736, -226.0784)
+PASS northbay met=151.028 frames=1696 airborne=0 err=0.060 actual=(-250.7925, 2.311256, -290.2218)
+PASS jetty met=3.653 frames=53 airborne=0 err=0.070 actual=(-254.1779, 2.31486, -291.5318)
+PASS shopcut met=270.302 frames=3018 airborne=0 err=0.075 actual=(-474.2003, 2.159701, -337.1482)
+PASS quay_depart met=47.378 frames=550 airborne=0 err=0.066 actual=(-519.7341, 1.436546, -338.6646)
+SEAWALL_AUDIT reverse=true distance_m=3280.17450315354 closure_m=0.06601499766111 frames=36682 flight=0 air=0 largest_tick=0.09540601074696 peak_tick_grade=0.61802240728022 y_min=0.81548118591309 y_max=5.03007841110229 +m=36.6065647602081 -m=36.6061550378799
+PASS actual closed circuit, all coast interfaces reached
+PASS flight and position discontinuity check
+PASS ground support and dry minimum
+VILLAGE_QA 19/19 steps=36682 horizontal_m=3280.17450315354 largest_frame_m=0.09540601074696 max_air=0 flight_frames=0 min_y=0.81548118591309 waypoints=1992 max_waypoint_y_error=0.05914211273193

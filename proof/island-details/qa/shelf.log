@@ -1,0 +1,32 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=878
+PASS walkway, rock and wall physics present
+PASS open cell 1, narrow deck, clear air on both sides and below
+PASS open cell 2, narrow deck, clear air on both sides and below
+PASS open cell 3, narrow deck, clear air on both sides and below
+PASS open cell 4, narrow deck, clear air on both sides and below
+PASS pier under joint 1
+PASS pier under joint 2
+PASS pier under joint 3
+PASS walking surface and collisions agree within 5 mm, cells=78 missed=0
+PASS real door at -245.45
+PASS real door at -251.51
+PASS open rear window
+PASS side window
+PASS the full JettyLane spur to the new junction
+PASS approach on foot stopped at (-242.1386, 1.924996, -309.5289)
+PASS physical edge: direction=-1.0 sprint=false furthest=0.44858485460281 m; walked back
+PASS physical edge: direction=1.0 sprint=false furthest=0.44847443699837 m; walked back
+PASS physical edge: direction=-1.0 sprint=true furthest=0.4483922123909 m; walked back
+PASS physical edge: direction=1.0 sprint=true furthest=0.44908079504967 m; walked back
+PASS continue to both shelters stopped at (-245.2943, 1.450788, -318.6392)
+PASS north room stopped at (-245.448, 1.450788, -314.3762)
+PASS branch to the second opening stopped at (-251.3205, 1.450788, -318.5908)
+PASS south room stopped at (-251.4972, 1.450788, -314.5429)
+PASS out to open fishing stone stopped at (-247.4864, 1.450788, -320.3445)
+PASS return from stone stopped at (-245.5901, 1.450788, -318.8473)
+PASS running return stopped at (-251.9485, 2.308408, -291.9685)
+PASS walk inland along JettyLane
+PASS continuous dry floor, no warps
+OUTER_SHELF 28/28 steps=4418 distance=284.772891230881 max_step=0.09404496848583 max_air=0

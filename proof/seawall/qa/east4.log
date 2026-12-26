@@ -1,0 +1,15 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=793
+PASS lane 0 reverse=false actual 48.40m (-236.8071, 13.66155, -268.0413) goal (-236.81, 13.66873, -268.25) error 0.209
+PASS lane 0 reverse=true actual 48.22m (-236.3923, 4.116627, -219.5333) goal (-236.39, 4.115929, -219.55) error 0.017
+PASS lane 1 reverse=false actual 21.49m (-214.9333, 7.682476, -236.9833) goal (-214.76, 7.67347, -236.98) error 0.174
+PASS lane 1 reverse=true actual 21.36m (-236.5747, 8.226753, -237.2468) goal (-236.51, 8.219458, -237.25) error 0.065
+PASS lane 2 reverse=false actual 24.99m (-216.6517, 9.913491, -247.223) goal (-216.49, 9.898726, -247.22) error 0.162
+PASS lane 2 reverse=true actual 24.95m (-241.7352, 10.16242, -247.3756) goal (-241.71, 10.15949, -247.52) error 0.147
+PASS lane 3 reverse=false actual 22.59m (-222.3382, 12.85674, -257.8828) goal (-222.13, 12.58957, -257.89) error 0.339
+PASS lane 3 reverse=true actual 22.41m (-245.009, 11.43582, -257.3265) goal (-245.0, 11.41276, -257.32) error 0.026
+PASS lane 4 reverse=false actual 17.37m (-227.9133, 14.11983, -268.4098) goal (-227.72, 14.08115, -268.42) error 0.197
+PASS lane 4 reverse=true actual 17.20m (-245.3926, 12.85394, -267.7991) goal (-245.36, 12.85482, -267.79) error 0.034
+PASS grade checks, no airborne frames or jumps
+EAST_LANES 11/11 airborne=0 max_tick=0.09154441952705 total_m=268.979339833837 frames=4118

@@ -1,0 +1,21 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=795
+PASS start facing village on landing
+PASS through gate to open bow deck
+PASS walk ashore
+PASS grass and fishing pier
+PASS return from shore
+PASS opposite quay
+PASS exit to town
+PASS continuous contact
+PASS quay/deck at 48.0 -3.0
+PASS quay/deck at 48.0 5.0
+PASS quay/deck at 48.0 11.0
+PASS quay/deck at 56.0 -3.0
+PASS quay/deck at 56.0 5.0
+PASS quay/deck at 56.0 11.0
+PASS quay/deck at 65.0 -3.0
+PASS quay/deck at 65.0 5.0
+PASS quay/deck at 65.0 11.0
+Berth 17/17 unsupported 0

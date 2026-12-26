@@ -1,0 +1,25 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+PORT4_ROADSIDE_READY batches=878
+PASS real launch 11
+PASS old seawall to split: horizontal 46.39 m; height 1.44 -> 2.81; target error 0.14; position (-471.0032, 2.807775, -327.3906)
+PASS normal eye S02-ramp (-471.0032, 4.457776, -327.3906) FOV 65.0
+PASS approach 10: horizontal 6.39 m; height 2.81 -> 3.07; target error 0.10; position (-471.0001, 3.073048, -320.9964)
+PASS normal eye S03-10 (-471.0001, 4.723048, -320.9964) FOV 65.0
+PASS approach 11: horizontal 3.89 m; height 3.07 -> 3.24; target error 0.11; position (-471.0, 3.24229, -317.1083)
+PASS normal eye S03-11 (-471.0, 4.89229, -317.1083) FOV 65.0
+PASS approach 12: horizontal 1.97 m; height 3.24 -> 3.25; target error 0.14; position (-471.0, 3.246935, -315.1353)
+PASS normal eye S03-12 (-471.0, 4.896935, -315.1353) FOV 65.0
+PASS approach 13: horizontal 2.82 m; height 3.25 -> 3.25; target error 0.12; position (-471.1121, 3.253337, -312.3132)
+PASS normal eye S03-13 (-471.1121, 4.903337, -312.3132) FOV 65.0
+PASS approach 14: horizontal 2.46 m; height 3.25 -> 3.25; target error 0.11; position (-471.5745, 3.246899, -309.9014)
+PASS normal eye S03-14 (-471.5745, 4.896899, -309.9014) FOV 65.0
+PASS to side of ice box: horizontal 5.56 m; height 3.25 -> 3.23; target error 0.14; position (-475.0349, 3.230427, -305.6647)
+PASS normal eye S03-post (-475.0349, 4.880427, -305.6647) FOV 65.0
+PASS under repaired post: horizontal 2.47 m; height 3.23 -> 3.25; target error 0.16; position (-477.029, 3.246655, -304.2126)
+PASS normal eye S04-post (-477.029, 4.896655, -304.2126) FOV 65.0
+PASS normal eye S05-joint (-477.029, 4.896655, -304.2126) FOV 65.0
+PASS normal eye S07-court (-477.029, 4.896655, -304.2126) FOV 65.0
+PASS flight and position discontinuity check
+PASS ground support and dry minimum
+VILLAGE_QA 21/21 steps=1563 horizontal_m=71.970289661549 largest_frame_m=0.05536834895611 max_air=0 flight_frames=0 min_y=1.43613600730896 waypoints=19 max_waypoint_y_error=0.03586399555206
