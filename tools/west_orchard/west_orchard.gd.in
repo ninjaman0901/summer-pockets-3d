@@ -1,0 +1,63 @@
+extends RefCounted
+## Mount at the identity-transformed Landmarks root, before cape_light.gd.
+## The whole dressing, including every collision, is optional. Terrain stays native.
+const PATCH = preload("res://assets/village/WestOrchard.glb")
+const PAINT = preload("res://lighting/west_orchard.gdshader")
+const STEMS = %STEMS%
+static func mount(parent: Node3D) -> void:
+	if "--no-west-orchard" in OS.get_cmdline_user_args() or parent.has_node("WestOrchard"):
+		return
+	var grove := PATCH.instantiate() as Node3D
+	grove.name = "WestOrchard"
+	var paints := {}
+	for child in grove.find_children("*","MeshInstance3D",true,false):
+		var part := child as MeshInstance3D
+		var tag := String(part.name)
+		var kind := 0
+		if tag=="MikanShoots" or tag.ends_with("Needles"):
+			kind=1
+		elif tag=="MikanFruit":
+			kind=2
+		elif tag=="TidalGranite":
+			kind=3
+		elif tag in ["Fronds","SaltGrass"]:
+			kind=4
+		if not paints.has(kind):
+			var mat:=ShaderMaterial.new()
+			mat.shader=PAINT
+			mat.set_shader_parameter("surface_kind",kind)
+			if kind==1 or kind==4:
+				var native:=part.get_active_material(0) as BaseMaterial3D
+				if native==null or native.albedo_texture==null:
+					push_error("WestOrchard: missing embedded shoot atlas on "+tag)
+					continue
+				mat.set_shader_parameter("orchard_atlas",native.albedo_texture)
+			paints[kind]=mat
+		part.material_override=paints[kind]
+		part.add_to_group("NorthPaint")
+		part.lod_bias=64.
+		if kind==4 or kind==2:
+			part.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		# Do not cull a crown and trunk independently across a ridge.
+		if kind==2 or kind==4:
+			part.visibility_range_end=108.
+			part.visibility_range_end_margin=12.
+	# One static body, one compact stem capsule each; never mesh collisions
+	# on the cutout foliage, grass, stones, props or the walking terrain.
+	var body:=StaticBody3D.new()
+	body.name="OrchardStems"
+	body.collision_layer=1
+	body.collision_mask=1
+	for stem in STEMS:
+		var a:=Vector3(stem[0],stem[1],stem[2])
+		var b:=Vector3(stem[3],stem[4],stem[5])
+		var shape:=CapsuleShape3D.new()
+		shape.radius=stem[6]
+		shape.height=(b-a).length()+2.*shape.radius
+		var part:=CollisionShape3D.new()
+		part.shape=shape
+		part.position=(a+b)*.5
+		part.quaternion=Quaternion(Vector3.UP,(b-a).normalized())
+		body.add_child(part)
+	grove.add_child(body)
+	parent.add_child(grove)

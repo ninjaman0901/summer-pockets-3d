@@ -5,11 +5,11 @@ signal view_changed(index:int)
 const EXTERIOR := [Vector3(-87.,19.8,328.),Vector3(-71.4,16.7,320.33),48.5]
 const BALCONY := [Vector3(-68.5,17.03,321.69),Vector3(-51.5,4.1,298.),48.]
 # All shoreline views use this same live world. The body stays on dry ground.
-const SURF := [Vector3(-514.70,1.35,-342.65),Vector3(-523.,4.46,-329.88),39.]
-const ABOVE_BEND := [Vector3(-530.,17.01,-315.5),Vector3(-525.7,2.5,-333.),39.]
-const PAVEMENT := [Vector3(-533.26,13.59,-302.),Vector3(-532.4,8.49,-325.),58.]
+const SURF := [Vector3(77.497701084,1.350000000,244.874760675),Vector3(73.189372463,4.460000000,230.266502583),39.]
+const ABOVE_BEND := [Vector3(66.812553907,17.010000000,215.599512943),Vector3(77.315368862,2.500000000,230.242971483),39.]
+const PAVEMENT := [Vector3(58.673236448,13.590000000,204.346552830),Vector3(75.591621703,8.490000000,219.951290584),58.]
 # Look orthogonally across the water, leaving the physical visitor ashore.
-const SEABOARD := [Vector3(-490.6,1.53,-351.2),Vector3(-490.6,1.53,-339.),24.]
+const SEABOARD := [Vector3(68.328453425,1.530000000,268.746027867),Vector3(59.057815906,1.530000000,260.815373418),24.]
 const CAMPUS := [Vector3(-293.4397, 41.5093, -195.6803),Vector3(-288.4684, 24.0439, -160.0398),41.7130]
 const SEAWALL := [Vector3(-506.87867,2.22418,-195.18444),Vector3(-504.91330,2.05218,-215.61261),22.14]
 const MARINA := [Vector3(76.21699,8.91686,-5.662137),Vector3(69.34647,7.042821,-19.989871),65.]

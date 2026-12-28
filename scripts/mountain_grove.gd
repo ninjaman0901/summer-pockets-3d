@@ -49,3 +49,27 @@ static func apply_to(parent: Node3D) -> void:
 			part.material_override = shaders[kind]
 	parent.add_child(grove)
 
+
+	# M. This grove and its collisions are constructed before the player is
+	# released. The grove is parented at the original production origin.
+	var bend := preload("res://assets/village/AoBend.glb").instantiate() as Node3D
+	bend.name="GrayBend"
+	bend.position=-grove.position
+	grove.add_child(bend)
+	var tree := preload("res://assets/village/AoCitron.glb").instantiate() as Node3D
+	tree.name="OrangeGrove"
+	tree.position=Vector3(-96.5,43.68,110.85)-grove.position
+	tree.rotation.y=-PI*.5
+	grove.add_child(tree)
+	var solid:=StaticBody3D.new()
+	solid.name="TreeFeet"
+	solid.position=-grove.position
+	grove.add_child(solid)
+	for row in preload("res://assets/village/ao_woods.json").data.stems+preload("res://assets/village/ao_poles.json").data:
+		var trunk:=CylinderShape3D.new()
+		trunk.height=4.2
+		trunk.radius=row[3]
+		var c:=CollisionShape3D.new()
+		c.position=Vector3(row[0],row[1]+1.7,row[2])
+		c.shape=trunk
+		solid.add_child(c)

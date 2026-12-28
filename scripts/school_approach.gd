@@ -25,17 +25,19 @@ static func dress(root:Node3D)->void:
 		var mat:=ShaderMaterial.new()
 		var key:=String(m.name)
 		if key=="SchoolBark":preload("res://scripts/school_trees.gd").transplant(m)
-		if key in ["SchoolLaneCut","SchoolBank","SchoolEastBank"]:
-			mat.shader=preload("res://lighting/lane_banks.gdshader")
+		if key in ["SchoolLaneCut","SchoolBank","SchoolEastBank","SchoolWestBank"]:
+			mat.shader=preload("res://lighting/school_banks_natural.gdshader")
+			preload("res://scripts/home_approaches.gd").bind(mat)
+			mat.set_shader_parameter("brush",preload("res://scripts/summer_sward.gd").paint(0).get_shader_parameter("brush"))
 		elif key=="SchoolShortcut":
 			mat.shader=preload("res://lighting/lane_concrete.gdshader")
 			m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		else:
 			mat.shader=preload("res://lighting/lane_paint.gdshader")
-			mat.set_shader_parameter("finish",{"HamGlass":4,"HamRidges":1,"HamStones":2,"SchoolBlock":2,"SchoolSteel":3}.get(key,0))
+			mat.set_shader_parameter("finish",{"TinEaves":1,"MetalDrips":3,"HamGlass":4,"HamRidges":1,"HamStones":2,"SchoolBlock":2,"SchoolSteel":3}.get(key,0))
 			m.add_to_group("NorthPaint")
 		m.material_override=mat
-		m.lod_bias=12.
+		m.lod_bias=128. if key=="SchoolBark" else 12.
 
 static func dress_campus(root:Node3D)->void:
 	for m in root.find_children("*","MeshInstance3D",true,false):
@@ -44,6 +46,7 @@ static func dress_campus(root:Node3D)->void:
 		if key=="SchoolBark":preload("res://scripts/school_trees.gd").transplant(m)
 		if key=="GateRoad":
 			mat.shader=preload("res://lighting/campus_entry.gdshader")
+			mat.set_shader_parameter("brush",preload("res://scripts/summer_sward.gd").paint(0).get_shader_parameter("brush"))
 			m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		else:
 			mat.shader=preload("res://lighting/lane_paint.gdshader")

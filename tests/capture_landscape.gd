@@ -10,7 +10,7 @@ const VIEWS := [
     ["top",Vector3(-311, 660, 2.9),Vector3(-311, 0, 3),60],
     ["bay",Vector3(85, 21, -6),Vector3(-15, 6, 18),50],
     ["reservoir",Vector3(-219, 44, -63),Vector3(-255, 6, -130),59],
-    ["beach",Vector3(-115, 3, -215),Vector3(-163, 2, -223),63],
+    ["beach",Vector3(-79, 3, -215),Vector3(-127, 2, -223),63],
     ["west",Vector3(-320, 5.85, 16),Vector3(-320, 5, 56),68],
     ["ridge",Vector3(-190, 148, 232),Vector3(-224, 5, 25),61],
     ["walk",Vector3(-241, 8.1, -85),Vector3(-262, 5, -119),63],
@@ -22,7 +22,7 @@ const VIEWS := [
     ["schoolroad",Vector3(-202, 11, 75),Vector3(-247, 5, 64),65],
     ["approach",Vector3(-99, 10, 281),Vector3(-76, 17, 307),65],
     ["village",Vector3(-311, 18, 47),Vector3(-337, 5, 35),62],
-    ["seaside",Vector3(-93, 4.48, -209),Vector3(-151, 3.8, -207),62],
+    ["seaside",Vector3(-57, 4.48, -209),Vector3(-115, 3.8, -207),62],
 ]
 
 func _initialize() -> void:

@@ -21,7 +21,7 @@ class GLB:
         a=self.doc['accessors'][idx]
         v=self.doc['bufferViews'][a['bufferView']]
         assert not v.get('byteStride')
-        typ={5126:'<f4',5125:'<u4',5123:'<u2'}[a['componentType']]
+        typ={5126:'<f4',5125:'<u4',5123:'<u2',5121:'u1'}[a['componentType']]
         n={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4}[a['type']]
         return np.frombuffer(self.raw,typ,a['count']*n,self.bin+v.get('byteOffset',0)+a.get('byteOffset',0)).reshape(-1,n)
     def read(self,name,kind='POSITION'):

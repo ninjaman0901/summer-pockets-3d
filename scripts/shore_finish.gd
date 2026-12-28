@@ -15,6 +15,13 @@ static func dress(node:Node3D)->void:
 			mat.set_shader_parameter("face",face)
 			paint[face]=mat
 		part.material_override=paint[face]
+		if group=="Surf":
+			var series:int={"shopcut":1,"northbay":2,"culvert":3,"wharfwest":4}.get(String(part.name).get_slice("_",1),0)
+			if series!=0:
+				var local_mat:=paint[face].duplicate() as ShaderMaterial
+				local_mat.set_shader_parameter("shore_series",series)
+				if series==4:local_mat.set_shader_parameter("headland_wear",preload("res://scripts/woodland_street.gd").headland())
+				part.material_override=local_mat
 		part.add_to_group("NorthPaint")
 		part.lod_bias=128.
 		if group in ["Surf","SandSlip","SandLip"]:part.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -22,6 +29,17 @@ static func dress(node:Node3D)->void:
 			part.visibility_range_end=241. if group!="Lines" else 324.
 			part.visibility_range_end_margin=14.
 			part.lod_bias=8. if group=="Stone" else 24.
+			if part.name in [&"Pine_northbay_00",&"Pine_northbay_01",&"Pine_shopcut_00",&"Pine_shopcut_01",&"Pine_shopcut_02"]:
+				# Match the village crown batches; separate AABB-centre tests
+				# used to leave one side of the model behind.
+				part.visibility_range_end=0.
+				part.visibility_range_end_margin=0.
+				part.lod_bias=128.
+			elif part.name in [&"Stone_northbay_00",&"Stone_northbay_01",&"Stone_shopcut_00",&"Stone_shopcut_01"]:
+				# Where the roots are attached to a stone face, keep it
+				# visible with its original small alpine brush.
+				part.visibility_range_end=0.
+				part.visibility_range_end_margin=0.
 	if node.name!="SeawallFinish":return
 	for pos in preload("res://assets/village/shoreside.json").data.poles:
 		var pole:=StaticBody3D.new()

@@ -1,0 +1,139 @@
+{
+  "input": "046124c5e1f4a780ffe29236ccba6265a122630e191d29554d764e6100ea894f",
+  "extra_collision": 0,
+  "physical_stems": 631,
+  "second_crown_parents": [
+    42,
+    461,
+    419,
+    59,
+    32,
+    456,
+    346,
+    11,
+    52,
+    398,
+    576,
+    64,
+    229,
+    516,
+    593,
+    313,
+    38,
+    538,
+    282,
+    537,
+    491,
+    149,
+    363,
+    104,
+    438,
+    592,
+    244,
+    417,
+    586,
+    487,
+    267,
+    50,
+    45,
+    400,
+    118,
+    571,
+    361,
+    404,
+    10,
+    311,
+    218,
+    441,
+    331,
+    464,
+    112,
+    83,
+    532,
+    13,
+    234,
+    306,
+    26,
+    100,
+    188,
+    578,
+    310,
+    517,
+    317,
+    360,
+    57,
+    529
+  ],
+  "components": {
+    "upper": {
+      "count": 60,
+      "camp_pool": 23,
+      "inland": 37,
+      "anchor_error_max_m": 7e-06,
+      "height_m_min_median_max": [
+        3.53,
+        5.449,
+        8.334
+      ],
+      "distance_to_walk_m": [
+        3.16,
+        7.834,
+        13.997
+      ],
+      "path_gap_nominal_m": [
+        0.98,
+        3.028,
+        8.551
+      ],
+      "pond_origin_min_m": 11.3585,
+      "distance_to_tents_rect_min_m": 3.0432
+    },
+    "bushes": {
+      "count": 203,
+      "camp_pool": 39,
+      "inland": 164,
+      "anchor_error_max_m": 9e-06,
+      "height_m_min_median_max": [
+        0.333,
+        0.849,
+        1.516
+      ],
+      "distance_to_walk_m": [
+        1.419,
+        4.19,
+        14.855
+      ],
+      "path_gap_nominal_m": [
+        0.841,
+        2.917,
+        13.705
+      ],
+      "pond_origin_min_m": 11.1034,
+      "distance_to_tents_rect_min_m": 1.1222
+    },
+    "sprays": {
+      "count": 799,
+      "camp_pool": 203,
+      "inland": 596,
+      "anchor_error_max_m": 7e-06,
+      "height_m_min_median_max": [
+        0.06,
+        0.25,
+        0.509
+      ],
+      "distance_to_walk_m": [
+        0.733,
+        2.564,
+        15.223
+      ],
+      "path_gap_nominal_m": [
+        0.592,
+        2.186,
+        14.969
+      ],
+      "pond_origin_min_m": 10.8256,
+      "distance_to_tents_rect_min_m": 0.7678
+    }
+  },
+  "output": "f4cbdcbea7b7174ef53e7a55b6167871ffa3adbe779a5df626bbcee955bae1be"
+}

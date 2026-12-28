@@ -10,10 +10,10 @@ config_version=5
 
 [application]
 
-config/name="Summer Pockets | Torishirojima · Cape Forest · Island Walk"
+config/name="Summer Pockets | 鸟白岛 · VillageWeave"
 run/main_scene="res://scenes/main_island.tscn"
 config/use_custom_user_dir=true
-config/custom_user_dir_name="SummerPocketsIslandCapeForest"
+config/custom_user_dir_name="SummerPocketsIslandSchoolHamletsK"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 
 [display]

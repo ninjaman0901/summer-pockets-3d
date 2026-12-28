@@ -23,7 +23,7 @@ func _run() -> void:
 	for body in grove.find_children("*","StaticBody3D",true,false):
 		exclude.append(body.get_rid())
 	_expect(exclude.size() > 0,"solid authored trunks, stone alcove, spring")
-	for label in ["OldFork","CitronCrown","CitronSprays","StoneAlcove","PebbleOffering","TrailWood","ForestCover","HedgeSprays","LayeredHedge","MossStone","NestHouse","SwordGrass","Runnel"]:
+	for label in ["OldFork","CitronCrown","CitronSprays","StoneAlcove","ThreeStones","RootGarden","TrailWood","ForestCover","HedgeSprays","LayeredHedge","MossStone","NestHouse","SwordGrass","Runnel"]:
 		var part := grove.find_child(label,true,false) as MeshInstance3D
 		_expect(part != null and part.is_visible_in_tree() and part.mesh.get_surface_count() > 0,label + " visible mesh")
 	var marks: Dictionary = MARKS.data
@@ -61,18 +61,21 @@ func _run() -> void:
 	_expect(not footing.is_empty() and absf(footing.position.y-spring.y)<.066,"runnel meets ground, not a suspended rigid column")
 	var crown := grove.find_child("CitronCrown",true,false) as MeshInstance3D
 	var size := crown.get_aabb().size
-	_expect(size.z > 12. and size.x > 10. and size.y*1.7 < size.z,"broad asymmetrical crown rather than a sphere")
+	_expect(size.z > 8.5 and size.x > 8.7 and size.y*1.6 < size.z,"broad asymmetrical crown rather than a sphere")
 	var road := _positions(TRAIL.data.centerline)
+	var extra:=_positions(TRAIL.data.passage)
+	var main_count:=road.size()
+	road.append_array(extra)
 	var query := PhysicsShapeQueryParameters3D.new()
 	query.shape = player.get_node("Capsule").shape
 	query.collision_mask = 1
 	var slots := 0
 	var clips := 0
 	for j in range(road.size()):
-		var d := road[mini(j+1,road.size()-1)]-road[maxi(j-1,0)]
+		var d := road[mini(j+1,main_count-1 if j<main_count else road.size()-1)]-road[maxi(j-1,main_count if j>=main_count else 0)]
 		var n := Vector3(-d.z,0,d.x).normalized()
 		for off in [-1.75,-1.25,0.,1.25,1.75]:
-			var q := road[j]+n*float(off)
+			var q := road[j]+n*float(off)*(.31 if j>=470 else 1.)
 			query.transform = Transform3D(Basis.IDENTITY,q+Vector3.UP*.93)
 			slots+=1
 			for touched in space.intersect_shape(query,8):

@@ -112,8 +112,8 @@ void fragment() {
 	// across the 0.8m outer shoulders -> ~0.44 at center. Discarding the outer
 	// verge lets real IslandGround-col grass & hillside shade show through with
 	// zero artificial green stripe and a genuinely meandering wavy trail edge!
-	float trail_alpha = smoothstep(0.185, 0.365, tint.r + (verge_alpha_n - 0.50) * 0.24);
-	float trail_mask = smoothstep(0.46, 0.90, trail_alpha);
+	float trail_alpha = smoothstep(0.114, 0.278, tint.r + (verge_alpha_n - 0.50) * 0.147);
+	float trail_mask = smoothstep(0.214, 0.415, tint.r + (verge_alpha_n-0.50)*0.163);
 
 	float alpha_cut = mix(trail_alpha, paved_alpha, is_paved);
 	float road_mask = mix(trail_mask, paved_mask, is_paved);

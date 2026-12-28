@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode specular_disabled;
+uniform bool ridge_links=false;
 varying vec2 position_xz;
 varying vec3 chalk;
 float hash2(vec2 p) {
@@ -53,5 +54,22 @@ void fragment() {
                smoothstep(-288.,-269.,p.y);
     ALBEDO*=1.-.204*fork;
     ALBEDO-=vec3(.054,.046,.035)*side*fork;
+    // Outside the last houses the service walk fades into a two-person
+    // worn path, not 175 more metres of bleached concrete. Preserve each
+    // crossing and the entrance to the school shortcut. Same solid tread.
+    float east=smoothstep(-497.,-484.,p.x)*(1.-smoothstep(-448.,-439.,p.x));
+    float west=smoothstep(-675.,-666.,p.x)*(1.-smoothstep(-613.,-602.,p.x));
+    float path=max(east,west)*smoothstep(-285.,-279.,p.y)*(1.-smoothstep(-255.,-250.,p.y));
+    if(ridge_links && path>.001){
+        float warp=.08*sin(UV.x*.37)+.086*blot+.038*surface;
+        float bank=abs(warp+UV.y)+.133*surface+.16*grit;
+        // Only the shoulder of the thin visual topping is feathered out.
+        // Its real, continuous grass substrate and collision stay intact.
+        if(bank>1.41-.672*path+.057*grain(p*27.)) discard;
+        float edge_wear=smoothstep(.37,.785,bank);
+        vec3 pressed=mix(vec3(.392,.326,.219),vec3(.529,.47,.352),.54+.85*blot)+vec3(aggregate*.77-.058*abs(UV.y));
+        vec3 green=mix(vec3(.144,.207,.082),vec3(.263,.353,.135),.48+surface)+vec3(.087*grit+.061*blot);
+        ALBEDO=mix(ALBEDO,mix(pressed,green,edge_wear),path);
+    }
     ROUGHNESS=.965;
 }

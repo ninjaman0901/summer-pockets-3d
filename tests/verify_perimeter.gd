@@ -48,7 +48,7 @@ func _run()->void:
 			trace=FileAccess.open(arg.trim_prefix("--trace="),FileAccess.WRITE)
 			trace.store_line("name,frame,x,y,z,grounded")
 	origin=player.position
-	_expect(origin.distance_to(Vector3(-519.8,1.45,-338.66))<.11 and player.is_on_floor() and not player.is_flying,"shipping quay spawn")
+	_expect(origin.distance_to(Vector3(-520.3092,1.462,-338.8))<.11 and player.is_on_floor() and not player.is_flying,"shipping quay spawn")
 	var route:Dictionary=preload("res://assets/village/coast_walk.json").data
 	var edges:Array=route.loop.duplicate(true)
 	var first:=_positions(edges[0].points)
@@ -72,5 +72,5 @@ func _run()->void:
 		if not await _journey(l[0],l[1]):return
 	var close:=player.position.distance_to(origin)
 	print("SEAWALL_AUDIT reverse=",reverse," distance_m=",travelled," closure_m=",close," frames=",frames," flight=",lift_off," air=",airborne," largest_tick=",max_frame_distance," peak_tick_grade=",highest_slope," y_min=",min_height," y_max=",high," +m=",climb," -m=",fall)
-	_expect(close<.34 and absf(travelled-3187.65)<18. and joins.size()==legs.size() and airborne==0 and lift_off==0,"actual closed circuit, all coast interfaces reached")
+	_expect(close<.34 and absf(travelled-3266.397)<18. and joins.size()==legs.size() and airborne==0 and lift_off==0,"actual closed circuit, all coast interfaces reached")
 	_finish()

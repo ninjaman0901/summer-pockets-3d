@@ -175,29 +175,16 @@ func _run() -> void:
 		29.80, 0.45
 	)
 
-	# 9. EP01 Port -> Terraced Hillside Switchback Alleys (dock_homes Tiers 1->4) -> West Ridge Descent -> CountryRoad toward Kato Residence!
-	await _walk_test(
-		"EP01 Port Hillside Switchback Alleys -> CountryRoad to Kato",
-		Vector3(-8.8, 7.48, 22.0),
-		[
-			Vector3(-11.3, 7.45, 22.0),
-			Vector3(-20.8, 9.20, 22.2),
-			Vector3(-29.0, 9.20, 22.8),
-			Vector3(-29.0, 10.6, 18.2),
-			Vector3(-37.0, 13.6, 19.4),
-			Vector3(-37.0, 21.0, 13.5),
-			Vector3(-45.6, 23.5, 18.0),
-			Vector3(-45.6, 25.4, 12.5),
-			Vector3(-52.5, 19.0, 14.8),
-			Vector3(-60.5, 15.5, 18.2),
-			Vector3(-69.5, 11.8, 22.0),
-			Vector3(-79.0,  8.8, 25.5),
-			Vector3(-89.5,  8.8, 29.0),
-			Vector3(-97.0,  6.5, 31.0),
-			Vector3(-103.5, 4.75, 32.5),
-		],
-		4.75, 0.60
-	)
+	# 9. The old flyover ended outside CountryRoad at (-103.5,32.5).
+	# Follow the replacement all the way to the gate. verify_kato_walk also
+	# tests the full journey from the actual unmodified berth in both directions.
+	var walk:Dictionary=preload("res://assets/village/kato_walk.json").data
+	var path:=_positions(walk.scenic)
+	path.append_array(_positions(walk.village))
+	path.append_array(_positions(walk.final))
+	path.append(Vector3(-320.,4.2,46.2))
+	path.append(kato.to_global(Vector3(5.,0.,2.4)))
+	await _walk_test("EP01: port hill via CountryRoad to Kato main gate",Vector3(-8.8,7.48,22.),path,4.20,.30)
 
 	print("ANIME_LANDMARKS ", passes, "/", checks)
 	quit(0 if passes == checks else 1)

@@ -36,7 +36,7 @@ func _run() -> void:
 	if shore==null:
 		quit(1)
 		return
-	for x in [-136.68,-151.32]:
+	for x in [-100.68,-115.32]:
 		var tap:=shore.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(x+1.05,2.93,-222.722),Vector3(x,2.93,-222.722)))
 		_expect(not tap.is_empty() and shore.is_ancestor_of(tap.collider) and absf(tap.position.x-x-.438)<.035,"matching table edge at "+str(x))
 	var surface:=shore.find_child("CastConcrete",true,false) as MeshInstance3D
@@ -64,21 +64,21 @@ func _run() -> void:
 	player.velocity=Vector3.ZERO
 	await _wait(24)
 	_expect(await _go(road,false),"BeachRoad down onto the paved fork")
-	await _trip("first bend", [[-115.3,-217.8],[-116.7,-220.3],[-119.9,-223.65]])
+	await _trip("first bend", [[-79.3,-217.8],[-80.7,-220.3],[-83.9,-223.65]])
 	await _push("from land on east run",-225.10,-1)
-	await _trip("landward verge", [[-120.9,-223.58],[-124.15,-224.81],[-127.72,-226.05]])
+	await _trip("landward verge", [[-84.9,-223.58],[-88.15,-224.81],[-91.72,-226.05]])
 	await _push("from land on west run",-227.56,-1)
-	await _trip("through centre sand gate",[[-126.93,-225.76],[-123.93,-225.31],[-123.59,-226.40],[-123.14,-227.61],[-123.6,-229.05]])
-	await _trip("seaward western run",[[-126.1,-229.35],[-127.61,-228.89]])
+	await _trip("through centre sand gate",[[-90.93,-225.76],[-87.93,-225.31],[-87.59,-226.40],[-87.14,-227.61],[-87.6,-229.05]])
+	await _trip("seaward western run",[[-90.1,-229.35],[-91.61,-228.89]])
 	await _push("from sea on west run",-227.56,1)
-	await _trip("seaward eastern run",[[-125.45,-229.05],[-121.9,-228.51],[-119.86,-226.48]])
+	await _trip("seaward eastern run",[[-89.45,-229.05],[-85.9,-228.51],[-83.86,-226.48]])
 	await _push("from sea on east run",-225.09,1)
-	await _trip("east exit onto C04",[[-118.0,-226.66],[-114,-226.35],[-111,-228],[-111,-232.5],[-111,-242.5]],true)
-	await _trip("C04 back to the road fork",[[-111,-232],[-111,-228],[-112.65,-222.5],[-114.58,-218.77],[-115.4,-217.2]])
-	await _trip("full path to the deck",[[-116.75,-220],[-120.4,-223.31],[-125.94,-225.39],[-131.13,-226.2],[-134.3,-226.85],[-139.36,-225.85],[-142.6,-225.41],[-144,-223.81],[-144,-221.68]],true)
-	await _trip("back beside the ice shop",[[-144,-225.6],[-140,-226.1],[-137.71,-226.9],[-137.71,-231.8]])
-	await _trip("unblocked beach frontage",[[-134.65,-231.12],[-134.65,-228.35],[-134.65,-226.72]])
-	await _trip("west exit to inland gate",[[-130.0,-226.23],[-126.2,-225.37],[-121.74,-223.73],[-118.85,-222.08],[-116.48,-220.08],[-115.0,-215.0],[-115,-207.2]],true)
+	await _trip("east exit onto C04",[[-82,-226.66],[-78,-226.35],[-75,-228],[-75,-232.5],[-75,-242.5]],true)
+	await _trip("C04 back to the road fork",[[-75,-232],[-75,-228],[-76.65,-222.5],[-78.58,-218.77],[-79.4,-217.2]])
+	await _trip("full path to the deck",[[-80.75,-220],[-84.4,-223.31],[-89.94,-225.39],[-95.13,-226.2],[-98.3,-226.85],[-103.36,-225.85],[-106.6,-225.41],[-108,-223.81],[-108,-221.68]],true)
+	await _trip("back beside the ice shop",[[-108,-225.6],[-104,-226.1],[-101.71,-226.9],[-101.71,-231.8]])
+	await _trip("unblocked beach frontage",[[-98.65,-231.12],[-98.65,-228.35],[-98.65,-226.72]])
+	await _trip("west exit to inland gate",[[-94,-226.23],[-90.2,-225.37],[-85.74,-223.73],[-82.85,-222.08],[-80.48,-220.08],[-79,-215.0],[-79,-207.2]],true)
 	_expect(longest_air<8 and max_frame_distance<.28,"continuous footing, no reset or warp")
 	print("SHORE_EDGE ",passes,"/",checks," steps=",frames," distance=",travelled," max_step=",max_frame_distance," max_air=",longest_air)
 	quit(0 if checks==passes else 1)

@@ -4,7 +4,6 @@ extends RefCounted
 ## razor-sharp Japanese calligraphy Label3D signage, and cozy sunset/night warm OmniLight3D pools
 ## to anime-rebuilt/added landmarks and walkable interiors (Kato, Canteen, Hideout, Shrine, Lighthouse, LittleShop, SchoolInterior, KamomeCove).
 const SHADER := preload("res://lighting/anime_building.gdshader")
-const HILL_GRASS_SHADER := preload("res://lighting/island_hill_grass.gdshader")
 const SPRAYS_SHADER := preload("res://lighting/lane_sprays.gdshader")
 const BOWERS := preload("res://scripts/lane_bowers.gd")
 const FINISH_MAP := {
@@ -110,19 +109,27 @@ static func dress(node: Node3D) -> void:
 		var key := String(part.name)
 		if key == "GrassTerrain":
 			if grass_mat == null:
-				grass_mat = ShaderMaterial.new()
-				grass_mat.shader = HILL_GRASS_SHADER
+				grass_mat = preload("res://scripts/summer_sward.gd").paint(2)
 			part.material_override = grass_mat
 			part.lod_bias = 12.0
 			continue
 		var mode: int = FINISH_MAP.get(key, 0)
+		if node.name=="PortHillsideAlleys":
+			if key=="StreetCast":
+				mode=8
+				part.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			elif key=="SplitStone":
+				mode=9
 		if not mats.has(mode):
 			var mat := ShaderMaterial.new()
-			mat.shader = SHADER
+			mat.shader = preload("res://lighting/kato_lane.gdshader") if node.name=="PortHillsideAlleys" else SHADER
 			mat.set_shader_parameter("finish", mode)
+			if node.name=="KamomeCove" and mode==8:
+				mat.set_shader_parameter("is_old_cove",true)
+				mat.set_shader_parameter("old_rail_field",preload("res://scripts/woodland_street.gd").rail())
 			mats[mode] = mat
 		part.material_override = mats[mode]
-		part.lod_bias = 12.0
+		part.lod_bias = 256. if node.name=="PortHillsideAlleys" and key=="StreetCast" else 12.
 		part.add_to_group("NorthPaint")
 		if key == "LampGlow":
 			part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -196,20 +203,15 @@ static func dress(node: Node3D) -> void:
 			if spray_res != null and spray_res.data is Array:
 				_add_foliage(node, spray_res.data)
 		"PortHillsideAlleys":
-			# EP01 Port -> Terraced Hillside Alleys -> CountryRoad -> Kato Residence directional signage & hillside shrubs
-			_add_sign(node, "↑ 坂道・加藤家", Vector3(-11.20, 8.88, 20.40), PI * 0.5, 0.0022, Color("261b12"), 56, 0.0)
-			_add_sign(node, "加藤家 →", Vector3(-44.01, 27.10, 12.26), PI * 0.35, 0.0022, Color("261b12"), 56, 0.0)
-			_add_sign(node, "加藤家 →", Vector3(-101.90, 6.43, 34.40), PI * 0.5, 0.0022, Color("261b12"), 56, 0.0)
-			_add_sign(node, "加藤家 →", Vector3(-249.40, 6.10, 4.85), PI * 0.5, 0.0022, Color("261b12"), 56, 0.0)
-			_add_sign(node, "← 加藤家", Vector3(-316.41, 5.88, 20.56), PI * 0.35, 0.0022, Color("261b12"), 56, 0.0)
+			var lane: Dictionary = preload("res://assets/village/kato_walk.json").data
+			for place in lane.signs:
+				_add_sign(node,place[0],Vector3(place[1],place[2],place[3]),place[4],.00199,Color("35281c"),55)
 			var pa_sprays := load("res://assets/village/port_alleys_sprays.json")
 			if pa_sprays != null and pa_sprays.data is Array:
 				_add_foliage(node, pa_sprays.data)
 		"KamomeCove":
-			# EP05/06 174m Forest Abandoned Railway + 115m Watertight Subterranean Rock Cavern + Grand Captain's Cabin + Cliff Forest!
-			var kc_meta: Dictionary = preload("res://assets/village/kamome_route_waypoints.json").data
-			var ts: Array = kc_meta.trail_sign
-			_add_sign(node, "廃線・洞窟 →", Vector3(ts[0], ts[1], ts[2]), 0.45, 0.0020, Color("2e2016"), 54, 0.0)
+			# H: walk up from forest on foot; steel begins at K14. Only the cave has a warning sign.
+			var kc_meta: Dictionary = preload("res://assets/village/kamome_cove_local.json").data
 			var ps: Array = kc_meta.portal_sign
 			_add_sign(node, "立入禁止", Vector3(ps[0], ps[1], ps[2]), ps[3], 0.0022, Color("9a241e"), 58, 0.0)
 			for cl: Array in kc_meta.cave_lights:
@@ -221,6 +223,7 @@ static func dress(node: Node3D) -> void:
 			var kc_sprays := load("res://assets/village/kamome_cove_sprays.json")
 			if kc_sprays != null and kc_sprays.data is Array:
 				_add_foliage(node, kc_sprays.data)
+			preload("res://scripts/cove_patina.gd").apply(node)
 		"LighthouseInterior":
 			# Tsumugi's Lighthouse Keeper's Room + Spiral Stair Tower warm fluorescent & lantern lighting
 			_add_interior_light(node, Vector3(-3.65, 2.75, -0.55), 8.5, Color("f6f9ff"), 1.05)

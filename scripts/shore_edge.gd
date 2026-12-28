@@ -9,7 +9,7 @@ static func apply_to(parent: Node3D) -> void:
 		return
 	var shore := SCENE.instantiate() as Node3D
 	shore.name = "C034_ShoreEdge"
-	shore.position = Vector3(-130, 0, -225)
+	shore.position = Vector3(-94, 0, -225)
 	for child in shore.find_children("*", "MeshInstance3D", true, false):
 		var part := child as MeshInstance3D
 		part.visibility_range_end = 198.0

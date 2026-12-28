@@ -190,7 +190,8 @@ func _landing_feet(around: Vector3, drop_limit: float) -> Variant:
 	if floor_hit["collider"].get_meta(&"no_landing", false):
 		return null
 	var floor_point: Vector3 = floor_hit["position"]
-	if MOUNTAIN.zone().has_point(Vector2(floor_point.x,floor_point.z)) and get_parent().has_node("Landmarks/MountainTrail"):
+	var on_ridge:=(Rect2(-218.,-60.,174.,84.).has_point(Vector2(floor_point.x,floor_point.z)) or Rect2(-131.,-87.,144.,64.).has_point(Vector2(floor_point.x,floor_point.z))) and get_parent().has_node("Landmarks/HarborRidgeStudy")
+	if on_ridge or (MOUNTAIN.zone().has_point(Vector2(floor_point.x,floor_point.z)) and get_parent().has_node("Landmarks/MountainTrail")):
 		if MOUNTAIN.covered(space,floor_point,.025):
 			return null
 	var floor_normal: Vector3 = floor_hit["normal"]

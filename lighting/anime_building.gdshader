@@ -14,6 +14,9 @@ render_mode cull_disabled, specular_disabled;
 //   6: Shikkui Lime Plaster (hand-troweled clouding + rain drip weathering + warm sunlight bounce)
 //   7: Painted Cloth / Enamel / Noren / Ping-Pong Tabletop (matte painterly pigment + crisp micro-weave)
 //   8: Natural Earth / Cavern Basalt / Woodland Ballast / Beach Sand (true linear RGB, ZERO sidewalk grid seams!)
+#include "res://lighting/rail_glade.gdshaderinc"
+#include "res://lighting/cove_patina.gdshaderinc"
+uniform bool is_old_cove=false;
 uniform int finish = 0;
 uniform int cape_time = 0;
 varying vec3 p;
@@ -148,6 +151,74 @@ void fragment() {
 		EMISSION = c * (cape_time == 2 ? 0.02 : 0.045);
 		lamp_weight = vec3(diffuse);
 		ROUGHNESS = 0.965;
+		if(is_old_cove){
+			vec4 rail=rail_earth(p,n,d);
+			float sunlight=cape_time==2?.023:(cape_time==1?.213:.379);
+			ALBEDO=mix(ALBEDO,rail.rgb,rail.a);
+			EMISSION=mix(EMISSION,rail.rgb*sunlight,rail.a);
+			lamp_weight=mix(lamp_weight,vec3(.84),rail.a);
+			SPECULAR=.5*(1.-rail.a);
+			vec3 rock_pt=p-vec3(-212.,0.,146.);
+			// Only the outward skin exposed by the western extension.
+			// No tints inside the cave, no horizon card or plaster over a gap.
+			if(rock_pt.x < -318.5 && rock_pt.z>126. && rock_pt.z<205.){
+				float west_fall=(1.-smoothstep(-327.5,-318.55,rock_pt.x))*smoothstep(126.,139.,rock_pt.z)*(1.-smoothstep(195.,205.,rock_pt.z));
+				float face_west=smoothstep(-.05,.56,-n.x+.26*abs(n.z))*(1.-smoothstep(.61,.88,abs(n.y)));
+				float mass=ink(vec2(rock_pt.x*.043+rock_pt.z*.115,rock_pt.y*.093-.032*rock_pt.z));
+				float beach_veil=ink(rock_pt.zy*vec2(.61,1.173)-rock_pt.x*.216+mass*.93);
+				float ledge_line=ink(vec2(rock_pt.z*.209+rock_pt.x*.155,rock_pt.y*1.32+mass*3.6+rock_pt.z*.32-.17*rock_pt.x));
+				float flake=ink(vec2(rock_pt.z*2.42+rock_pt.x*1.38,rock_pt.y*3.95-.6*rock_pt.x)+ledge_line*.57);
+				float chalk=smoothstep(.207,.91,.45*mass+.216*beach_veil+.227*ledge_line+.116*flake);
+				vec3 worn_rock=mix(vec3(.205,.216,.189),vec3(.462,.414,.315),chalk);
+				float cut=1.-smoothstep(.062,.256,ledge_line+.055*(flake-.5));
+				worn_rock*=1.-.224*cut;
+				float green_rim=smoothstep(13.4,21.5,rock_pt.y+4.7*(beach_veil-.5)+5.*(mass-.5)) * smoothstep(-.04,.62,n.y+.6*mass-.27);
+				worn_rock=mix(worn_rock,vec3(.201,.273,.111)*(.84+.24*mass+.15*flake),green_rim);
+				float tide=1.-smoothstep(.18,1.96,rock_pt.y+.35*(flake-.51)+.8*(mass-.45));
+				vec3 tide_rock=worn_rock*mix(vec3(1.),vec3(.46,.587,.628),tide);
+				float mantle=west_fall*face_west;
+				ALBEDO=mix(ALBEDO,tide_rock,mantle*.699);
+				EMISSION=mix(EMISSION,tide_rock*sunlight*.458,mantle*.77);
+			}
+			// The five fixed wall lights and the still pool occur only in the side
+			// chamber. This is a local pigment pass; no screen read, TIME or new lights.
+			if (rock_pt.x > -287.0 && rock_pt.x < -265.0 && rock_pt.y > 6.62 && rock_pt.y < 14.40 && rock_pt.z > 157.20 && rock_pt.z < 168.92) {
+			    vec3 cdl0 = rock_pt - vec3(-283.711, 11.409, 162.223);
+			    vec3 cdl1 = rock_pt - vec3(-280.506, 11.027, 161.470);
+			    vec3 cdl2 = rock_pt - vec3(-276.707, 10.498, 161.110);
+			    vec3 cdl3 = rock_pt - vec3(-272.649,  9.994, 161.445);
+			    vec3 cdl4 = rock_pt - vec3(-268.700,  9.489, 162.427);
+			    float cd_d2 = min(min(dot(cdl0,cdl0),dot(cdl1,cdl1)), min(dot(cdl2,cdl2),min(dot(cdl3,cdl3),dot(cdl4,cdl4))));
+			    float cd_lens = exp(-cd_d2 * 1.58) + 0.28 * exp(-cd_d2 * 0.48);
+			    EMISSION += vec3(0.089,0.046,0.016) * cd_lens * (0.70 + 2.8 * c.r);
+			    // Exact 7 m horizontal triangles and the small authored reflection flecks
+			    // 6-11 mm above them. Do not recolor the stone bank, shore, or ground.
+			    bool cd_surface = abs(rock_pt.y - 7.0) < 0.0016 && n.y > 0.9999 && lin_col.b > lin_col.r;
+			    bool cd_broken = rock_pt.y > 7.005 && rock_pt.y < 7.012 && abs(n.y) > 0.9999;
+			    if ((cd_surface || cd_broken) && rock_pt.z > 163.90 && rock_pt.z < 167.92 && rock_pt.x > -281.94 && rock_pt.x < -269.76) {
+			        vec3 cd_eye = normalize(CAMERA_POSITION_WORLD - rock_pt);
+			        float cd_rim = pow(1.0 - clamp(abs(cd_eye.y),0.0,1.0), 2.2);
+			        float cd_fine = ink(rock_pt.xz * vec2(14.1,2.5) + vec2(0.19,1.2));
+			        float cd_wide = ink(rock_pt.xz * vec2(3.7,0.72));
+			        float cd_weight = smoothstep(0.026,0.058,lin_col.g);
+			        float cd_crest = smoothstep(0.51,0.87,cd_fine*0.68 + cd_wide*0.32);
+			        float cd_x = rock_pt.x + (cd_fine - 0.5)*0.21;
+			        float cd_delta = min(abs(cd_x+280.506), min(abs(cd_x+276.707),abs(cd_x+272.649)));
+			        float cd_gold = exp(-cd_delta*cd_delta*5.1)*(0.13 + 0.78*cd_crest);
+			        vec3 cd_water = mix(vec3(0.004,0.010,0.014),vec3(0.014,0.033,0.038),cd_weight);
+			        cd_water *= 0.72 + 0.34*cd_fine + 0.28*cd_wide;
+			        cd_water += vec3(0.015,0.027,0.033) * (cd_rim + 0.42*cd_crest);
+			        cd_water += vec3(0.119,0.065,0.026) * cd_gold;
+			        if (cd_broken) {
+			            cd_water += vec3(0.148,0.086,0.039) * (0.23 + cd_fine) * smoothstep(0.036,0.19,lin_col.r);
+			        }
+			        ALBEDO = lin_col * 0.41;
+			        EMISSION = cd_water;
+			        lamp_weight = vec3(0.16);
+			        ROUGHNESS = 0.36;
+			    }
+			}
+		}
 	} else {
 		float fade = 0.16 * smoothstep(13.0, 86.0, d);
 		vec3 base = mix(c * ambient * vec3(0.985, 0.958, 0.940), vec3(0.82, 0.885, 0.942), fade);
@@ -176,6 +247,18 @@ void fragment() {
 		EMISSION = lift;
 		lamp_weight = vec3(diffuse);
 		ROUGHNESS = 0.965;
+
+	}
+	if (cove_layer>0) {
+		vec4 patina=cove_pigment(p,n,lin_col);
+		if (patina.a>.001) {
+			float sun=cape_time==2?.022:(cape_time==1?.188:.344);
+			if (cove_layer==5) sun*=1.04;
+			ALBEDO=mix(ALBEDO,patina.rgb,patina.a);
+			EMISSION=mix(EMISSION,patina.rgb*sun,patina.a);
+			lamp_weight=mix(lamp_weight,vec3(.838),patina.a);
+			SPECULAR=.0;
+		}
 	}
 }
 

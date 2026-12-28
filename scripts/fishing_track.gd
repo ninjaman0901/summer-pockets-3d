@@ -49,6 +49,12 @@ static func apply_to(parent: Node3D) -> void:
 				part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 				part.visibility_range_end = 114.0
 				part.lod_bias = 128.0 if part.name == &"RainGrille" else 1.0
+			"WillowWood":
+				# The estuary's existing clumps have no distance cutoff.
+				# Keep their own slender forks at exactly the same distances.
+				part.visibility_range_end = 0
+				part.visibility_range_end_margin = 0
+				part.lod_bias = 128.0
 			"EnamelTrellis":
 				part.lod_bias = 5.0
 	parent.add_child(trail)
@@ -70,6 +76,8 @@ static func trim_blades(part:MeshInstance3D,pebbles:=false)->void:
 	var reed_sides:=[Vector2(-245.93,-230.68),Vector2(-259.14,-267.62),
 		Vector2(-259.03,-269.75),Vector2(-243.33,-215.07),Vector2(-251.27,-241.76),
 		Vector2(-259.24,-259.75),Vector2(-260.1,-273.4)]
+	var east_access:=PackedVector2Array([Vector2(-236.3900,-219.5500),Vector2(-236.7300,-217.9000),Vector2(-237.4400,-216.2800),Vector2(-237.9100,-214.2600),Vector2(-238.4800,-212.9500),Vector2(-239.7200,-212.0200),Vector2(-241.7300,-211.8900)])
+	var west_access:=PackedVector2Array([Vector2(-265.2000,-230.0700),Vector2(-262.3100,-229.7800),Vector2(-260.3300,-229.1800),Vector2(-257.0100,-227.8700),Vector2(-252.7000,-226.9400),Vector2(-249.1300,-226.5900),Vector2(-245.6800,-226.6400)])
 	var p:=Vector2(-252.,-292.)-1.18*Vector2(.3705,-.9288)
 	for i in points.size():
 		var v:=points[i]
@@ -81,6 +89,14 @@ static func trim_blades(part:MeshInstance3D,pebbles:=false)->void:
 		bank=bank or q.distance_squared_to(Vector2(-252.81,-249.27))<1.88
 		bank=bank or q.distance_squared_to(Vector2(-245.25,-221.75))<1.69
 		bank=bank or q.distance_squared_to(Vector2(-240.41,-210.76))<1.44
+		# Whole low blades in the two new court entrances. High willow
+		# highlights and untouched stone courses remain as authored.
+		if not pebbles and not bank and v.y<5.52 and q.x> -257. and q.x< -235. and q.y> -230. and q.y< -210.:
+			var trail:PackedVector2Array=east_access if q.y> -221. else west_access
+			for edge_index in range(1,trail.size()):
+				if q.distance_squared_to(Geometry2D.get_closest_point_to_segment(q,trail[edge_index-1],trail[edge_index]))<.5184:
+					bank=true
+					break
 		if not pebbles and not bank and v.z> -27.:
 			for tip:Vector2 in reed_sides:
 				if q.distance_squared_to(tip)<.445:

@@ -1,5 +1,24 @@
 # 鸟白岛 3D 漫游 · Summer Pockets（Godot 4.4.1）
 
+> **当前本地试玩：L · 推箱长街。** [启动与走法](L-试玩说明.md) · [九页实走对照](proof/torii/L版_推箱长街与两端坡地.pdf) · [苍线跨集核查（现状，未重建）](proof/torii/空门苍_山路跨集核对.pdf)。用 `bash visit-lane.sh` 从第一户出发；末尾加 `alley` 看白鸟居，`eastbank` 看东侧坡脚。
+
+> **上一版记录：K · 校前三村。** [试玩说明](K-试玩说明.md) · [十页实走对照](proof/hamlets/鸟白岛_K版_校前三村实走对照.pdf) · [村巷实测图](proof/hamlets/maps/校前三村实测图.png)。执行 `bash visit-hamlets.sh` 从高村出发，或 `bash visit-hamlets.sh gateexit` 从校门里开门出发。下方 J 及此前内容都是历史记录。
+
+> **上一版记录：J · 山腰林径与校前中巷。** [启动与路线](J-试玩说明.md) · [十三页实机与路线对比](proof/hillside/鸟白岛_J版_校前中巷与山腰林径.pdf) · [跨集地点依据](proof/hillside/index.md)。执行 `bash visit-hillside.sh` 从校前中巷出发；原码头启动不变。
+
+> **上一版记录：I · 西村八户与果园岬。** [启动与路线](BREATHING.md) · [十二页实机对比](proof/breathing/西村八户与果园岬_I版实机对照.pdf) · [八户门前小巷](proof/breathing/settlement/estate_plan.png) · [等尺度扩岸图](proof/breathing/west_headland_comparison.png)。原码头启动不变；要从新住区开始，请执行 `bash visit-west.sh`。以下是 H 及更早的版本记录。
+
+> **此前本地试玩：H · 山脚民居与隐径。** [启动与路线](HIDDEN.md) · [十页实机对比](proof/hidden/山脚民居与隐径_H版实机对照.pdf) · [入口图](proof/hidden/鸟白岛-H版住宅与步行路网.png)。以下为 G 及更早记录。
+
+> **此前本地试玩：G · 鸣濑外院、村巷与旧轨（过渡版）。** [启动与路线](WOODLAND.md) · [八页实机对照](proof/woodland/鸣濑外院与旧轨林道_G版实机对照.pdf)。下方为 F 和以前的历史记录。
+
+> **此前本地试玩：F · 校坡、草鞍和灯塔林。** [启动与路线](CONTINUITY.md) · [八页实机对照](proof/continuity/校坡、草鞍与灯塔林_F版实机对照.pdf)。下方为 E 和以前的历史记录。
+
+> **此前本地试玩：E · 港后坡巷与加藤家。** [启动与路线](EPISODE_LANE.md) · [六页同机位对照](proof/episode-lane/港后坡巷与加藤家_E版实机对照.pdf)。以下保留 D 及以前工作记录。
+
+> **当前为自然步行独立试玩版**。[启动与核查说明](NATURAL_WALK.md) · [8 页实机图册](proof/natural-walk/鸟白岛实机核查.pdf) · [350 项位置清单](proof/natural-walk/建筑与地标350项.csv)。
+> 用 `bash run-summer-pockets.sh` 从码头出发。山腰是试位，加藤家仍在原址。文内旧版说明只作历史记录。
+
 基于 **Godot 4.4.1** 制作的非官方、非商业性质《Summer Pockets》鸟白岛（鳥白島）全岛 3D 漫游与室内探索复刻工程。所有 3D 场景、着色器与脚本均独立自建，不包含任何原作官方素材。
 
 > **版权与协议声明 / Copyright & License**
@@ -31,6 +50,7 @@ bash run-cape-forest.sh              # 海岬与林下视角启动
 | **鸟白岛学校（2 层教学楼 + 阁楼）** | `schoolfoyer` / `schoolclass` / `schoollibrary` / `schoolmusic` / `loft` | 可自由步行的双层教室、图书室、音乐室走廊楼梯与屋顶阁楼 |
 | **久岛鸥森林铁道、洞窟与海盗船海湾** | `kamometrail` / `kamomecave` / `piratecove` / `piratecabin` | 约 174m 森林旧轨与岔道、约 115m 封闭岩洞与 28m 三桅海盗船海湾 |
 | **港口山坡村巷与山脊望海路** | `portalleys` / `hillridge` | 多级错层山坡石阶巷道与沿海山脊上坡路 |
+| **加藤家上坡路** | `sidealley` / `homehill` / `lastbend` / `gateinside` | 从主路看鸟居侧巷、最后一段浅色窄坡、两屋之间的转角、门内回望 |
 | **灯塔室内 & 小卖铺室内** | `lighthousein` / `littleshopin` | 可步入探索的灯塔底层/楼梯与粗点心店室内 |
 | **蓄水池、环岛海堤与林间山径** | `reservoir` · `bash run-seawall.sh` · `bash run-mountain.sh` | 水库堤岸、约 3.28km 环岛步行路线、山顶大树与自然化绿坡农田 |
 

@@ -38,7 +38,8 @@ static func branches(part:MeshInstance3D,parent:Node3D)->void:
 # The old school forest extended as far as the JettyLane trailhead. Exactly
 # one detached satellite tree had been planted half a metre off its axis.
 # The entire trunk, forks and the five original terminal sprays travel together.
-const JETTY_SHIFT:=Vector3(4.351,.119,-1.246)
+# H: the former transplant was in the new eastern court entrance.
+const JETTY_SHIFT:=Vector3(8.95916,0.14336,-2.05087)
 static func at_jetty_tree(p:Vector3)->bool:
 	return p.x> -243.51 and p.x< -240.12 and p.z> -215.96 and p.z< -212.94 and p.y>3.11 and p.y<9.52
 

@@ -29,6 +29,11 @@ static func place(parent: Node3D) -> void:
 		var asset_id: String = "MarinCanteen" if site.id == "B02_Shop" else String(site.id)
 		var model := load("res://assets/village/%s.glb" % asset_id) as PackedScene
 		var building := model.instantiate() as Node3D
+		# Only these two lots on the outboard side of the rail were too
+		# tall. Fit compatible one-storey timber and pitched roofs while
+		# retaining each shopfront, lettering, counter, door and footprint.
+		if site.id in ["H_Grocery","H_Blue"] and is_equal_approx(float(site.p[0]),-15.6) and is_equal_approx(float(site.yaw),90.):
+			_low_eaves(building, site.id=="H_Grocery")
 		building.name = site.id
 		building.position = Vector3(site.p[0], site.p[1], site.p[2])
 		building.rotation_degrees.y = site.yaw
@@ -40,6 +45,8 @@ static func place(parent: Node3D) -> void:
 			preload("res://scripts/port_garden.gd").settle(building,false)
 		if lot_index >= 0 and lot_index < HAMLETS.data.size():
 			preload("res://scripts/hill_hamlets.gd").dress(building, lot_index)
+			preload("res://scripts/woodland_street.gd").frontage(building, lot_index)
+			preload("res://scripts/hamlet_finish.gd").dress(building, lot_index)
 		if site.id == "C01_Headland":
 			preload("res://scripts/headland_finish.gd").apply_to(building)
 		if site.id == "B03_School":
@@ -77,16 +84,21 @@ static func place(parent: Node3D) -> void:
 	preload("res://scripts/mountain_trail.gd").apply_to(parent)
 	preload("res://scripts/mountain_access.gd").mark_surface(parent.get_node("MountainTrail"))
 	preload("res://scripts/mountain_grove.gd").apply_to(parent)
+	preload("res://scripts/swale.gd").mount(parent)
+	preload("res://scripts/weave.gd").mount(parent)
 
 
-static func inside_lot(point: Vector2) -> bool:
+static func inside_lot(point: Vector2, scatter_seed:bool=false) -> bool:
 	# Clear a landing and the narrow footpath from ReservoirWalk to the dam.
-	if Rect2(-250.4,-101.0,5.4,20.1).has_point(point):
+	if Rect2(-204.4,-109.,5.4,20.1).has_point(point):
 		return true
 	if point.x > -6.0 and point.x < 21.0 and absf(point.y-5.0)<5.0:
 		return true
 	for lot in STREET.data.lots + HAMLETS.data:
-		if point.distance_squared_to(Vector2(lot.p[0],lot.p[2])) < 26.0:
+		var centre:=Vector2(lot.p[0],lot.p[2])
+		# Consume the historical foliage stream before applying the live cuts.
+		if scatter_seed and lot.has("seed_xz"):centre=Vector2(lot.seed_xz[0],lot.seed_xz[1])
+		if point.distance_squared_to(centre)<26.0:
 			return true
 	for lane in STREET.data.lanes:
 		for i in range(1, lane.size()):
@@ -94,7 +106,7 @@ static func inside_lot(point: Vector2) -> bool:
 			var b := Vector2(lane[i][0],lane[i][1])
 			if point.distance_squared_to(Geometry2D.get_closest_point_to_segment(point,a,b)) < 8.0:
 				return true
-	return _in_sites(point, SITES.data) or _in_sites(point, PLACES.data)
+	return _in_sites(point, SITES.data) or _in_sites(point, active_places())
 
 static func _in_sites(point: Vector2, sites: Array) -> bool:
 	for site in sites:
@@ -102,3 +114,30 @@ static func _in_sites(point: Vector2, sites: Array) -> bool:
 		if absf(delta.x) < site.half[0]+1.5 and absf(delta.y) < site.half[1]+1.5:
 			return true
 	return false
+
+static func _low_eaves(site: Node3D, shop: bool) -> void:
+	var source = preload("res://assets/village/H_Cafe.glb") if shop else preload("res://assets/village/H_Tile.glb")
+	var spare := source.instantiate() as Node3D
+	var count:=0
+	for old in site.get_children():
+		var key:=String(old.name)
+		if key=="Veranda":
+			site.remove_child(old)
+			old.free()
+			continue
+		if key not in ["Timber","Kawara","Windows"] and not key.begins_with("TimberHull"):
+			continue
+		var part:=spare.get_node_or_null(NodePath(key))
+		if part==null:
+			push_error("Missing eave module: "+key)
+			continue
+		part.owner=null
+		for c in part.find_children("*","",true,false):c.owner=null
+		spare.remove_child(part)
+		site.remove_child(old)
+		old.free()
+		site.add_child(part)
+		count+=1
+	spare.free()
+	print("PORCH_EAVES shop=",shop," fitted=",count)
+	if count!=4: push_error("Expected three wall modules and a hull")

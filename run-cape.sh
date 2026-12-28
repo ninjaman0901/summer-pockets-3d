@@ -11,9 +11,9 @@ usage() {
   3 inlet         右岸朝海                       4 return    空泊回望候船廊与门架
   5 across        渡轮离港后的海湾               6 shrine    神社入口
   7 light         岬角拐弯处                     8 lookout   塔外俯瞰 · 日落
-  9 lane          山腰村道 · 由西往东          10 water    水面回望 · J 切换，Esc 回岸
+  9 lane          山腰村道 · 由岬口向海坡          10 water    水面回望 · J 切换，Esc 回岸
   11 shopwalk    顺堤右行 · 下路到小卖铺     12 shop     小卖铺正面与屋隙
-  13 schoolwalk 从店外上学路出发（G 引路，校门按 E） 14 schoolgate 校口望海
+  13 schoolwalk 从北岸上学路出发（G 引路，校门按 E） 14 schoolgate 校口望海
   15 campus   操场朝木楼    16 poolside 池边铁网（靠近按 E，G 开关路线提示）
   17 campusview  高处看全校（Esc 回操场）
   18 dormer   灰瓦上靠左天窗   19 attic 阁楼邻窗，E 推开
@@ -23,14 +23,14 @@ usage() {
   24 loft       阁楼 · 全景   25 gymroof 体育馆蓝屋顶 · 往连廊
   26 seawall   西湾海堤 · 面朝外岬，沿海走可绕回原地
   27 crate     阁楼 · 邻窗前的木箱             28 steps   下村民宅 · 两段台阶
-  29 bayfork   双路岔口 · 左上村巷，右进低路   30 seawallview 海上侧望海堤，Esc 回岸
+  29 bayfork   草岬岔口 · 上坡进村，沿岸走低路   30 seawallview 海上侧望海堤，Esc 回岸
   31 marinaview 小艇泊位 · 反馈同机位，Esc 回草地     32 coppice 林下岔口 · 往西堤
   33 strand     灯塔沙口 · 回看原缓坡         34 westwood 西堤尽头回望林坡
   35 hideout    伙伴秘密基地 · 林间小路入口   36 hideoutin 秘密基地室内 · 乒乓桌与榻榻米
   37 kato       加藤家正门 · 冠木门石垣与仓库 38 canteen  まりん食堂 · 暖帘与门前机车
   39 naruseshrine 鸣濑神社 · 石鸟居狛犬与唐破风拝殿 40 shrinesteps 鸣濑神社石阶入口
   海堤小卖铺：seaboard（水侧看堤，Esc 回岸）、split（高坡）、lower（低路）、shoproad（藤墙路口）、reverse（回看二楼）、flag、eaves
-  北侧村道：rooftops、bay、mirror、alley、junction、straight
+  东南村道：rooftops、bay、mirror、alley、junction、straight
   海坡步道：slope、uphill、roof、descent、green、bend、quay
   固定视角：water 水面 / pan 坡弯俯看 / low 贴地
   另有：arrival、gate、cove、park、tower（塔下）、gallery（塔廊）。

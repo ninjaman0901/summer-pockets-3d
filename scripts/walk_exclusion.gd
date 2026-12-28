@@ -19,14 +19,55 @@ func build()->void:
 	var terrain:Dictionary=preload("res://assets/village/terrain_contract.json").data
 	var widths:Dictionary=preload("res://assets/village/footways.json").data
 	add(terrain.ring_centerline_xyz,1.76)
+	add([[-202.734,5.9713,-88.369],[-202.6,6.5,-97.],[-201.,6.65,-106.],[-201.,6.65,-110.]],1.45)
+	add([[-215.,6.65,-110.],[-187.,6.65,-110.]],1.45)
 	add(terrain.lighthouse_spur_xyz,1.37)
+	var wood:Dictionary=preload("res://assets/village/cape_woods.json").data
+	for traverse in wood.qa_walks.values():
+		add(traverse.xyz,traverse.radius)
+	for gap in wood.glades:
+		var r:float=minf(gap[2],gap[3])-.64
+		var dx:float=maxf(.1,gap[2]-r-.55)
+		var dz:float=maxf(.1,gap[3]-r-.55)
+		add([[gap[0]-dx,gap[1]-dz],[gap[0]+dx,gap[1]+dz]],r)
 	add(terrain.port_connector_xyz,1.93)
 	add(preload("res://assets/village/school_grade.json").data.route,1.57)
+	add(preload("res://assets/village/o_lanes.json").data.north_join,1.34)
+	add(preload("res://assets/village/o_lanes.json").data.shortcut,1.50)
+	for turn in preload("res://assets/village/lane_settlement.json").data.walks:
+		add(turn,.62)
 	add(preload("res://assets/village/mountain_route.json").data.centerline,1.78)
+	var new_walks:Dictionary=preload("res://assets/village/hillside_paths.json").data
+	add(new_walks.middle,.92)
+	add(new_walks.east,.83)
+	add(new_walks.branch,.91)
+	add(preload("res://assets/village/school_toe.json").data.rise,.73)
+	add(preload("res://assets/village/woodland_branch.json").data,.91)
+	for k_lane in new_walks.lanes:add(k_lane,.87)
+	for k_door in new_walks.approaches:add(k_door,.65)
 	add([[-119.30, 35.54, 136.60], [-110.70, 36.05, 135.90]], 1.85)
 	var kc_wp: Array = preload("res://assets/village/kamome_route_waypoints.json").data.walk_waypoints
 	add(kc_wp, 2.85)
-	add([[-10.2, 6.45, 9.8], [-21.0, 5.45, 15.2], [-21.0, 6.95, -37.5], [-29.0, 7.65, -39.5], [-29.0, 12.15, 13.8], [-37.0, 21.1, 8.0], [-45.6, 25.1, 5.8], [-60.0, 17.5, 16.0], [-86.5, 6.4, 27.2], [-103.5, 4.75, 32.5]], 2.40)
+	for walk in preload("res://assets/village/household_lanes.json").data:add(walk,.93)
+	for step in preload("res://assets/village/threshold_spines.json").data:add(step.axis,.75)
+	for step in preload("res://assets/village/kato_doors.json").data:add([step[1],step[2]],.8)
+	for step in preload("res://assets/village/paddy_entry.json").data:add(step.approach,.86)
+	var forest:Dictionary=preload("res://assets/village/kamome_route_waypoints.json").data
+	for branch in forest.glades.values():add(branch,1.15)
+	add(forest.siding,1.25)
+	add(forest.store_siding,1.52)
+	add(forest.forest_curve,1.25)
+	add(forest.approach,1.14)
+	add(forest.camp_entry,1.24)
+	add(forest.camp_walk,1.04)
+	add(forest.pool_path,.86)
+	for curve in forest.woodland_loops.values():add(curve,.78)
+	add([[-540.,18.4,273.6],[-531.,18.4,273.6]],2.88)
+	add([[-438.35,25.4,297.74],[-441.96,25.2,297.74]],1.98)
+	var ep: Dictionary = preload("res://assets/village/kato_walk.json").data
+	add(ep.rise,1.20)
+	add(ep.final,1.73)
+	for path in ep.alleys:add(path,.96)
 	for key in terrain.trails:
 		add(terrain.trails[key],.5*float(widths.get(key,terrain.road_widths_m[key])))
 	for data in [preload("res://assets/village/lane_walk.json").data,preload("res://assets/village/shop_route.json").data]:

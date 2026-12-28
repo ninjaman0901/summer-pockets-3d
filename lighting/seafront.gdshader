@@ -4,6 +4,12 @@ render_mode cull_disabled, specular_disabled;
 // rendered picture on a sheet. Each wall has its own formwork pitch and foot.
 uniform int face = 0; // 0 walk; 1 tide face; 2 filled bank; 3 fittings; 4 stone
 uniform int cape_time = 0;
+uniform int shore_series = 0;
+#include "res://lighting/rail_glade.gdshaderinc"
+#include "res://lighting/headland_wear.gdshaderinc"
+float walk_band(float m,float lo,float hi){
+    return smoothstep(lo,lo+6.,m)*(1.-smoothstep(hi-6.,hi,m));
+}
 varying vec3 p;
 varying vec3 orientation;
 varying vec3 paint;
@@ -56,6 +62,46 @@ void fragment(){
         concrete-=.048*joint+.063*edge+.031*hair;
         concrete=mix(concrete,vec3(.42,.412,.371)+.1*bits-.185*porthole,inlet*prox);
         c=concrete;
+        // Only tread width changes: an eroded sandy margin, retaining the
+        // indispensable toe, drain, rail and full underlying footing.
+        if(shore_series!=0){
+            float m=UV.x;
+            float extent=0.;
+            float base=2.95;
+            if(shore_series==1)extent=walk_band(m,84.16,240.459);
+            if(shore_series==2){extent=walk_band(m,32.635,130.61);base=3.;}
+            if(shore_series==3){extent=walk_band(m,21.482,524.12);base=2.83;}
+            if(shore_series==4){
+                extent=walk_band(m,6.876,206.278)+walk_band(m,326.606,876.643)+walk_band(m,1022.757,1366.552);
+                float junction=min(abs(m-388.489),min(abs(m-644.59),abs(m-1161.135)));
+                extent*=smoothstep(2.66,7.6,junction); base=3.045;
+            }
+            float wander=.085*sin(m*.205)+.041*cos(.137*m)+.025*sand;
+            float width=1.39+.116*sin(m*.26)+.054*sin(m*1.068)+.124*longwash;
+            float offset=abs(UV.y*(base*.5)-wander);
+            float wash=smoothstep(.5*width-.125,.5*width+.19,offset+.15*bits+.093*sand);
+            float weather=stain(vec2(m*.13,UV.y*5.5));
+            vec3 sanded=mix(vec3(.343,.322,.221),vec3(.552,.516,.365),weather);
+            vec3 loam=mix(sanded,vec3(.211,.302,.117),smoothstep(.32,.80,weather+.49*longwash));
+            float scatter=wash*(.86+.08*bits)*(1.-smoothstep(.926,1.,turn));
+            vec3 tread=mix(concrete,loam+texture_value,scatter);
+            c=mix(c,tread,extent);
+            if(shore_series==4 && m>107.2 && m<117.12){
+                float swale_fade=smoothstep(108.5,116.69,m+1.12*bits+.98*sand+1.26*turn);
+                vec2 run=p.xz+vec2(.4262,.9045)*max(0.,116.891-m);
+                vec3 sample_p=vec3(run.x,p.y,run.y);
+                vec4 rim=headland_swale(p,n,length(VERTEX));
+                vec4 mark=headland_soil(sample_p,n,length(VERTEX));
+                vec3 peat=mix(vec3(.082,.147,.055),rim.rgb,rim.a);
+                peat=mix(peat,mark.rgb,mark.a);
+                c=mix(c,max(peat*1.254+texture_value*.411,vec3(.003)),swale_fade);
+            }
+            if(shore_series==4 && m>386.6 && m<392.){
+                float dust=1.-smoothstep(386.7,390.3,m+1.41*bits+1.62*sand);
+                vec3 apron=mix(vec3(.571,.504,.355),vec3(.213,.268,.126),smoothstep(-.71,.81,lane));
+                c=mix(c,apron+texture_value,.745*dust);
+            }
+        }
     }else if(face==1){
         // Copper runoff under galvanized fasteners, lime wash, cold joints and
         // the darker splash band. UV.x increments once per major anchor.

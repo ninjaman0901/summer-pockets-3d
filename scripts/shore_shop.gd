@@ -1,7 +1,7 @@
 extends RefCounted
 ## Keep the new materials local to this street. Pigments in both GLBs are
 ## linear colors. Day / evening / night changes come from the existing sky.
-const PAINT := preload("res://lighting/shop_ink.gdshader")
+const PAINT := preload("res://lighting/o_shop_ink.gdshader")
 const COATS := {
 	"ShopDiamond": 8, "ShopDitch": 2, "ShopSeawall": 5, "ShopRoof": 1,
 	"ShopGuard": 3, "ShopTiles": 1, "ShopPlaster": 6, "ShopStone": 2,
@@ -12,7 +12,7 @@ static func dress(node:Node3D) -> void:
 		var mat := ShaderMaterial.new()
 		match String(part.name):
 			"ShopBank":
-				mat.shader=preload("res://lighting/lane_banks.gdshader")
+				mat.shader=preload("res://lighting/o_lane_banks.gdshader")
 			"ShopPaving":
 				mat.shader=preload("res://lighting/shop_paving.gdshader")
 				part.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

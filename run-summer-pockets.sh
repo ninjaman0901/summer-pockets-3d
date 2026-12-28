@@ -29,7 +29,27 @@ if [[ ! -r "$project_dir/project.godot" || ! -r "$project_dir/scenes/main_island
 fi
 
 required_files=(
+  assets/village/{OExtension.glb,NorthRevival.glb,OShortcut.glb,o_lanes.json} scripts/o_arrival.gd
+  lighting/{o_lane_banks.gdshader,o_lane_paint.gdshader,o_shop_ink.gdshader,o_return.gdshader}
+  assets/village/{SouthReach.glb,RainPool.glb,CampGrounded.glb,YoungBoar.glb,kamome_cove_local.json,reach_woods.json}
+  scripts/{south_reach.gd,pond_setup.gd}
+  lighting/{south_reach.dat,south_reach.gdshaderinc,pond_bed.gdshaderinc,pond_mirror.gdshader,pond_detail.gdshader}
+  assets/village/{HillsideJoinery.glb,VillageFinishes.glb,hamlet_gardens.json,woodland_branch.json,GateNeighbors.glb,CoveLedge.glb,FishingTrack.glb}
+  assets/village/{hillside_paths.json,hillside_groves.json,cape_glens.json,school_forest.json}
+  scripts/{hill_verge.gd,cove_patina.gd,woodland_street.gd}
+  lighting/{hill_verge.gdshader,cove_patina.gdshaderinc,cove_limestone.dat,woodlane.dat,headland_wear.dat,home_approaches.dat,rail_glade.dat,saddle_axis.dat}
+  scripts/hamlet_finish.gd lighting/hamlet_finish.gdshader assets/village/WestOrchard_WestBotanyInk.png
+  scripts/west_orchard.gd assets/village/{west_headland_routes.json,WestOrchard.glb,west_fruit_roots.json}
+  lighting/{west_harvest.dat,west_orchard.gdshader,west_harvest.gdshaderinc}
+  lighting/{school_banks_natural.gdshader,campus_entry.gdshader} assets/village/{cape_woods,saddle_traverses}.json lighting/cape_clearing.dat
+  scripts/seat_hideout.gd assets/village/c07_earth.dat
+  scripts/summer_sward.gd lighting/{summer_sward.gdshader,summer_ground.gdshaderinc,sward_controls.dat}
+  assets/village/{SettlementSupport.glb,household_lanes.json,threshold_spines.json,kato_doors.json,school_alleys.json,paddy_entry.json}
+  scripts/site_repairs.gd lighting/home_paths.gdshader
+  assets/village/{C02_Dam.glb,school_forest.json,kamome_route_waypoints.json}
+  scripts/harbor_ridge.gd lighting/harbor_ridge_study.gdshader assets/village/{HarborRidgeStudy.glb,harbor_ridge_study.json}
   scripts/botanical_tree.gd lighting/{woodland_boughs.gdshader,berth_stone.gdshader,anime_building.gdshader}
+  assets/village/kato_walk.json lighting/kato_lane.gdshader
   scripts/anime_landmarks.gd assets/village/{KatoResidence.glb,MarinCanteen.glb,C07_Hideout.glb,hideout_sprays.json,CapeShrineHall.glb,cape_shrine_sprays.json,LighthouseInterior.glb,LittleShopInterior.glb,SchoolInterior.glb,AnimeTerrainDressing.glb,anime_terrain_sprays.json,KamomeCove.glb,kamome_cove_sprays.json,kamome_route_waypoints.json,PortHillsideAlleys.glb,port_alleys_sprays.json}
   assets/village/{CapeForest.glb,cape_litter.dat,cape_sprays.json,estuary_brush.json}
   assets/village/{Seawall.glb,SeawallFinish.glb,coast_walk.json,shoreside.json,settled.json,tide_distance.dat}
@@ -45,7 +65,8 @@ required_files=(
   lighting/{lane_concrete.gdshader,lane_banks.gdshader,lane_foliage.gdshader,lane_sprays.gdshader,lane_paint.gdshader} scripts/lane_bowers.gd
   assets/landmarks/berth.glb assets/village/{dock_trees.json,dock_homes.json,footways.json}
   assets/village/{ground.glb,sites.json,places.json,terrain_contract.json,groves.json,foothills.json}
-  assets/village/{mountain_route.json,MountainTrail.glb,MountainGrove.glb,CapeWorks.glb,CapeLight.glb,cape.json}
+  lighting/ao_ceiling.dat
+  assets/village/{mountain_route.json,MountainTrail.glb,MountainGrove.glb,AoBend.glb,AoCitron.glb,ao_poles.json,ao_woods.json,CapeWorks.glb,CapeLight.glb,cape.json}
   scripts/{village.gd,island_atlas.gd,island_overview.gd,roadside_dressing.gd,mountain_trail.gd,mountain_access.gd,mountain_grove.gd}
 )
 for required in "${required_files[@]}"; do

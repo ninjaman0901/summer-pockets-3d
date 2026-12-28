@@ -37,7 +37,7 @@ const VIEWS := [
  ["boats",Vector3(77.3,3.65,-6.7),Vector3(91,1.7,-6.7),53],
  ["shore",Vector3(79,4.24,36.1),Vector3(104,2.2,30),60],
  ["seaview",Vector3(102,3,17),Vector3(79,3,35),58],
- ["coast",Vector3(-91,4.44,-209),Vector3(-148,3.8,-207),64],
+ ["coast",Vector3(-55,4.44,-209),Vector3(-112,3.8,-207),64],
  ["walk",Vector3(-57,5.7,70),Vector3(-145,5.5,70),60],
  ["steps",Vector3(27,3.67,5),Vector3(-9,9,5),61],
  ["side",Vector3(32,3.67,-11),Vector3(53,6.4,5),57],

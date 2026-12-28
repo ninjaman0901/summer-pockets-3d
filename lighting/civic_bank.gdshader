@@ -1,9 +1,20 @@
 shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
+uniform sampler2D edge_mask:filter_linear_mipmap,repeat_disable;
 uniform sampler2D litter:filter_linear_mipmap,repeat_disable;
+uniform sampler2D slope_axis:filter_linear_mipmap,repeat_disable;
 uniform sampler2D rootfall:filter_linear_mipmap,repeat_disable;
 uniform sampler2D root_shade : filter_linear_mipmap, repeat_disable;
 #include "res://lighting/terrace_blend.gdshaderinc"
+#include "res://lighting/summer_ground.gdshaderinc"
+#include "res://lighting/seahouse_doors.gdshaderinc"
+#include "res://lighting/home_approaches.gdshaderinc"
+#include "res://lighting/woodlane.gdshaderinc"
+#include "res://lighting/rail_glade.gdshaderinc"
+#include "res://lighting/south_reach.gdshaderinc"
+#include "res://lighting/headland_wear.gdshaderinc"
+#include "res://lighting/west_harvest.gdshaderinc"
+varying vec3 real_up;
 varying vec3 soil;
 varying float steep;
 
@@ -22,6 +33,7 @@ float stain(vec2 p) {
 
 void vertex(){
 	soil = VERTEX;
+    real_up=normalize(MODEL_NORMAL_MATRIX*NORMAL);
 	steep = 1.-NORMAL.y;
 }
 
@@ -55,11 +67,50 @@ void fragment(){
 	}
     ALBEDO=flank(soil,ALBEDO,1.-steep,length(VERTEX));
     vec2 loc=soil.xz;
+    // The stand-alone, upper hill shares an atlas with its surroundings.
+    // Leave painted seaboard, rice banks, paved streets and tidal sand alone.
+    vec2 shade_span=abs(loc-vec2(-135.,-19.));
+    float footland=(1.0-smoothstep(94.,132.,shade_span.x))*(1.0-smoothstep(39.,71.,shade_span.y));
+    vec2 behind_school=abs(loc-vec2(-266.,-122.));
+    float buffer_land=(1.0-smoothstep(33.,65.,behind_school.x))*(1.0-smoothstep(18.,32.,behind_school.y));
+    vec2 folded=abs(loc-vec2(-61.,-58.));
+    float saddle=(1.-smoothstep(76.,89.,folded.x))*(1.-smoothstep(29.,41.,folded.y));
+    float field_weight=max(saddle,max(footland,buffer_land))*smoothstep(2.9,4.23,soil.y);
+    vec2 west_margin=abs(loc-vec2(-369.,106.));
+    float leaf_border=(1.-smoothstep(23.,52.,west_margin.x))*(1.-smoothstep(9.,28.,west_margin.y));
+    float track_margin=smoothstep(.43,.78,real_up.y)*smoothstep(2.1,2.98,soil.y);
+    field_weight=max(field_weight,leaf_border*track_margin*.77);
+    // J. Dappled inland forest floor across the former overlaid shells.
+    vec2 grove_bed=abs(loc-vec2(-207.,111.));
+    float inland_weight=(1.-smoothstep(46.,66.,grove_bed.x))*(1.-smoothstep(28.,42.,grove_bed.y))*smoothstep(4.7,7.1,soil.y);
+    field_weight=max(field_weight,.967*inland_weight);
+    float same_ground=saddle_zone(soil);
+    field_weight=max(field_weight,same_ground);
+    vec3 axis=real_up;
+    if(same_ground>.001){
+        axis=soft_bank(slope_axis,soil,real_up,same_ground);
+        NORMAL=normalize(mat3(VIEW_MATRIX)*axis);
+    }
+    if (field_weight>.003) {
+        float earth_exposure=.0;
+        vec3 sward=paint_ground(soil,axis,COLOR.rgb,0,earth_exposure);
+        ALBEDO=mix(ALBEDO,sward,field_weight);
+        EMISSION=ALBEDO*(.019+.041*earth_exposure)*field_weight;
+    }
+    // F: same samples on both sides of the former cut. No backplate.
+    vec2 shoulder=abs(loc-vec2(-289.,-174.));
+    float school_mix=(1.-smoothstep(72.,85.,shoulder.x))*(1.-smoothstep(25.,37.,shoulder.y))*smoothstep(1.7,4.,soil.y);
+    if(school_mix>.001){
+        float open_rock=0.;
+        vec3 hill=school_earth(soil,real_up,open_rock);
+        ALBEDO=mix(ALBEDO,hill,school_mix);
+        EMISSION=mix(EMISSION,hill*(.019+.041*open_rock),school_mix);
+    }
     float root=texture(rootfall,(loc+vec2(824.,388.))/vec2(1024.,800.)).r;
     float dist=length(VERTEX);
     float cape=smoothstep(248.,269.,loc.y)*smoothstep(-135.,-116.,loc.x);
     float bank=smoothstep(15.,39.,loc.x)*smoothstep(-67.,-53.,loc.y)*(1.-smoothstep(-30.,-18.,loc.y));
-    float active=max(cape,max(bank,root))*(1.-smoothstep(117.,246.,dist));
+    float active=max(cape,max(bank,root))*(1.-smoothstep(117.,246.,dist))*(1.-same_ground);
     // A few earth tones, soft, uneven grass edges and a penumbra at the
     // actual feet of trees throughout the island.
     if (active>.012){
@@ -96,7 +147,55 @@ void fragment(){
             vec3 soil_tint=mix(vec3(.298,.294,.143),vec3(.511,.446,.275),wear+.138*point);
             soil_tint+=ink;
             orchard=mix(orchard,soil_tint,tread*(.862+.114*slow));
+            vec2 at=(loc-vec2(-120.,252.))/vec2(64.,48.);
+            vec2 wear_mass=texture(edge_mask,at).rg;
+            if (wear_mass.g>.001) {
+                float land=0.;
+                vec3 floor_pigment=paint_ground(soil,real_up,vec3(.125,.219,.078),0,land);
+                orchard=mix(orchard,floor_pigment,wear_mass.g*.57);
+                float track=smoothstep(.17,.88,wear_mass.r+.258*point+.218*fine-.109*slow);
+                vec3 dust_mix=mix(vec3(.318,.239,.125),vec3(.516,.414,.241),.59+slow*.46+.26*fine);
+                orchard=mix(orchard,dust_mix+ink*.64,track*.87);
+            }
         }
         ALBEDO=mix(ALBEDO,orchard,active);
+    }
+    ALBEDO=home_soil(soil,real_up,ALBEDO);
+    ALBEDO=seahouse_toes(soil,ALBEDO);
+    ALBEDO=soil_root(ALBEDO,same_ground,root,dist);
+    SPECULAR*=1.-same_ground;
+    ROUGHNESS=mix(ROUGHNESS,.99,same_ground);
+    vec4 village=wood_soil(soil,axis,root,dist);
+    ALBEDO=mix(ALBEDO,village.rgb,village.a);
+    SPECULAR*=1.-village.a;
+    EMISSION=mix(EMISSION,village.rgb*.017,village.a);
+    if(true){
+        vec4 rail=rail_earth(soil,axis,dist);
+        ALBEDO=mix(ALBEDO,rail.rgb,rail.a);
+        EMISSION=mix(EMISSION,rail.rgb*.229,rail.a);
+        SPECULAR*=1.-rail.a;
+    }
+    if(true){
+        vec4 swale_h=headland_swale(soil,real_up,length(VERTEX));
+        ALBEDO=mix(ALBEDO,swale_h.rgb,swale_h.a);
+        EMISSION=mix(EMISSION,swale_h.rgb*.042,swale_h.a);
+        SPECULAR*=1.-swale_h.a;
+        vec4 shore_paint= headland_soil(soil,real_up,length(VERTEX));
+        ALBEDO=mix(ALBEDO,shore_paint.rgb,shore_paint.a);
+        EMISSION=mix(EMISSION,.076*shore_paint.rgb,shore_paint.a);
+        SPECULAR*=1.-shore_paint.a;
+    }
+    vec4 west=west_meadow(soil,real_up,length(VERTEX));
+    ALBEDO=mix(ALBEDO,west.rgb,west.a);
+    EMISSION=mix(EMISSION,.074*west.rgb,west.a);
+    SPECULAR*=1.-west.a;
+    ROUGHNESS=mix(ROUGHNESS,.966,west.a);
+    if(soil.x< -210. && soil.x> -576. && soil.z>108. && soil.z<308.){
+        vec4 reach_ink=southern_bed(soil,real_up,length(VERTEX),ALBEDO);
+        ALBEDO=mix(ALBEDO,reach_ink.rgb,reach_ink.a);
+        EMISSION=mix(EMISSION,reach_ink.rgb*.054,reach_ink.a);
+        SPECULAR*=1.-reach_ink.a;
+        vec3 pool_local=soil-vec3(-546.,16.4,253.);
+        if(dot(pool_local.xz,pool_local.xz)<240.) ALBEDO=pond_bed(pool_local,ALBEDO);
     }
 }

@@ -15,8 +15,8 @@ func verify()->void:
 	var ok:bool=not atlas.visible and player.is_on_floor() and not player.is_flying
 	var line:PackedVector2Array=atlas.get("_seawall")
 	var length:float=atlas.get("_seaside_m")
-	ok=ok and line.size()>3100 and line[0].distance_to(line[-1])<.015 and absf(length-3187.649)<.08
-	ok=ok and atlas.get("_seaside_branches").size()==3
+	ok=ok and line.size()>3100 and line[0].distance_to(line[-1])<.015 and absf(length-3266.397)<.08
+	ok=ok and atlas.get("_seaside_branches").size()==2
 	ok=ok and atlas.get("_woodland_gap").size()>=20
 	for reach in preload("res://assets/village/coast_walk.json").data.loop:
 		if reach.key in ["lowlight","sand"] or (reach.key in ["grove","cape_wood"] and not reach.old):ok=false

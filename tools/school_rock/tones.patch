@@ -1,0 +1,43 @@
+--- /tmp/EpisodeLane.cvv2lgLF/IBankReplay/a6original.gdshader	2026-12-28 15:02:59.304623745 +0800
++++ lighting/campus_entry.gdshader	2026-12-28 15:02:59.362406640 +0800
+@@ -56,9 +56,28 @@
+         float growth=smoothstep(.208,.636,.63*lightface+.37*wetbank+.32*hollow+.46*fold+.165*gritbank);
+         vec3 lichen=mix(vec3(.082,.192,.088),vec3(.260,.379,.131),clamp(.33+.46*lightface+.26*fold+.21*gritbank,.0,1.));
+         vec3 mineral=mix(vec3(.185,.214,.188),vec3(.494,.434,.328),clamp(.54+.23*lip+.37*spur+.28*fold,.0,1.));
+-        vec3 ledge=mix(grassy,mineral,.46*(1.-.68*lightface));
+-        ledge=mix(ledge,lichen,.71*growth);
+-        ledge*=clamp(1.01+.182*lip+.185*spur+.139*fold+.077*gritbank-.185*hollow-.083*wetbank,.57,1.37);
++        // Align broken strata to the exposed, very confined road-cut.
++        // The screen-facing facets get cool grain; the sunward ledges
++        // keep the warmth of the terraces. No painted brickwork or deck.
++        vec2 cross_rock=vec2(dot(land_world.xz,vec2(.713,-.717)),land_world.y);
++        float rock_fade=1.-smoothstep(.44,.80,en.y);
++        float outcrop=wash(escarp*vec2(.156,.32)+vec2(.141,.29))-.5;
++        float patina=wash(cross_rock*vec2(.33,.49)+fold*.22)-.5;
++        float bed=escarp.y-.217*escarp.x+.18*cross_rock.x+.695*outcrop+.061*patina;
++        vec2 strata=vec2(escarp.x*.56+1.18*patina,bed*1.638-.13*fold);
++        float ledge_base=wash(strata);
++        float stone_grain=wash(strata*vec2(3.71,3.91)+outcrop*.417)-.5;
++        float exposed=1.-smoothstep(.093,.326,ledge_base+.081*stone_grain+.035*fold);
++        float shard=wash(cross_rock*vec2(1.08,.258)+.096*gritbank+.062*fold);
++        float bright=smoothstep(.56,.737,shard+.173*gritbank+.226*outcrop);
++        float color_band=.68*(ledge_base-.5)+.43*patina+.36*fold+.37*stone_grain;
++        vec3 rock_wash=mix(vec3(.267,.281,.265),vec3(.435,.411,.359),smoothstep(-.39,.625,color_band+.264*lip));
++        rock_wash=mix(rock_wash,vec3(.574,.488,.36),.18*bright);
++        rock_wash*=1.-.23*exposed;
++        mineral=mix(mineral,rock_wash,.796*rock_fade);
++        vec3 ledge=mix(grassy,mineral,.765*(1.-.65*lightface));
++        ledge=mix(ledge,lichen,.575*growth);
++        ledge*=clamp(1.01+.119*lip+.106*spur+.12*fold+.087*gritbank-.14*hollow-.067*wetbank,.738,1.247);
+         grassy=mix(grassy,ledge,east_weight);
+     }
+     vec3 stone=vec3(.512,.488,.458)+vec3(.089*daylight+.044*grain+.064*fleck+.069*grit);
+@@ -90,7 +109,7 @@
+     vec3 soil=mix(grassy,vec3(.263,.254,.175)+.13*grain+.094*fleck,
+         smoothstep(-.15,.03,edge)*.73);
+     ALBEDO=clamp(mix(soil,stone,smoothstep(-hardwidth,hardwidth,edge)),vec3(.018),vec3(.84));
+-    EMISSION=grassy*(.019+.041*exposure)*(1.-smoothstep(-.13,.01,edge));
++    EMISSION=grassy*(.019+.041*exposure+.109*east_weight*(1.-smoothstep(.38,.75,slope.y)))*(1.-smoothstep(-.13,.01,edge));
+     ROUGHNESS=.99;
+ }
+ 

@@ -17,8 +17,15 @@ float stain(vec2 p0){
                mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);
 }
 void vertex(){
-    p=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
     vec2 k=MODEL_MATRIX[3].xz;
+    // Toe tendrils on steep, newly settled banks should taper INTO soil.
+    // Only the lowest outboard vertices move. Keep trunk height and crown.
+    if ((k.x> -349. && k.x< -208. && k.y> -205. && k.y< -115.) ||
+        (k.x> -136. && k.x< 17. && k.y> -88. && k.y< -24.)) {
+        float toe=(1.-smoothstep(-.035,.046,VERTEX.y))*smoothstep(.032,.086,length(VERTEX.xz));
+        VERTEX.y-=toe*.204;
+    }
+    p=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
     variation=hash(k*.793)-.5;
     glint=.106*(hash(k*.43)-.5)+.064*sin(k.y*.19+k.x*.127);
 }

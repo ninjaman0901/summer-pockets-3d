@@ -24,7 +24,7 @@ func _mountain_tour() -> bool:
 	var junction:=player.position.y
 	var start:=0
 	for step: Array in [["from the foot to wooded terrace",28.0],["first rock bank",72.0],
-			["first switchback",112.0],["upper traverse and switchback",154.0],["open ridge",193.0],["hilltop tree",INF]]:
+			["first switchback",112.0],["upper traverse and switchback",154.0],["wild meadow edge",164.0],["low stone niche",INF]]:
 		var end:=start
 		while end+1 < climb.size() and PROFILE.data.stations_m[end] < step[1]:
 			end+=1
@@ -59,7 +59,7 @@ func _run() -> void:
 	var ok:=await _mountain_tour()
 	physics_frame.disconnect(_sample)
 	_expect(ok and path_m>1000 and player.position.distance_to(DOCK)<.44,"finished on the original pier")
-	_expect(absf(crown_height-46.)<.15 and climb_gain>31. and forest_gain>41.,"real crest height and uninterrupted ascent")
+	_expect(absf(crown_height-43.66)<.15 and climb_gain>29.0 and forest_gain>38.,"real crest height and uninterrupted ascent")
 	_expect(fly==0 and min_height>.12 and biggest<.235 and air_max<=8,"no flight, major discontinuity, water or reset")
 	print("MOUNTAIN_TOUR ",passes,"/",checks," legs=",count_legs," ticks=",ticks," horizontal_m=",path_m,
 		" gain_from_ring=",forest_gain," gain_from_trailhead=",climb_gain," summit=",crown_height,

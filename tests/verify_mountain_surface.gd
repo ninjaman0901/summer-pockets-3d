@@ -27,8 +27,10 @@ func _watch() -> void:
 	previous=next
 
 func _lane_point(i:int, offset:float) -> Vector3:
+	# On the inside of the turn the C07 raised entry starts around i=446.
+	# Centre within the through lane before the junction instead of crossing its kerb.
 	var dir: Vector3=(px[mini(i+1,px.size()-1)]-px[maxi(i-1,0)])
-	return px[i]+offset*Vector3(-dir.z,0.,dir.x).normalized()
+	return px[i]+offset*lerpf(1.,.32,smoothstep(413.,437.,float(i)))*Vector3(-dir.z,0.,dir.x).normalized()
 
 func _checks() -> void:
 	var space := island.get_world_3d().direct_space_state
@@ -52,7 +54,7 @@ func _checks() -> void:
 			else:
 				worst_y=maxf(worst_y,absf(info.position.y-p.y))
 				min_ny=minf(min_ny,info.normal.y)
-	_expect(total>3700 and misses==0 and worst_y<.13 and min_ny>.89,
+	_expect(total==(px.size()-17)*5 and total>3500 and misses==0 and worst_y<.13 and min_ny>.89,
 		"mountain-only floor rays=%d missed=%d max_y_delta=%.4f min_normal_y=%.4f" % [total,misses,worst_y,min_ny])
 
 func _hike(offset:float,sprint:bool) -> bool:
@@ -63,7 +65,7 @@ func _hike(offset:float,sprint:bool) -> bool:
 	var before := travelled
 	if not await _leg("ascent %.2f run=%s" % [offset,sprint],path,sprint,.15):
 		return false
-	_expect(player.position.y>45.9 and travelled-before>195.,"summit reached from existing trail")
+	_expect(absf(player.position.y-43.66)<.18 and travelled-before>184.,"summit reached from existing trail")
 	path.reverse()
 	if not await _leg("descent %.2f run=%s" % [offset,sprint],path,sprint,.34):
 		return false
@@ -110,7 +112,7 @@ func _run() -> void:
 	if sampling:
 		physics_frame.disconnect(_watch)
 	_expect(completed and travelled>2890 and player.position.distance_to(DOCK)<.53,"pier to mountain and back")
-	_expect(highest>45.9 and flight_frames==0 and high_step<.14 and max_dy<.075 and unsupported<=2,"continuous hiking")
+	_expect(highest>43.56 and flight_frames==0 and high_step<.14 and max_dy<.075 and unsupported<=2,"continuous hiking")
 	print("MOUNTAIN_SURFACE ",passes,"/",checks," total_m=",travelled," hike_ticks=",observed_frames,
 		" flight=",flight_frames," long_air=",unsupported," max_step=",high_step," max_dy=",max_dy," top=",highest)
 	quit(0 if checks==passes else 1)

@@ -59,12 +59,9 @@ func clear_old_plant(p: Vector3, woody: bool) -> bool:
 	if not contains(p):
 		return false
 	var point := Vector2(p.x,p.z)
-	var to_point := point - _crown
-	var radius_squared := to_point.length_squared()
-	if radius_squared < 13.0*13.0 or (woody and radius_squared < 24.0*24.0 and to_point.normalized().dot(Vector2(.76,-.65))>.864):
-		return true
-	# Leave one narrow window of sky behind the summit tree.
-	if woody and radius_squared < 40.0*40.0 and to_point.normalized().dot(Vector2(.97437,.22495))>.9063:
+	# The new shelf has its own canopy and scattered groundcover, not a
+	# legacy open wedge drawn towards the far sea.
+	if p.x>-148. and p.x<-40. and p.z>87. and p.z<128.5:
 		return true
 	var clearance := 5.1 if woody else 2.7
 	var cell := Vector2i((point/CELL).floor())

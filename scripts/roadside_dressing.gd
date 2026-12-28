@@ -19,6 +19,8 @@ const FOOTHILLS = preload("res://assets/village/foothills.json")
 var _old_contacts := {}
 var _skip_steep := false
 var _north_pass := false
+# Preserve the existing planting stream; decline only final objects at the new lanes.
+var _woven_clearance := preload("res://scripts/o_clearance.gd").new()
 
 func _ready() -> void:
 	_rng.seed = 724092
@@ -34,12 +36,18 @@ func _build() -> void:
 	_exclude_from_planting = INLET.new_bodies(get_parent().get_parent())
 	_mountain.prepare(get_parent().get_parent(),_exclude_from_planting)
 	_walks.build()
+	for court in preload("res://assets/village/swale.json").data.lots:_walks.add(court.path,.78)
+	for compact_lot in preload("res://assets/village/hamlets.json").data:
+		if compact_lot.has("approach"):_walks.add(compact_lot.approach,.67)
+	if has_node("../../Landmarks/HarborRidgeStudy"):
+		preload("res://scripts/harbor_ridge.gd").protect_study(_walks)
 	_place_road_details()
 	for row in FOOTHILLS.data.probes:
 		_old_contacts[Vector2i(row[0],row[1])] = row[2]
 	_place_hill_plants()
 	_old_contacts.clear()
 	_place_woodland_skirts()
+	preload("res://scripts/swale.gd").lawn(self)
 	_place_foothills()
 	_terrace_gardens()
 	_accents()
@@ -48,11 +56,54 @@ func _build() -> void:
 	_rng.seed=6321103
 	_north_banks()
 	_north_pass=false
+	_dress_watergreen()
+	_woodland_canopy()
+	_woodland_understory()
+	_upper_orange_wood()
+	_south_reach_wood()
+	_village_hollow()
 	_finish_civic_bank()
+	if has_node("../../Landmarks/HarborRidgeStudy"):
+		_dress_saddle()
 	_flush()
 	preload("res://scripts/lane_bowers.gd").dress(get_parent().get_parent(),self)
 
+var _banking:=false
+func _dress_watergreen()->void:
+	var bank:Dictionary=preload("res://assets/village/school_forest.json").data
+	var old_count:=planted
+	_banking=true
+	for row in bank.trees:
+		_grow(Vector3(row[0],row[1],row[2]),row[3])
+	for row in bank.bracken:
+		var pos:=Vector3(row[0],row[1],row[2])
+		var r:=float(row[3])
+		_record("leaves",_pose(pos+Vector3.UP*r*.092,Vector3(r*1.5,r*.87,r*1.19),pos.x*.7+pos.z))
+		if r<.86:_record("grass",_pose(pos,Vector3(r,.45*r,r*.92),pos.z),Color("94af49"))
+	_banking=false
+	print("FOREST_BUFFER roots=",planted-old_count," new inlet at ",bank.pool.slice(0,2))
+
+var _terrace_pass:=false
+func _dress_saddle() -> void:
+	_terrace_pass=true
+	var ridge:Dictionary=preload("res://assets/village/harbor_ridge_study.json").data
+	var prior:=planted
+	for site in ridge.trees:
+		var root:=Vector3(site[0],site[1],site[2])
+		_grow(root,site[3])
+	for site in ridge.bracken:
+		var root:=Vector3(site[0],site[1],site[2])
+		var radius:float=site[3]
+		var dip:=Vector3.UP*.12*radius
+		_record("leaves",_pose(root+dip,Vector3(1.35*radius,.81*radius,1.08*radius),site[0]*1.2+site[2]*.83))
+		if radius<1.04:
+			_record("grass",_pose(root,Vector3(radius*.86,.38*radius,radius*.94),site[0]),Color("a1b761"))
+	_terrace_pass=false
+	print("RIDGE_WOODS rooted=",planted-prior," terrain shrub sites=",ridge.bracken.size())
+
 func _init_meshes() -> void:
+	for j in 3:
+		_mesh["willow%d"%j]=preload("res://scripts/hill_verge.gd").new().mesh(j)
 	var gray := _material(Color("a4aba2"))
 	var alloy := _material(Color("ecebe2"))
 	var cable := _material(Color("43494d"))
@@ -119,6 +170,44 @@ func _pose(p: Vector3, scale_value: Vector3, yaw: float = 0) -> Transform3D:
 	return Transform3D((Basis(Vector3.UP, yaw) * Basis.from_scale(scale_value)), p)
 
 func _suppressed(p:Vector3,kind:String)->bool:
+	# School trees are logged from the new grade; erase obsolete shoreline
+	# scatter only in this pocket. Retain the school, stairs and main street.
+	if _banking or _terrace_pass:return false
+	if preload("res://scripts/swale.gd").cover(p,kind):return true
+	if p.x> -65. and p.x<164. and p.z>53. and p.z<310.:
+		var o_anchor:=preload("res://scripts/o_arrival.gd").local_point(p)
+		if _north_pass:
+			if preload("res://scripts/school_approach.gd").covers(o_anchor):return true
+			if o_anchor.x> -496.5 and o_anchor.x< -449.7 and o_anchor.z> -345. and o_anchor.z< -277.:return true
+		elif o_anchor.x> -692. and o_anchor.x< -418. and o_anchor.z< -250. and o_anchor.z> -344.:
+			return true
+	# Reject entire roots, never the top of an existing tree. Test only
+	# occupied oriented envelopes; keep the old RNG stream for the rest.
+	if ((p.x> -292. and p.x< -219.) or (p.x> -94. and p.x< -58.)) and p.z>44. and p.z<90. and kind in ["trunk","grass","leaves","rock"]:
+		var clearance:=3.84 if kind=="trunk" else 1.21 if kind=="leaves" else .59
+		for plot in preload("res://assets/village/hamlets.json").data:
+			if not plot.has("approach"):continue
+			var v:=Vector2(p.x-plot.p[0],p.z-plot.p[2]).rotated(deg_to_rad(plot.yaw)).abs()
+			if v.x<3.31+clearance and v.y<3.07+clearance:return true
+	if kind in ["leaves","grass","rock"] and p.x> -130. and p.x<12. and p.z> -82. and p.z< -25.:
+		var ridge_y:float=_saddle_support(p)
+		if ridge_y>-1. and absf(ridge_y-p.y)>1.36:return true
+	# No lingering legacy roots on the retired summit or through the six
+	# new cottage lots. Old RNG calls still run out to preserve other zones.
+	if not _garden and p.x> -120. and p.x< -17.5 and p.z> -48.5 and p.z<24. and kind in ["leaves","trunk","grass","rock"]:return true
+	if p.x> -322. and p.x< -151. and p.z> -164. and p.z< -77. and (p.x> -251.6 or p.z> -122.):return true
+	# New house lots have their own rooted planting. Cull by oriented footprint,
+	# not a rectangular chunk of town or the surrounding farm and wood.
+	if p.x> -311. and p.x< -235. and p.z> -13. and p.z<47.:
+		var pad:=1.77 if kind=="trunk" else .41
+		for lot in preload("res://assets/village/kato_walk.json").data.houses:
+			var x:float=p.x-lot[0]
+			var z:float=p.z-lot[1]
+			var back:float=-(x*lot[3]+z*lot[4])
+			if back>=-pad and back<lot[6]+pad and absf(x*lot[4]-z*lot[3])<lot[5]*.5+pad:return true
+		if p.x< -302. and p.x> -308. and p.z>19. and p.z<46.:return true
+	if _garden and p.x> -56. and p.x< -16. and p.z> -44. and p.z<24.:
+		if _walks.cuts(p,1.50):return true
 	# The old terrace orchard and tidal boulders predated the marina. Do not
 	# let stale toes grow through the concrete, sloping abutments or hulls.
 	if p.x>33.27 and p.x<106.37 and p.z< -14. and p.z> -34.65:
@@ -126,6 +215,8 @@ func _suppressed(p:Vector3,kind:String)->bool:
 		if p.z> -30.99 or p.x<39.:return true
 
 	if preload("res://scripts/school_approach.gd").covers(p): return true
+	if p.x< -206. and p.x> -330. and p.z>133. and p.z<205. and kind in ["leaves","trunk","grass","rock"]:
+		return true
 	# Suppress old random scatter inside relocated high-mountain C07_Hideout, Kamome's Cave/Cove,
 	# C05_Shrine front veranda eaves (prevents green bush clipping into Haiden roof!), and LittleShop back interior!
 	if p.x > -119.5 and p.x < -98.5 and p.z > 129.0 and p.z < 142.5:
@@ -134,12 +225,8 @@ func _suppressed(p:Vector3,kind:String)->bool:
 		return true
 	if p.x > -112.5 and p.x < -98.0 and p.z > 192.0 and p.z < 204.5:
 		return true
-	if p.x > -481.2 and p.x < -473.6 and p.z > -303.4 and p.z < -296.4:
-		return true
 	# The old shore scatter was baked at the former elevation. Defer to
 	# the new site's rooted plants; still consume the legacy RNG stream.
-	if _north_pass and p.x > -496.5 and p.x < -449.7 and p.z > -345. and p.z < -277.:
-		return true
 	if not _north_pass and p.x > -700. and p.x < -407. and p.z < -232.:
 		if p.z < -265. or (p.z < -236. and (p.x < -666. or p.x > -436.)) or (p.x > -592. and p.x < -477.):
 			return true
@@ -158,9 +245,17 @@ func _suppressed(p:Vector3,kind:String)->bool:
 
 func _record(kind: String, transform_value: Transform3D, color: Color = Color.WHITE) -> void:
 	var p := transform_value.origin
+	# Retain the four pre-existing grass clumps, but keep the ankle layer below the shin.
+	if kind=="grass" and _cape_glen(p):
+		if (absf(p.x+110.4)<1.3 and absf(p.z-274.9)<1.6) or (absf(p.x+87.8)<1.7 and absf(p.z-224.)<.8) or (absf(p.x+112.59)<.38 and absf(p.z-224.78)<.38) or (absf(p.x+81.74)<.38 and absf(p.z-237.46)<.38):
+			transform_value.basis=transform_value.basis.scaled(Vector3(.51,.127,.51))
 	# Reject a tree as a unit at its root, not branch by branch. Detached
 	# crowns and headless sticks are much more visible from high viewpoints.
 	if _suppressed(p,kind):return
+	if _woven_clearance.local_area(p) and kind in ["grass","rock","leaves"]:
+		var extent:=transform_value.basis.get_scale().abs()
+		var spread:=maxf(extent.x,extent.z)*(.24 if kind=="grass" else .624 if kind=="leaves" else .532)
+		if _woven_clearance.overlaps(p,spread):return
 	if kind in ["grass","rock","leaves"]:
 		var radius:=transform_value.basis.get_scale().length()
 		if _walks.cuts(p,.22 if kind=="grass" else minf(4.91,.517*radius) if kind=="leaves" else minf(2.88,.465*radius)):return
@@ -185,11 +280,22 @@ var _roots:Array=[]
 var _garden:=false
 var _seed:=RandomNumberGenerator.new()
 
+# Match the regraded shoulders only. Preserve RNG, unrelated roots, shrine and coastal access.
+func _cape_glen(p:Vector3)->bool:
+	if p.x< -130. or p.x> -67. or p.z<215.:return false
+	return (p.x<= -97. and p.z<=269.) or (p.x> -97. and p.z<=254.) or (p.x>= -122. and p.x<= -102. and p.z<=278.)
+
 func _grow(p:Vector3,h:float,replanted:bool=false)->void:
+	if _cape_glen(p):return
 	# Sketch a separate crown model for the high and low bank, while retaining
 	# the existing footpoints. A tree's branch span shrinks before it is culled.
 	if _skip_steep or _suppressed(p,"trunk") or _mountain.clear_old_plant(p,true):return
+	# Two stale terrace roots fell exactly on the x=-210 exclusion seam.
+	# Retire the complete stands before matching their shadow or geometry.
+	# The calling loop still consumes the same historical RNG values.
+	if p.x == -210. and (p.z == -238. or p.z == -234.):return
 	var fit:=_walks.headroom(p,h)
+	if _woven_clearance.local_area(p):fit=minf(fit,_woven_clearance.room(p,h))
 	if fit<.51:
 		no_room+=1
 		return
@@ -200,6 +306,7 @@ func _grow(p:Vector3,h:float,replanted:bool=false)->void:
 	if name_.begins_with("Surf_") or name_.begins_with("Masonry_") or name_.contains("Roof") or name_.contains("Retaining"):return
 	p.y=hit.position.y
 	fit=minf(fit,_walks.headroom(p,h))
+	if _woven_clearance.local_area(p):fit=minf(fit,_woven_clearance.room(p,h))
 	if fit<.51:
 		no_room+=1
 		return
@@ -243,7 +350,17 @@ func _load_paths() -> bool:
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(GRADE_CONTRACT))
 	if not parsed is Dictionary:
 		return false
+	# Replay the original sampling clock only; clearance still follows the live lane.
+	var shoulder_seed:Array=FOOTHILLS.data.inland_foliage_seed
+	for shoulder_i in shoulder_seed.size():parsed.ring_centerline_xyz[1123+shoulder_i]=shoulder_seed[shoulder_i]
+	# Preserve only historical foliage draws. Routing, posts and exclusion use the current terrain.
+	var old_fold:Array=preload("res://assets/village/swale.json").data.decorative_seed
+	for anchor_i in old_fold.size():parsed.ring_centerline_xyz[974+anchor_i]=old_fold[anchor_i]
 	var lines := [parsed.ring_centerline_xyz, parsed.lighthouse_spur_xyz, parsed.port_connector_xyz]
+	# Decorative RNG uses the previous anchor sequence, never for walking.
+	# Reject its stale sprouts in _suppressed. Real paths in walk_exclusion,
+	# movement and atlas use only the trimmed SchoolRoad and ValleyNorth.
+	parsed.trails.SchoolRoad=parsed.natural_walk.get("decorative_seed_S",parsed.trails.SchoolRoad)
 	lines.append_array(parsed.trails.values())
 	for line in lines:
 		var path := _read_line(line)
@@ -270,7 +387,7 @@ func _port_and_junction_clear(p: Vector3, clearance: float) -> bool:
 		local.y += .75*sin(local.x*.27)
 		if (local / Vector2(pond[2],pond[3])).length() < 1.33:
 			return false
-	if preload("res://scripts/village.gd").inside_lot(q):
+	if preload("res://scripts/village.gd").inside_lot(q,true):
 		return false
 	if p.x > 12.0 and absf(p.z - 5.0) < 16.0:
 		return false
@@ -278,7 +395,7 @@ func _port_and_junction_clear(p: Vector3, clearance: float) -> bool:
 		return false
 	if q.distance_to(Vector2(LIGHTHOUSE_TURN.x,LIGHTHOUSE_TURN.z)) < clearance:
 		return false
-	if q.distance_to(Vector2(-329,44)) < 9.3 or q.distance_to(Vector2(-66,322)) < 11.0:
+	if q.distance_to(Vector2(-105,-22)) < 10.9 or q.distance_to(Vector2(-66,322)) < 11.0:
 		return false
 	return true
 
@@ -287,7 +404,7 @@ func _place_road_details() -> void:
 	# markers rather than a continuous rail that could cross a fork.
 	var traveled := 0.0
 	var next_post := 5.0
-	var ring := _paths[0]
+	var ring := _read_line(preload("res://assets/village/terrain_contract.json").data.ring_centerline_xyz)
 	for i in range(0, ring.size() - 1):
 		var a := ring[i]
 		var b := ring[i + 1]
@@ -406,6 +523,12 @@ func _place_woodland_skirts() -> void:
 			continue
 		if Vector2(p.x,p.z) in INLET.BURIED or _mountain.clear_old_plant(p,true):
 			continue
+		if p.x> -399. and p.x< -157. and p.z>121. and p.z<213. and p.y<3.16:
+			# The new coast is no longer hidden behind a sea wall. Return
+			# old white placement spheres to a lower, shale-like tidal bed.
+			basis=Basis.from_euler(Vector3(.071,p.x,.075))*Basis.from_scale(Vector3(1.71*r,.665*r,1.23*r))
+			tint=Color(.176,.195,.149).lerp(Color(.292,.267,.188),clampf(.46+.47*sin(p.x*.77+p.z*.29),0.,1.))
+			p.y-=r*.071
 		_record("rock", Transform3D(basis,p),tint)
 
 # Free-form oak and heath fringes close the gaps below exposed crowns.
@@ -415,6 +538,7 @@ func _place_foothills() -> void:
 	for row in FOOTHILLS.data.copses:
 		var p := Vector3(row[0], row[1], row[2])
 		var h := float(row[3])
+		if _cape_glen(p):continue
 		if _walks.cuts(p,minf(2.3,.31+h*.48)):continue
 		var yaw := float(row[4])
 		var sun := float(row[5])
@@ -470,7 +594,11 @@ func _flush() -> void:
 		var node := MultiMeshInstance3D.new()
 		node.name = key.replace("/", "_")
 		node.multimesh = batch
-		if kind == "grass" or kind == "cable" or kind == "leaves":
+		if kind.begins_with("willow"):
+			node.visibility_range_end=83.
+			node.visibility_range_end_margin=9.
+			node.lod_bias=.82
+		if kind == "grass" or kind == "cable" or kind == "leaves" or kind.begins_with("willow"):
 			node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(node)
 	print("PORT4_ROADSIDE_READY batches=%s" % _batches.size())
@@ -493,6 +621,13 @@ func _finish_civic_bank() -> void:
 	mask.generate_mipmaps()
 	var finish := ShaderMaterial.new()
 	finish.shader = preload("res://lighting/civic_bank.gdshader")
+	preload("res://scripts/home_approaches.gd").bind(finish)
+	var edge:=Image.create_from_data(512,384,false,Image.FORMAT_RG8,FileAccess.get_file_as_bytes("res://lighting/cape_clearing.dat"))
+	edge.generate_mipmaps()
+	finish.set_shader_parameter("edge_mask",ImageTexture.create_from_image(edge))
+	# This final material owns the ground; do not add a second skin over it.
+	var sw:=preload("res://scripts/summer_sward.gd").paint(0)
+	finish.set_shader_parameter("brush",sw.get_shader_parameter("brush"))
 	finish.set_shader_parameter("root_shade",ImageTexture.create_from_image(mask))
 	var litter:=Image.create_from_data(256,256,false,Image.FORMAT_R8,FileAccess.get_file_as_bytes("res://assets/village/cape_litter.dat"))
 	litter.generate_mipmaps()
@@ -509,8 +644,26 @@ func _finish_civic_bank() -> void:
 				if k>0 and k>ground.get_pixel(i,j).r:
 					ground.set_pixel(i,j,Color(k,0,0))
 	ground.generate_mipmaps()
-	finish.set_shader_parameter("rootfall",ImageTexture.create_from_image(ground))
+	var woodfoot:=ImageTexture.create_from_image(ground)
+	finish.set_shader_parameter("rootfall",woodfoot)
+	# One texture, not two incompatible independently shaded meshes.
+	preload("res://scripts/summer_sward.gd").paint(1).set_shader_parameter("rootfall",woodfoot)
+	var slopes:=Image.create_from_data(689,289,false,Image.FORMAT_RG8,FileAccess.get_file_as_bytes("res://lighting/saddle_axis.dat"))
+	slopes.generate_mipmaps()
+	var shared_axis:=ImageTexture.create_from_image(slopes)
+	finish.set_shader_parameter("slope_axis",shared_axis)
+	preload("res://scripts/summer_sward.gd").paint(1).set_shader_parameter("slope_axis",shared_axis)
+	finish.set_shader_parameter("headland_wear",preload("res://scripts/woodland_street.gd").headland())
+	finish.set_shader_parameter("woodlane",preload("res://scripts/woodland_street.gd").texture())
+	preload("res://scripts/summer_sward.gd").paint(2).set_shader_parameter("rootfall",woodfoot)
+	finish.set_shader_parameter("old_rail_field",preload("res://scripts/woodland_street.gd").rail())
+	var harvest:=Image.create_from_data(721,993,false,Image.FORMAT_RGBA8,FileAccess.get_file_as_bytes("res://lighting/west_harvest.dat"))
+	harvest.generate_mipmaps()
+	finish.set_shader_parameter("west_harvest",ImageTexture.create_from_image(harvest))
+	finish.set_shader_parameter("south_earth",preload("res://scripts/south_reach.gd").brush())
 	soil.material_override = finish
+	var finer:=get_node_or_null("../../Landmarks/SouthReach/BasinEarth") as MeshInstance3D
+	if finer!=null:finer.material_override=finish
 
 func _brush_foot(mask: Image,row: Array,r: float) -> void:
 	var p := Vector2(float(row[0])+172.,float(row[2])-72.)*2.0-Vector2(.5,.5)
@@ -585,6 +738,8 @@ func _north_banks() -> void:
 		var hue:=_rng.randf_range(.217,.31)
 		var twist:=_rng.randf_range(-PI,PI)
 		var tint:=_rng.randf_range(.31,.47)
+		# One shrub = four lobes. Random values were already consumed.
+		if _woven_clearance.local_area(p) and _woven_clearance.overlaps(p,size*.791):continue
 		for j in 4:
 			var dir:=twist+float(j)*2.094
 			var r:=Vector3(cos(dir),0.,sin(dir))*.18
@@ -605,3 +760,149 @@ func _north_banks() -> void:
 		var a:=_rng.randf_range(-PI,PI)
 		var tint:=Color.from_hsv(.134,.127,_rng.randf_range(.32,.49))
 		_record("rock",_pose(p,Vector3(.87,.61,.73)*float(row[3]),a),tint)
+
+
+func _saddle_support(p:Vector3)->float:
+	# Compare the upper mantle, not the buried pre-F collision.
+	var q:=PhysicsRayQueryParameters3D.create(Vector3(p.x,80.,p.z),Vector3(p.x,-2.,p.z),1<<17)
+	var hit:=get_world_3d().direct_space_state.intersect_ray(q)
+	if hit.is_empty():return -2.
+	return hit.position.y
+
+func _woodland_understory()->void:
+	for row in preload("res://assets/village/hillside_groves.json").data.sprays:
+		var at:=Vector3(row[0],row[1],row[2])
+		var h:float=row[3]
+		var width:float=.92+.37*row[6]
+		_record("willow%d"%int(row[5]),_pose(at,Vector3(h*width,h,h*.94*width),row[4]))
+	# A dedicated seed list keeps the same downstream houses and trees.
+	# Place on the earth beneath the actual tree canopy, never a new plane.
+	var wood:Dictionary=preload("res://assets/village/cape_woods.json").data
+	for sprig in preload("res://assets/village/cape_glens.json").data.brush:
+		var base:=Vector3(sprig[0],sprig[1],sprig[2])
+		var size:float=sprig[3]
+		if int(sprig[5])==1:
+			_record("grass",_pose(base-Vector3.UP*.037,Vector3(.86*size,size,.77*size),sprig[4]),Color("87a654"))
+		else:
+			_record("leaves",_pose(base+Vector3.UP*.21*size,Vector3(1.61,.93,1.24)*size,sprig[4]))
+	for row in wood.ferns:
+		var p:=Vector3(row[0],row[1],row[2])
+		var h:float=row[3]
+		var tone:=Color("63913f").lerp(Color("afbc62"),row[5])
+		_record("grass",_pose(p-Vector3.UP*.043,Vector3(.72*h,h,.67*h),row[4]),tone)
+		if h>.66:
+			_record("grass",_pose(p-Vector3.UP*.045,Vector3(.93*h,.72*h,.91*h),row[4]+1.93),tone.darkened(.09))
+
+
+func _woodland_canopy()->void:
+	# F: the original trees that could grow into the player space were
+	# pruned as whole saplings. Replace selected overstorey groups on
+	# rooted, undisturbed sites. Clear the ground, not the entire skyline.
+	var wood:Dictionary=preload("res://assets/village/cape_woods.json").data
+	var accepted:int=0
+	for row in wood.upper+preload("res://assets/village/cape_glens.json").data.upper+preload("res://assets/village/hillside_groves.json").data.upper:
+		var here:=Vector3(row[0],row[1],row[2])
+		if here.x>-148. and here.x<-40. and here.z>87. and here.z<128.5:continue
+		# This previously dormant infill would reappear over the western glade once its neighbours move.
+		if absf(here.x+111.18)<.01 and absf(here.z-276.02)<.01:continue
+		var contact:=_ground(here)
+		if _mountain.contains(here) and (contact.is_empty() or absf(contact.position.y-here.y)>.09):
+			contact=get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(here+Vector3.UP*.13,here-Vector3.UP*.13,1<<17))
+		if contact.is_empty() or absf(contact.position.y-here.y)>.09:continue
+		var near=false
+		for at in _roots:
+			if absf(at[0]-here.x)<1.65 and absf(at[2]-here.z)<1.65 and Vector2(here.x-at[0],here.z-at[2]).length_squared()<2.72:
+				near=true
+				break
+		if near:continue
+		here.y=contact.position.y
+		var h:float=row[3]
+		var span:float=row[4]
+		var key:="stand%d/%d/%d"%[int(row[5]),floori(here.x/52.),floori(here.z/52.)]
+		if not _batches.has(key):
+			_batches[key]=[]
+			_colors[key]=[]
+		_batches[key].append(_pose(here,Vector3(span,h,span*.95),row[6]))
+		_roots.append([here.x,here.y,here.z,span,h])
+		planted+=1
+		accepted+=1
+	print("CAPE_DAPPLE rooted upper branches=",accepted," ground remains walkable")
+
+# Upper forest and its understorey use only the new soil contact, world-space.
+# Kept separate so the settlement's deterministic planting order never changes.
+func _upper_orange_wood()->void:
+	var data:Dictionary=preload("res://assets/village/ao_woods.json").data
+	for role in ["upper","sprays"]:
+		for row in data[role]:
+			var p:=Vector3(row[0],row[1],row[2])
+			var h:float=row[3]
+			var high:bool=role=="upper"
+			var span:float=row[4] if high else row[6]*h
+			var yaw:float=row[6] if high else row[4]
+			var name_:String=("stand" if high else "willow")+str(int(row[5]))
+			var key:="%s/%d/%d"%[name_,floori(p.x/52.),floori(p.z/52.)]
+			if not _batches.has(key):
+				_batches[key]=[]
+				_colors[key]=[]
+			_batches[key].append(_pose(p,Vector3(span,h,span*.95),yaw))
+			if high:
+				_roots.append([p.x,p.y,p.z,span,h])
+				planted+=1
+	for row in data.bushes:
+		var p:=Vector3(row[0],row[1],row[2])
+		var key:="leaves/%d/%d"%[floori(p.x/36.),floori(p.z/36.)]
+		if not _batches.has(key):
+			_batches[key]=[]
+			_colors[key]=[]
+		_batches[key].append(_pose(p,Vector3(row[4],row[3],row[4]*.87),row[5]))
+
+
+# Separate world-coordinate forest; no added controller or RNG.
+func _south_reach_wood()->void:
+	var data:Dictionary=preload("res://assets/village/reach_woods.json").data
+	for role in ["upper","sprays"]:
+		for row in data[role]:
+			var p:=Vector3(row[0],row[1],row[2])
+			var h:float=row[3]
+			var high:bool=role=="upper"
+			var span:float=row[4] if high else row[6]*h
+			var yaw:float=row[6] if high else row[4]
+			var name_:String=("stand" if high else "willow")+str(int(row[5]))
+			var key:="%s/%d/%d"%[name_,floori(p.x/52.),floori(p.z/52.)]
+			if not _batches.has(key):
+				_batches[key]=[]
+				_colors[key]=[]
+			_batches[key].append(_pose(p,Vector3(span,h,span*.95),yaw))
+			if high:
+				_roots.append([p.x,p.y,p.z,span,h])
+				planted+=1
+	for row in data.bushes:
+		var p:=Vector3(row[0],row[1],row[2])
+		var key:="leaves/%d/%d"%[floori(p.x/36.),floori(p.z/36.)]
+		if not _batches.has(key):
+			_batches[key]=[]
+			_colors[key]=[]
+		_batches[key].append(_pose(p,Vector3(row[4],row[3],row[4]*.87),row[5]))
+
+# O: no changes to the previous distribution's random stream.  These stations
+# were fitted to the final triangles, not to their original buried grade.
+func _village_hollow()->void:
+	var data:Dictionary=preload("res://assets/village/weave_sedge.json").data
+	for role in ["canopy","bushes","tufts"]:
+		for row in data[role]:
+			var p:=Vector3(row[0],row[1],row[2])
+			var h:float=row[3]
+			var span:float=row[4]
+			var high:bool=role=="canopy"
+			var heading:float=row[-1]
+			var kind:String="stand"+str(int(row[5])) if high else ("leaves" if role=="bushes" else "grass")
+			var key:="%s/%d/%d"%[kind,floori(p.x/36.),floori(p.z/36.)]
+			if not _batches.has(key):
+				_batches[key]=[]
+				_colors[key]=[]
+			_batches[key].append(_pose(p,Vector3(span,h,span*.91),heading))
+			if high:
+				_roots.append([p.x,p.y,p.z,span,h])
+				planted+=1
+			elif role=="tufts":
+				_colors[key].append(Color.from_hsv(.211+.021*sin(p.x),.64,.547+.14*cos(p.z+p.x)))

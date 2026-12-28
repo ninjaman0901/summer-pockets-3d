@@ -45,10 +45,10 @@ func _probe_breakwater()->void:
 	var omit:Array[RID]=[player.get_rid()]
 	var guard:=school.find_child("OutlookSill",true,false) as StaticBody3D
 	if guard and climb.sash_open:omit.append(guard.get_rid())
-	for end in [Vector3(-111.,1.477,-231.5),Vector3(-111.,1.477,-253.5),Vector3(-109.992,4.11,-251.714)]:
+	for end in [Vector3(-75,1.477,-231.5),Vector3(-75,1.477,-253.5),Vector3(-73.992,4.11,-251.714)]:
 		print("C04_PROJECTION target=",end," screen=",lens.unproject_position(end)," in_frame=",lens.is_position_in_frustum(end))
 	for k in [6,9,12,15,18,21]:
-		var aim:=Vector3(-111.,1.932,-232.-k)
+		var aim:=Vector3(-75,1.932,-232.-k)
 		var ray:=PhysicsRayQueryParameters3D.create(lens.global_position,aim,1,omit)
 		var hit:=space.intersect_ray(ray)
 		var target:Node=hit.get("collider")

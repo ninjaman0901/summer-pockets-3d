@@ -123,18 +123,24 @@ func _school() -> bool:
 
 func _dam() -> bool:
 	var path:=_positions(map_data.trails.ReservoirWalk)
-	var spur:=Vector3(-248.601,6.294,-80.504)
+	var spur:=Vector3(-202.734,5.9713,-88.369)
 	if not await _leg("ReservoirWalk from ring",_track(path,path[0],spur),true):
 		return false
-	var crest:=Vector3(-247,6.65,-102.)
-	var approach:Array[Vector3]=[Vector3(-248.6,6.5,-89),Vector3(-247,6.65,-98),crest]
+	var crest:=Vector3(-201,6.65,-110.)
+	var approach:Array[Vector3]=[Vector3(-202.6,6.5,-97),Vector3(-201,6.65,-106),crest]
 	if not await _leg("C02 Pond0 dam crest",approach):
 		return false
-	if not await _test_rail("C02 waterside safety rail",crest,-104.4,-103.0):
+	if not await _test_rail("C02 waterside safety rail",crest,-112.4,-111.0):
 		return false
-	if not await _leg("C02 crest west",[Vector3(-261,6.65,-102.)]):
+	if not await _leg("C02 crest west",[Vector3(-215,6.65,-110.)]):
 		return false
-	if not await _leg("C02 crest east",[Vector3(-233,6.65,-102.)]):
+	if not await _leg("C02 crest east",[Vector3(-187,6.65,-110.)]):
+		return false
+	var spill:Array[Vector3]=[Vector3(-187,6.65,-110.9),Vector3(-183.1,6.725,-110.9),Vector3(-173.6,6.725,-110.9),Vector3(-172,6.6,-110.9)]
+	if not await _leg("C02 spillway both abutments",spill):
+		return false
+	spill.reverse()
+	if not await _leg("C02 spillway back",spill):
 		return false
 	approach.reverse()
 	approach.append(spur)
@@ -142,17 +148,17 @@ func _dam() -> bool:
 		return false
 	if not await _leg("ReservoirWalk to ValleyRoad",_track(path,spur,path[-1]),true):
 		return false
-	var valley:=_positions(map_data.trails.ValleyRoad)
+	var valley:=_positions(map_data.trails.ValleyNorth)
 	return await _leg("ValleyRoad to north ring",_track(valley,path[-1],valley[-1]),true)
 
 func _beach() -> bool:
 	var road:=_positions(map_data.trails.BeachRoad)
 	var shore:=_positions(map_data.trails.BeachWalk)
-	var counter:Array[Vector3]=[Vector3(-119,1.4,-222),Vector3(-126,1.62,-225.9),
-		Vector3(-139,2.18,-227.2),Vector3(-144,2.35,-225.01),Vector3(-144,2.35,-221.72)]
-	var breakwater:Array[Vector3]=[Vector3(-126,1.62,-225.9),Vector3(-116,1.41,-227.1),
-		Vector3(-111,1.45,-229),Vector3(-111,1.45,-231.1),Vector3(-111,1.49,-236),
-		Vector3(-111,1.49,-242),Vector3(-111,1.49,-248),Vector3(-111,1.49,-252.34)]
+	var counter:Array[Vector3]=[Vector3(-83,1.4,-222),Vector3(-90,1.62,-225.9),
+		Vector3(-103,2.18,-227.2),Vector3(-108,2.35,-225.01),Vector3(-108,2.35,-221.72)]
+	var breakwater:Array[Vector3]=[Vector3(-90,1.62,-225.9),Vector3(-80,1.41,-227.1),
+		Vector3(-75,1.45,-229),Vector3(-75,1.45,-231.1),Vector3(-75,1.49,-236),
+		Vector3(-75,1.49,-242),Vector3(-75,1.49,-248),Vector3(-75,1.49,-252.34)]
 	if not await _leg("west ring to beach",_track(ring,player.position,road[-1]),true):
 		return false
 	if not await _leg("west approach of BeachRoad",_track(road,road[-1],shore[0]),true):
@@ -168,7 +174,7 @@ func _beach() -> bool:
 	if not await _test_rail("C04 cable",breakwater[-1],-253.2,-252.4):
 		return false
 	breakwater.reverse()
-	if not await _leg("C04 shore",[breakwater[1],breakwater[2],breakwater[3],breakwater[4],breakwater[5],Vector3(-115,1.48,-224)]):
+	if not await _leg("C04 shore",[breakwater[1],breakwater[2],breakwater[3],breakwater[4],breakwater[5],Vector3(-79,1.48,-224)]):
 		return false
 	shore.reverse()
 	if not await _leg("back to BeachRoad",shore,true):
@@ -181,7 +187,7 @@ func _circuit() -> bool:
 	var harbor:=_positions(map_data.trails.HarborRoad)
 	var forest:=_positions(map_data.trails.ForestPass)
 	var res:=_positions(map_data.trails.ReservoirWalk)
-	var valley:=_positions(map_data.trails.ValleyRoad)
+	var valley:=_positions(map_data.trails.ValleyNorth)
 	if not await _leg("pier to upper junction",[Vector3(19.85,2,5),Vector3(-1.5,6.15,5),JUNCTION]):
 		return false
 	if not await _leg("first south bend",_track(ring,JUNCTION,harbor[0])):

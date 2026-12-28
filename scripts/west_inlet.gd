@@ -23,7 +23,7 @@ static func new_bodies(island: Node) -> Array[RID]:
 	# Ignore ONLY the added hulls while calculating the old random dressing.
 	# A new shadow or raised terrain cap must not reseed half the island.
 	var ids: Array[RID] = []
-	for key in ["NaruseCourt", "OuterShelf", "FishingTrack"]:
+	for key in ["NaruseCourt", "OuterShelf", "FishingTrack", "HarborRidgeStudy"]:
 		var section := island.get_node_or_null("Landmarks/" + key)
 		if section == null:
 			continue

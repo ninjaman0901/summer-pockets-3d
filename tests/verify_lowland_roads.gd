@@ -21,7 +21,7 @@ func run() -> void:
 		# Use the original lowland cohort so its elevation regression remains comparable.
 		if key != "IslandRingRoad" and float(model.road_widths_m[key]) < 6.0:
 			continue
-		var mesh := ground.find_child(key,true,false) as MeshInstance3D
+		var mesh := ground.find_child("ValleyRoad" if key=="ValleyNorth" else key,true,false) as MeshInstance3D
 		if mesh==null or not widths.has(key) or float(widths[key]) >= 4.0:
 			push_error("Missing pavement "+key)
 			quit(1)

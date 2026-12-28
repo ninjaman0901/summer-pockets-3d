@@ -100,6 +100,18 @@ func _school() -> bool:
 	for route in [["court and pool gate",[[-8.35,21.65],[-8.35,18.4],[-10.8,18.0], [-10.8, 6.1], [2.9, 3.9], [-10.8, 8.65], [-12.92, 8.65], [-14.82, 8.65], [-15.1, 11.91], [-15.38, 12.34]]],["full dry lap",[[-15.38, 12.34], [-42.92, 12.34], [-42.92, 24.5], [-15.38, 24.5], [-15.38, 12.34]]],["both gates",[[-15.1, 11.91], [-14.81, 8.65], [-12.92, 8.65], [-10.8, 8.65], [-10.8,18.0],[-8.35,18.4],[-8.35,22.6]]]]:
 		var local:Array[Vector3]=[]
 		for row in route[1]:local.append(school.to_global(Vector3(row[0],.16 if row[0]<-14 else .0,row[1])))
+		if route[0]=="both gates":
+			# The accepted pool descent places this point OUTSIDE the level court.
+			# Interpolate the two existing school_grade survey stations, retaining
+			# the same XZ, round-trip order and original 11 cm tolerance.
+			var curve:=_positions(preload("res://assets/village/school_grade.json").data.climb)
+			var exit_point:=local[-1] as Vector3
+			for j in range(1,curve.size()):
+				var lo:=curve[j-1]
+				var hi:=curve[j]
+				if hi.z<=lo.z or absf(lo.x-exit_point.x)>.05 or not(lo.z<=exit_point.z and exit_point.z<=hi.z):continue
+				exit_point.y=lerpf(lo.y,hi.y,inverse_lerp(lo.z,hi.z,exit_point.z))
+				local[-1]=exit_point
 		if not await _leg("B03 "+route[0],local,false,.11):return false
 		if route[0]=="court and pool gate":
 			var side:=school.to_global(Vector3(-19.23,.16,12.19))
@@ -111,18 +123,24 @@ func _school() -> bool:
 
 func _dam() -> bool:
 	var path:=_positions(map_data.trails.ReservoirWalk)
-	var spur:=Vector3(-248.601,6.294,-80.504)
+	var spur:=Vector3(-202.734,5.9713,-88.369)
 	if not await _leg("ReservoirWalk from ring",_track(path,path[0],spur),true):
 		return false
-	var crest:=Vector3(-247,6.65,-102.)
-	var approach:Array[Vector3]=[Vector3(-248.6,6.5,-89),Vector3(-247,6.65,-98),crest]
+	var crest:=Vector3(-201,6.65,-110.)
+	var approach:Array[Vector3]=[Vector3(-202.6,6.5,-97),Vector3(-201,6.65,-106),crest]
 	if not await _leg("C02 Pond0 dam crest",approach):
 		return false
-	if not await _test_rail("C02 waterside safety rail",crest,-104.4,-103.0):
+	if not await _test_rail("C02 waterside safety rail",crest,-112.4,-111.0):
 		return false
-	if not await _leg("C02 crest west",[Vector3(-261,6.65,-102.)]):
+	if not await _leg("C02 crest west",[Vector3(-215,6.65,-110.)]):
 		return false
-	if not await _leg("C02 crest east",[Vector3(-233,6.65,-102.)]):
+	if not await _leg("C02 crest east",[Vector3(-187,6.65,-110.)]):
+		return false
+	var spill:Array[Vector3]=[Vector3(-187,6.65,-110.9),Vector3(-183.1,6.725,-110.9),Vector3(-173.6,6.725,-110.9),Vector3(-172,6.6,-110.9)]
+	if not await _leg("C02 spillway both abutments",spill):
+		return false
+	spill.reverse()
+	if not await _leg("C02 spillway back",spill):
 		return false
 	approach.reverse()
 	approach.append(spur)
@@ -130,14 +148,14 @@ func _dam() -> bool:
 		return false
 	if not await _leg("ReservoirWalk to ValleyRoad",_track(path,spur,path[-1]),true):
 		return false
-	var valley:=_positions(map_data.trails.ValleyRoad)
+	var valley:=_positions(map_data.trails.ValleyNorth)
 	return await _leg("ValleyRoad to north ring",_track(valley,path[-1],valley[-1]),true)
 
 func _circuit() -> bool:
 	var harbor:=_positions(map_data.trails.HarborRoad)
 	var forest:=_positions(map_data.trails.ForestPass)
 	var res:=_positions(map_data.trails.ReservoirWalk)
-	var valley:=_positions(map_data.trails.ValleyRoad)
+	var valley:=_positions(map_data.trails.ValleyNorth)
 	if not await _leg("pier to upper junction",[Vector3(19.85,2,5),Vector3(-1.5,6.15,5),JUNCTION]):
 		return false
 	if not await _leg("first south bend",_track(ring,JUNCTION,harbor[0])):

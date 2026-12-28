@@ -38,6 +38,7 @@ static func build(parent: Node3D) -> void:
 	_fill(sealed,Vector3(-1.455,2.51,-3.414),Vector3(10.456,5.07,5.36))
 	_fill(sealed,Vector3(1.614,2.13,-.356),Vector3(4.31,4.31,.716))
 	_fill(sealed,Vector3(5.426,2.835,-.86),Vector3(3.29,5.75,10.214))
+	_fill(sealed,Vector3(5.688,1.210,4.831),Vector3(3.55,2.411,1.357))
 	parent.add_child(yard)
 
 static func _fill(body: StaticBody3D, p: Vector3, size: Vector3) -> void:

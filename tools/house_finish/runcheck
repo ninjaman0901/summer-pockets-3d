@@ -1,0 +1,5 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+export D="$PWD" TMPDIR="$PWD" HOME="$PWD" XDG_CACHE_HOME="$PWD" XDG_CONFIG_HOME="$PWD" PYTHONDONTWRITEBYTECODE=1 MESA_SHADER_CACHE_DISABLE=true LIBGL_ALWAYS_SOFTWARE=true PYOPENGL_PLATFORM=egl EGL_PLATFORM=surfaceless
+exec python -B raster.py

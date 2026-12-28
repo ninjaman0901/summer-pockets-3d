@@ -1,0 +1,89 @@
+--- a/tools/village_wear.py
++++ b/tools/village_wear.py
+@@ -59,6 +59,29 @@
+ for i,b in enumerate(get('hamlets')):
+     if not (28<=i<=47 or 69<=i<=73):continue
+     x,y,z=b['p']
++    if 'approach' in b:
++        # Door axes and their pots rotate with the original instance. Paired
++        # side doors can branch from the same mouth. Keep all 25 walk legs.
++        ax=np.deg2rad(b['yaw'])
++        east=np.array([np.cos(ax),-np.sin(ax)])
++        front=np.array([np.sin(ax),np.cos(ax)])
++        pt=np.array([x,z])-1.39*east+2.71*front
++        tmp=np.array(b['approach'],float)
++        j0=int(np.argmin(abs(rx-tmp[0,0])))
++        assert np.linalg.norm(P[j0]-tmp[0])<.001 and np.linalg.norm(pt-tmp[-1])<.001
++        tmp[0]=P[j0];tmp[-1]=pt
++        porch=lift(tmp)
++        doors.append([j0,'Hm%02d'%i,porch])
++        shared=i in (38,39)
++        radii=np.linspace(.49+.025*(i%3),.47,num=len(tmp))
++        if shared:radii[:4]=[.735,.627,.659,.713]
++        radii[-2:]=[.532,.589]
++        stroke(tmp,radii,1,.29)
++        # Depressed earth apron only between the threshold posts.
++        a=pt-.16*front
++        imprint(a-.66*east,a+1.09*east,.46,.51,1,.23)
++        assert abs(porch[-1,1]-y)<.09
++        continue
+     side=1.-b['yaw']/90.
+     x-=1.364*side
+     z+=2.541*side
+--- a/scripts/village.gd
++++ b/scripts/village.gd
+@@ -85,14 +85,17 @@
+ 	preload("res://scripts/mountain_grove.gd").apply_to(parent)
+ 
+ 
+-static func inside_lot(point: Vector2) -> bool:
++static func inside_lot(point: Vector2, scatter_seed:bool=false) -> bool:
+ 	# Clear a landing and the narrow footpath from ReservoirWalk to the dam.
+ 	if Rect2(-204.4,-109.,5.4,20.1).has_point(point):
+ 		return true
+ 	if point.x > -6.0 and point.x < 21.0 and absf(point.y-5.0)<5.0:
+ 		return true
+ 	for lot in STREET.data.lots + HAMLETS.data:
+-		if point.distance_squared_to(Vector2(lot.p[0],lot.p[2])) < 26.0:
++		var centre:=Vector2(lot.p[0],lot.p[2])
++		# Consume the historical foliage stream before applying the live cuts.
++		if scatter_seed and lot.has("seed_xz"):centre=Vector2(lot.seed_xz[0],lot.seed_xz[1])
++		if point.distance_squared_to(centre)<26.0:
+ 			return true
+ 	for lane in STREET.data.lanes:
+ 		for i in range(1, lane.size()):
+--- a/scripts/roadside_dressing.gd
++++ b/scripts/roadside_dressing.gd
+@@ -34,6 +34,8 @@
+ 	_exclude_from_planting = INLET.new_bodies(get_parent().get_parent())
+ 	_mountain.prepare(get_parent().get_parent(),_exclude_from_planting)
+ 	_walks.build()
++	for compact_lot in preload("res://assets/village/hamlets.json").data:
++		if compact_lot.has("approach"):_walks.add(compact_lot.approach,.67)
+ 	if has_node("../../Landmarks/HarborRidgeStudy"):
+ 		preload("res://scripts/harbor_ridge.gd").protect_study(_walks)
+ 	_place_road_details()
+@@ -162,6 +164,14 @@
+ 	# School trees are logged from the new grade; erase obsolete shoreline
+ 	# scatter only in this pocket. Retain the school, stairs and main street.
+ 	if _banking or _terrace_pass:return false
++	# Reject entire roots, never the top of an existing tree. Test only
++	# occupied oriented envelopes; keep the old RNG stream for the rest.
++	if p.x> -282. and p.x< -226. and p.z>48. and p.z<90. and kind in ["trunk","grass","leaves","rock"]:
++		var clearance:=3.84 if kind=="trunk" else 1.21 if kind=="leaves" else .59
++		for plot in preload("res://assets/village/hamlets.json").data:
++			if not plot.has("approach"):continue
++			var v:=Vector2(p.x-plot.p[0],p.z-plot.p[2]).rotated(deg_to_rad(plot.yaw)).abs()
++			if v.x<3.31+clearance and v.y<3.07+clearance:return true
+ 	if kind in ["leaves","grass","rock"] and p.x> -130. and p.x<12. and p.z> -82. and p.z< -25.:
+ 		var ridge_y:float=_saddle_support(p)
+ 		if ridge_y>-1. and absf(ridge_y-p.y)>1.36:return true
+@@ -340,7 +350,7 @@
+ 		local.y += .75*sin(local.x*.27)
+ 		if (local / Vector2(pond[2],pond[3])).length() < 1.33:
+ 			return false
+-	if preload("res://scripts/village.gd").inside_lot(q):
++	if preload("res://scripts/village.gd").inside_lot(q,true):
+ 		return false
+ 	if p.x > 12.0 and absf(p.z - 5.0) < 16.0:
+ 		return false

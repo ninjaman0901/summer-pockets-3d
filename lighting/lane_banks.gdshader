@@ -19,6 +19,10 @@ void vertex() {
     pigment=COLOR.rgb;
     slope=NORMAL;
 }
+float terrace_dist(vec2 p,vec2 a,vec2 b) {
+    vec2 t=b-a;
+    return length((p-a)-t*clamp(dot(p-a,t)/dot(t,t),0.,1.));
+}
 void fragment() {
     vec3 n=normalize(slope);
     float near_detail=1.-smoothstep(15.,70.,length(VERTEX));
@@ -32,30 +36,23 @@ void fragment() {
     vec3 turf=pigment*(1.+.28*large+.185*small)+vec3(grass*near_detail);
     turf=mix(turf,turf*vec3(1.06,.98,.85),smoothstep(0.,.47,large));
     float steep=1.-smoothstep(.44,.76,n.y);
-    // A battered, mortar-set basalt bank at the back of the inhabited terrace.
-    // North–south sections use a second projection so the joints never stretch.
-    if (steep>.001) {
-        vec2 face=vec2(abs(n.z)>.63?land.x:land.z,land.y);
-        float streak=field(face*vec2(2.,.086))-.5;
-        float wear=field(face*5.39)-.5;
-        float foot=smoothstep(4.65,6.32,land.y);
-        float grain=near_detail*(field(face*39.)-.5);
-        vec2 coord=face*vec2(1.25,2.22)+vec2(.049,.031)*wear;
-        coord.x+=mod(floor(coord.y),2.)*.50;
-        vec2 cell=floor(coord);
-        vec2 g=fract(coord);
-        vec2 edge=min(g,1.-g);
-        float seam=1.-smoothstep(.013,.045,min(edge.x*1.83,edge.y));
-        float relief=smoothstep(.89,.987,g.y)-smoothstep(.92,.996,1.-g.y);
-        float stone=hash2(cell);
-        float moss=smoothstep(.255,.54,.74*streak+small*.36+.27*(1.-foot)+.1*wear);
-        vec3 block=mix(vec3(.202,.221,.225),vec3(.388,.39,.356),stone);
-        block+=vec3(.119*streak+.068*wear+.052*grain+.044*relief-.017*small);
-        block=mix(block,vec3(.137,.149,.142)+vec3(.036*grain),seam*.91);
-        block=mix(block,vec3(.095,.181,.073),moss*.91);
-        vec3 bedrock=vec3(.289,.28,.232)+vec3(.12*large+.08*small+.069*grain);
-        float terrace=smoothstep(-280.,-269.,land.z)*(1.-smoothstep(.41,.64,n.y));
-        turf=mix(turf,mix(bedrock,block,terrace),steep);
+    // Natural cut; the actual concrete diamond face has a separate mesh.
+    // Blend two vertical projections and the horizontal projection. All three
+    // are smooth continuous fields. No bricks, tile grid or stretched cap.
+    if(steep>.001){
+        vec3 w=pow(max(abs(n),vec3(.001)),vec3(3.));
+        w/=w.x+w.y+w.z;
+        vec2 t1=vec2(land.z+.27*land.x,land.y-.169*land.z);
+        vec2 t2=vec2(land.x+.21*land.z,land.y+.135*land.x);
+        float weather=w.x*field(t1*.692)+w.z*field(t2*.692)+w.y*field(land.xz*.692);
+        float chips=w.x*field(t1*vec2(2.65,5.62))+w.z*field(t2*vec2(2.65,5.62))+w.y*field(land.xz*3.52);
+        float hue=field((t1+t2)*.165);
+        float ledge=(field(vec2(land.z*.31+land.x*.295,land.y*2.07+.34*weather+large))-.5);
+        vec3 earth=mix(vec3(.227,.193,.134),vec3(.306,.308,.25),hue)+
+               vec3((weather-.5)*.134+(chips-.5)*.121+ledge*.06+grass*near_detail);
+        vec3 moss=mix(vec3(.069,.118,.043),vec3(.179,.257,.077),weather)+vec3((chips-.5)*.061);
+        float colonised=smoothstep(.282,.671,.58*weather+.177*chips+.554*n.y-large*.085);
+        turf=mix(turf,mix(earth,moss,colonised),steep);
     }
     ALBEDO=clamp(turf*vec3(1.07,.97,1.02)+vec3(.068,.087,.085),vec3(.012),vec3(.93));
     // Air between the old ridge and the new shops. The bank geometry
@@ -66,4 +63,19 @@ void fragment() {
     EMISSION=vec3(.063,.092,.142)*distant;
     ROUGHNESS=.96;
     ALBEDO=flank(land,ALBEDO,n.y,length(VERTEX));
+    // A worn shortcut on the actual collision terrain, never a decal plane.
+    if (land.x>-572. && land.x< -541. && land.z> -273. && land.z< -258. && land.y>20.7) {
+        vec2 u=land.xz+vec2(604.,274.);
+        float d=terrace_dist(u,vec2(34.9,12.61),vec2(37.3,13.38));
+        d=min(d,terrace_dist(u,vec2(37.3,13.38),vec2(44.2,13.8)));
+        d=min(d,terrace_dist(u,vec2(44.2,13.8),vec2(47.,13.29)));
+        d=min(d,terrace_dist(u,vec2(47.,13.29),vec2(58.79,11.81)));
+        d=min(d,terrace_dist(u,vec2(58.79,11.81),vec2(59.51,10.38)));
+        d=min(d,terrace_dist(u,vec2(59.51,10.38),vec2(59.45,6.37)));
+        d=min(d,terrace_dist(u,vec2(59.45,6.37),vec2(58.87,1.93)));
+        float wd=1.-smoothstep(.42,.99,d+.16*large+.18*small+.027*sin(land.z*3.));
+        vec3 dirt=vec3(.493,.383,.228)+vec3(.075*large+.087*small+.68*grass*near_detail);
+        ALBEDO=mix(ALBEDO,dirt,wd*.962);
+    }
+
 }

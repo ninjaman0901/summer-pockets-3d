@@ -13,7 +13,7 @@ const LEMON := Color("ffe493")
 const INLET = preload("res://scripts/west_inlet.gd")
 const MOUNTAIN = preload("res://assets/village/mountain_route.json")
 const CLIMB := Color("ffd18a")
-const HILL_PINS := {"MountainTrail": Vector2(744,216), "MountainGrove": Vector2(594,213)}
+const HILL_PINS := {"MountainTrail": Vector2(718,193), "MountainGrove": Vector2(553,236)}
 const WALKS := {
 	"C01_Headland": [1,"临海草岬","沿港湾路"],
 	"B03_School": [2,"山腰学校","池畔攀登"],
@@ -24,7 +24,7 @@ const WALKS := {
 	"NaruseCourt": [7,"鸣濑家外院","西村弯口"],
 	"OuterShelf": [8,"岛外缘岩台","堤岸尽头"],
 	"MountainTrail": [9,"林道登山口","山腰岔道"],
-	"MountainGrove": [10,"山顶大树","折返上坡"],
+	"MountainGrove": [10,"神木草地","树根旁转入"],
 	"C07_Hideout": [11,"秘密基地","山林小路"],
 	"C05_Shrine": [12,"鸣濑神社","岬山石阶"],
 	"KamomeCove": [13,"海贼船秘境","山洞海湾"],
@@ -41,6 +41,7 @@ var player: Node3D
 var font := SystemFont.new()
 var pin := Polygon2D.new()
 var _station_index := -1
+var _was_home:=false
 var _last_sample := Vector3.INF
 
 func _ready() -> void:
@@ -87,7 +88,8 @@ func _ready() -> void:
 		if player.get_parent().has_node("Landmarks/C05_Shrine"):
 			stops["C05_Shrine"] = xy(-102.0, 210.0)
 		if player.get_parent().has_node("Landmarks/KamomeCove"):
-			stops["KamomeCove"] = xy(-273.5, 157.8)
+			var cabin:Array=preload("res://assets/village/kamome_route_waypoints.json").data.walk_waypoints[-1]
+			stops["KamomeCove"] = xy(cabin[0],cabin[2])
 	pin.polygon = PackedVector2Array([Vector2(0,-13),Vector2(10,10),Vector2(0,6),Vector2(-10,10)])
 	pin.color = Color("ff592b")
 	add_child(pin)
@@ -119,7 +121,9 @@ func _process(_delta: float) -> void:
 		pin.visible = in_frame
 		queue_redraw()
 	_update_profile()
-	if _in_lane():
+	var near_homes:=_orchard_window()
+	if _in_lane() or near_homes or _was_home:
+		_was_home=near_homes
 		queue_redraw()
 
 ## Show true longitudinal elevation only while the walker is near the path.
@@ -220,7 +224,7 @@ func _lane_lots(inset:bool) -> void:
 		elif lot.sector=="upper":
 			tint=Color("9bc3c7") if inset else Color("31575a")
 		var size:=Vector2(lot.w,lot.d)*(1.29 if inset else SCALE)*.943
-		draw_set_transform(p,-float(lot.yaw),Vector2.ONE)
+		draw_set_transform(p,-float(lot.yaw)-(2.278451355 if inset else 0.),Vector2.ONE)
 		draw_rect(Rect2(-size*.5,size),tint)
 		if inset:draw_line(Vector2(-.43*size.x,0.),Vector2(.43*size.x,0.),Color("456d72"),.72,true)
 	draw_set_transform(Vector2.ZERO)
@@ -232,52 +236,118 @@ func _draw() -> void:
 	draw_line(Vector2(302,0),Vector2(302,720),Color("609c9b"),1.25)
 	var shore := PackedVector2Array()
 	for p in data.shore_curve_xz_y_near_minus_0p82:
-		shore.append(xy(p[0],p[1]))
-	shore.resize(shore.size()-1)
+		# Tiny crossing-channel edge fragments (under a tenth of a HUD pixel)
+		# can collapse together after float32 display scaling. Keep the original
+		# coastline for walking; deduplicate only the map fill and outline.
+		var pt:=xy(p[0],p[1])
+		if shore.is_empty() or pt.distance_squared_to(shore[-1]) > 0.0121:
+			shore.append(pt)
+	if shore[0].distance_squared_to(shore[-1])<0.0121:
+		shore.resize(shore.size()-1)
 	draw_polyline(shore,Color("317d89"),18,true)
 	draw_polyline(shore,Color("7cc1bc"),7,true)
-	draw_colored_polygon(shore,Color("98bc88"))
-	var apron:=PackedVector2Array()
-	for row in [[-627.,-301.],[-616.,-323.],[-613.,-335.8],[-607.,-338.],[-588.,-340.83],[-494.,-340.83],[-466.,-340.1],[-456.,-336.],[-452.,-306.],[-457.,-290.],[-531.,-285.]]:
-		apron.append(xy(row[0],row[1]))
-	draw_polyline(apron,Color("7cc1bc"),6,true)
-	draw_colored_polygon(apron,Color("98bc88"))
+	# Triangulating nearly collinear subpixel vertices can fail on the HUD.
+	# Use half as many points for the fill, beneath the 7 px shore stroke.
+	# Keep all physical coastline data and the visible survey line above.
+	var shore_fill:=PackedVector2Array()
+	for i in range(0,shore.size(),2):
+		shore_fill.append(shore[i])
+	draw_colored_polygon(shore_fill,Color("98bc88"))
 	for tree in GROVES.data.trees:
 		draw_circle(xy(tree[0],tree[2]),tree[3]*.58,Color("568b7066"))
-	for pond in GROVES.data.pools:
+	var bank:Dictionary=preload("res://assets/village/school_forest.json").data
+	for row in bank.trees:
+		draw_circle(xy(row[0],row[2]),row[3]*.40,Color("40795372"))
+	var water_body:=PackedVector2Array()
+	for v0 in bank.rim:water_body.append(xy(v0[0],v0[1]))
+	draw_colored_polygon(water_body,Color("216683"))
+	route([bank.spur,[-202.6,6.5,-97.],bank.dam,[-201.,6.65,-110.]],1.46,PAPER)
+	for pond in GROVES.data.pools.slice(1):
 		draw_set_transform(xy(pond[0],pond[1]),pond[4],Vector2(pond[2],pond[3])*SCALE)
 		draw_circle(Vector2.ZERO,1,Color("216683"))
 	draw_set_transform(Vector2.ZERO)
 	_lane_lots(false)
+	for fold in preload("res://assets/village/swale.json").data.lots:
+		route(fold.path,1.2,Color("f7e4bb"))
+		var fold_roof:=PackedVector2Array()
+		for pt in fold.polygon:fold_roof.append(xy(pt[0],pt[1]))
+		draw_colored_polygon(fold_roof,Color("47665b"))
 	_shop_trace(false)
+	var o_survey:Dictionary=preload("res://assets/village/o_lanes.json").data
+	route(o_survey.shortcut,1.88,Color("ffbe6c"))
+	var weave:Dictionary=preload("res://assets/village/woven.json").data
+	route(weave.street,1.35,Color("f4d5a9"))
+	route(weave.hill,1.19,Color("d9df9d"))
+	for house in weave.lots:
+		var anchor:=xy(house.x,house.z)
+		draw_set_transform(anchor,float(house.angle),Vector2.ONE)
+		var extents:=Vector2(house.w,house.d)*SCALE
+		draw_rect(Rect2(-extents*.5,extents),Color("40645a"))
+	draw_set_transform(Vector2.ZERO)
+	route(o_survey.north_join,1.77,Color("70f1c6"))
 	for key in data.trails:
 		var width := float(preload("res://assets/village/footways.json").data.get(key, 0.0))
 		route(data.trails[key],maxf(1.25,width*.78),PAPER if width>0 else Color("e7d5ac"))
 	for branch in preload("res://assets/village/lane_walk.json").data.routes.values():
 		route(branch,2.25,Color("ffbe6c"))
+	for yard in preload("res://assets/village/household_lanes.json").data:
+		route(yard,1.18,Color("f1dfba"))
 	if stops.has("MountainTrail"):
-		route(MOUNTAIN.data.centerline,2.35,CLIMB)
+		route(MOUNTAIN.data.centerline.slice(0,int(MOUNTAIN.data.visible_end)+1),2.35,CLIMB)
+		route(MOUNTAIN.data.passage,2.30,PAPER)
 	if stops.has("C07_Hideout"):
 		route([[-120.44,35.56,136.75],[-115.8,35.68,136.28],[-110.7,36.05,135.90]],1.8,Color("e7d5ac"))
 	if stops.has("KamomeCove"):
-		route([[-253.5,13.35,118.4],[-259.6,13.6,129.6],[-266.2,5.6,140.4],[-269.2,0.92,146.8],[-271.1,2.65,155.3]],1.9,Color("e7d5ac"))
+		var rail:Array=preload("res://assets/village/kamome_route_waypoints.json").data.walk_waypoints
+		route(preload("res://assets/village/kamome_route_waypoints.json").data.approach,1.26,Color("e7d5ac"))
+		var terrain_rail:Dictionary=preload("res://assets/village/kamome_route_waypoints.json").data
+		route(terrain_rail.camp_entry,1.06,Color("d1c69a"))
+		# Ochre is the old railway, pale cream the actual walk into the cave.
+		route(rail.slice(0,15),1.37,Color("c8b385"))
+		route(rail.slice(14,39),1.9,Color("ead8a2"))
+		route(terrain_rail.forest_curve,1.87,Color("ead8a2"))
+		route(terrain_rail.store_siding,1.47,Color("debf88"))
+		route(terrain_rail.siding,1.43,Color("debf88"))
+		route(rail.slice(38,42),1.48,Color("fbefc8"))
+		for station in range(41,63,2):
+			route(rail.slice(station,station+2),1.55,Color("b4a7de"))
+		route(rail.slice(63),1.85,Color("fbefc8"))
+	if player.get_parent().has_node("Landmarks/HarborRidgeStudy"):
+		var high:Dictionary=preload("res://assets/village/harbor_ridge_study.json").data
+		for tread in [high.slit,high.turn,high.saddle,high.court]:route(tread,1.65,Color("fbdf9c"))
 	if stops.has("NaruseCourt"):
 		route([[-399,0,-43],[-391,0,-43]],1.5,Color("e7d5ac"))
 	if stops.has("OuterShelf"):
 		route([[-252,0,-292],[-247,0,-299.2],[-242.7,0,-305.2],[-241.5,0,-312.3],[-241.7,0,-316],[-246,0,-319]],2.1,Color("e7d5ac"))
-	route(data.ring_centerline_xyz,2.9,PAPER)
+	route(preload("res://scripts/woodland_street.gd").profile(data.ring_centerline_xyz),2.9,PAPER)
 	var way:Array=preload("res://assets/village/school_grade.json").data.route.duplicate()
 	# The shared route terminates at the real outside gate handle.
 	route(way,2.7,Color("70f1c6"))
 	var downhill:Array=[]
-	for q in preload("res://assets/village/lower_lane.json").data.route:
+	for q in preload("res://assets/village/lower_lane.json").data.side:
 		downhill.append([-297.-q[0],26.4+q[1],-146.-q[2]])
 	route(downhill,3.7,Color("f6aa7c"))
+	var new_lanes:Dictionary=preload("res://assets/village/hillside_paths.json").data
+	route(new_lanes.middle,2.31,Color("ffe9bc"))
+	for pad in new_lanes.homes:
+		var shape:=PackedVector2Array()
+		for point in pad:shape.append(xy(point[0],point[1]))
+		draw_colored_polygon(shape,Color("765e50"))
+	for line in new_lanes.lanes:route(line,1.42,Color("e1cca9"))
+	for line in new_lanes.approaches:route(line,1.0,Color("c1b49c"))
+	route(new_lanes.east,1.94,Color("ffe9bc"))
+	route(new_lanes.branch,1.94,Color("ffe9bc"))
+	route(preload("res://assets/village/school_toe.json").data.rise,1.51,Color("f2d199"))
 	draw_rect(Rect2(xy(-287.6,-142.1),Vector2(44,8)*SCALE),Color("69564d"))
 	draw_rect(Rect2(xy(-262.3,-128.2),Vector2(14.,14.)*SCALE),Color("d9e2da"))
 	draw_rect(Rect2(xy(-255.25,-159.),Vector2(25.,10.08)*SCALE),Color("268ca0"))
 	route(data.lighthouse_spur_xyz,3.6,Color("ffd15c"))
 	route(data.port_connector_xyz,2.8,PAPER)
+	var ep:Dictionary=preload("res://assets/village/kato_walk.json").data
+	for path in ep.alleys:route(path,1.14,PAPER)
+	route(ep.rise,1.83,PAPER)
+	route(ep.final,1.87,PAPER)
+	for h in ep.houses+ep.upper:draw_rect(Rect2(xy(h[0]-h[3]*h[6]*.5,h[1]-h[4]*h[6]*.5)-Vector2(2.,2.),Vector2(4.,4.)),INK)
 	draw_line(xy(-2,5),xy(42,5),PAPER,2.5)
 	draw_rect(Rect2(xy(44,16),Vector2(13,30)*SCALE),PAPER)
 	draw_rect(Rect2(xy(78,0),Vector2(34,14)*SCALE),PAPER)
@@ -291,6 +361,7 @@ func _draw() -> void:
 		draw_rect(Rect2(xy(home[0],home[2])-Vector2(2,2),Vector2(4,4)),INK)
 	for h in preload("res://assets/village/hamlets.json").data:
 		draw_rect(Rect2(xy(h.p[0],h.p[2])-Vector2(2,2),Vector2(4,4)),INK)
+	_west_tint()
 	# A single, joined trace, drawn over the paths that are physically reused.
 	# The three spokes are thinner. Old landing and terminal icons remain.
 	for spoke in _seaside_branches:
@@ -303,13 +374,14 @@ func _draw() -> void:
 		for i in range(1,_woodland_gap.size(),3):
 			draw_line(_woodland_gap[i-1],_woodland_gap[mini(i+1,_woodland_gap.size()-1)],Color("f7e5b3"),2.7,true)
 	for item in [
+		["果园岬",-387.6,176.35,7,-88],["木屋巷",-256.17,71.88,108,-63],
 		["神社",-102,210,59,-38],["灯塔",-69.32,323.53,41,-6],["港口",40,5,-119,8],["镇公所",-40,81,-158,-111],
-		["食堂",-20,49,-142,-67],["加藤家",-329,44,91,-88],
+		["食堂",-20,49,-142,-67],["加藤家",-105,-22,-102,-78],
 		["粗点心店",-329,26,146,18],["西村",-372,44,163,-34],
-		["蓄水池",-247,-122,-126,30],["沙滩",-115,-215,-98,79],
+		["蓄水池",-190,-136,-97,36],["沙滩",-79,-215,-98,79],
 		["堤岸",-252,-292,42,34],["海岬步道",-645,-253,24,-83],
-		["山腰村道",-563,-274,-89,-65],["海坡",-533,-301,-101,9],
-		["沿海步道",-516,-338.8,90,16],["海堤小卖铺",-477,-303,-107,14],
+		["山腰村道",56.728958809,163.545972142,-142,31],["海坡",57.744334180,203.894070150,-131,18],
+		["沿海步道",75.417200784,241.384199331,-128,-64],["海堤小卖铺",22.861106792,247.747923424,-168,-5],
 		["田舍道",-154,23,-25,73]]:
 		var point := xy(item[1],item[2])
 		var anchor := point+Vector2(item[3],item[4])
@@ -344,7 +416,7 @@ func _draw() -> void:
 		marker(Vector2(44,y-6),rec[0])
 		label(rec[1],Vector2(68,y),17,PAPER)
 		label(rec[2],Vector2(192,y),15,FOAM)
-		y += 31
+		y += 24
 	draw_line(Vector2(33,455),Vector2(269,455),Color("54818a"),1)
 	y = 478
 	for item in [["环岛步行  %.2f km" % (_seaside_m*.001),PROMENADE],["水泥步道",PAPER],["灯塔路   %.0f m" % _spur_m,Color("ffd15c")],["田舍道与小径",Color("e7d5ac")],["林中折返山径",CLIMB],["上学路  %.0f m" % _school_m,Color("70f1c6")],["池墙下坡到村",Color("f6aa7c")],["你的位置" if pin.visible else "飞览位置在图外",pin.color]]:
@@ -358,6 +430,7 @@ func _draw() -> void:
 	label("G   上学路指引",Vector2(34,697),15,FOAM)
 	label("M   收起地图",Vector2(34,666),18,PAPER)
 	_draw_profile()
+	if _orchard_window():_orchard_plan()
 	if _in_lane():
 		_lane_inset()
 		return
@@ -380,23 +453,24 @@ func _shop_trace(inset:bool) -> void:
 func _in_lane() -> bool:
 	if not is_instance_valid(player):
 		return false
-	var p:=player.position
+	var p:=preload("res://scripts/o_arrival.gd").local_point(player.position)
 	return p.x>=-684. and p.x<=-414. and p.z>=-347. and p.z<=-234.
 
 func _lane_point(x:float,z:float) -> Vector2:
-	return Vector2(870.,72.)+Vector2(x+684.,z+350.)*1.29
+	var q:=preload("res://scripts/o_arrival.gd").local_point(Vector3(x,0.,z))
+	return Vector2(870.,72.)+Vector2(q.x+684.,q.z+350.)*1.29
 
 func _lane_inset() -> void:
 	# A forward-facing guide, independent of the island map's harbor orientation.
 	draw_rect(Rect2(839,18,415,235),INK)
 	draw_rect(Rect2(839,18,415,235),Color("52858e"),false,1.1)
 	label("山腰村道",Vector2(859,49),20,PAPER)
-	label("西口向东走  →",Vector2(1119,48),15,FOAM)
+	label("岬口沿街走  →",Vector2(1119,48),15,FOAM)
 	draw_line(Vector2(859,60),Vector2(1235,60),Color("54818a"),1.)
 	_lane_lots(true)
 	_shop_trace(true)
 	var schoolink:=PackedVector2Array()
-	for row in preload("res://assets/village/school_grade.json").data.route:
+	for row in preload("res://assets/village/o_lanes.json").data.shortcut:
 		var pos:=_lane_point(row[0],row[2])
 		if pos.x>1237. or pos.y>214.: break
 		schoolink.append(pos)
@@ -407,16 +481,67 @@ func _lane_inset() -> void:
 		for row in route_rows:
 			line.append(_lane_point(row[0],row[2]))
 		draw_polyline(line,Color("ffca7e"),3.,true)
-	for rec in [["西口",-674.73,-242.86,-19,-12],["东口",-424.76,-241.36,-4,-12],
+	for rec in [["岬口",-674.73,-242.86,-19,-12],["灯塔口",-424.76,-241.36,-4,-12],
 			["巷口",-562.,-257.5,-14,21],["海坡",-533.,-304.,-45,6],
 			["沿海步道",-575.,-338.8,-76,-5],["小卖铺",-477.,-303.,17,-4]]:
-		var node:=_lane_point(rec[1],rec[2])
+		var node:=Vector2(870.,72.)+Vector2(float(rec[1])+684.,float(rec[2])+350.)*1.29
 		if rec[0]=="海坡":draw_line(node+Vector2(0,-2),node+Vector2(-16,-2),FOAM,.93,true)
 		draw_circle(node,4.5,INK,true,-1,true)
 		draw_circle(node,2.7,PAPER,true,-1,true)
 		label(rec[0],node+Vector2(rec[3],rec[4]),15,PAPER)
 	var here:=_lane_point(player.position.x,player.position.z)
-	draw_set_transform(here,-player.rotation.y,Vector2(.75,.75))
+	draw_set_transform(here,-player.rotation.y-2.278451355,Vector2(.75,.75))
 	draw_colored_polygon(pin.polygon,pin.color)
 	draw_set_transform(Vector2.ZERO)
 	label("镜前右转进巷 · 不进巷则直行，再左转下海坡",Vector2(859,238),15,FOAM)
+
+## I | orient the close-up the same way as the full island. Trace the
+## households' actual thresholds, not the centre of each prefab or a grid.
+func _west_tint()->void:
+	var arrivals:Dictionary=preload("res://assets/village/west_headland_routes.json").data
+	var slope:Array=arrivals.routes.orchard_ridge.points
+	var shade:=PackedVector2Array()
+	for pt in slope.slice(0,227,4):shade.append(xy(pt[0],pt[2]))
+	draw_polyline(shade,INK,3.3,true)
+	draw_polyline(shade,Color("f1d39a"),1.72,true)
+	for plant in preload("res://assets/village/west_fruit_roots.json").data.roots:
+		var p:Array=plant.xyz
+		draw_circle(xy(p[0],p[2]),plant.shadow_radius_m*.72,Color("407958c6"))
+	for k in [31,32,33,34,37,38,39,40]:
+		var h:Dictionary=preload("res://assets/village/hamlets.json").data[k]
+		var drive:=PackedVector2Array()
+		for q in h.approach:drive.append(xy(q[0],q[1]))
+		draw_polyline(drive,Color("fae4b3"),1.28,true)
+func _orchard_window()->bool:
+	if not is_instance_valid(player):return false
+	return Rect2(-279.,56.,54.,30.).has_point(Vector2(player.position.x,player.position.z))
+func _orchard_at(p:Vector2)->Vector2:
+	return Vector2(1080.,188.)-(p-Vector2(-253.,70.24))*7.3
+func _orchard_plan()->void:
+	draw_rect(Rect2(915,72,331,219),Color("123e4e"))
+	draw_line(Vector2(915,72),Vector2(1246,72),Color("80d8bb"),2.)
+	label("木屋巷",Vector2(933,98),20,PAPER)
+	label("八户  /  两家共用巷口",Vector2(1076,98),15,FOAM)
+	var road:=PackedVector2Array()
+	for q in preload("res://assets/village/woodlane.json").data.lane:
+		if q[0]>=-272.5 and q[0]<=-233.7:road.append(_orchard_at(Vector2(q[0],q[2])))
+	draw_polyline(road,Color("7aad98"),15.,true)
+	draw_polyline(road,Color("fff1c9"),10.5,true)
+	for k in [31,32,33,34,37,38,39,40]:
+		var h:Dictionary=preload("res://assets/village/hamlets.json").data[k]
+		var lane:=PackedVector2Array()
+		for p in h.approach:lane.append(_orchard_at(Vector2(p[0],p[1])))
+		draw_polyline(lane,Color("ffca79"),5.,true)
+		var corners:=PackedVector2Array()
+		var anchor:=Vector2(h.p[0],h.p[2])
+		for c in [Vector2(-2.72,-2.37),Vector2(2.72,-2.37),Vector2(2.72,1.91),Vector2(-2.72,1.91)]:
+			corners.append(_orchard_at(anchor+c.rotated(-deg_to_rad(h.yaw))))
+		draw_colored_polygon(corners,Color("9ddabe") if k in [38,39] else Color("66acac"))
+		draw_circle(lane[-1],3.9,LEMON)
+	var me:=_orchard_at(Vector2(player.position.x,player.position.z))
+	if Rect2(920,115,319,146).has_point(me):
+		draw_circle(me,6.8,INK)
+		draw_circle(me,4.5,pin.color)
+	label("左往林间    /    右往果园与岬地",Vector2(932,279),15,FOAM)
+	draw_line(Vector2(1184,272),Vector2(1220.5,272),PAPER,1.8)
+	label("5 m",Vector2(1188,266),12,PAPER)

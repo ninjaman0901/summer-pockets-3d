@@ -12,8 +12,7 @@ static func apply_to(parent: Node3D) -> void:
 	for child in trail.find_children("*","MeshInstance3D",true,false):
 		var piece := child as MeshInstance3D
 		if String(piece.name).begins_with("MountainEarth"):
-			var soil := ShaderMaterial.new()
-			soil.shader = FINISH
+			var soil:=preload("res://scripts/summer_sward.gd").paint(3)
 			piece.material_override = soil
 			# Keep summit rim, hairpin cuts and buried edges on the collision mesh.
 			piece.lod_bias = 256.

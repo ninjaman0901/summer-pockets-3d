@@ -14,7 +14,9 @@ func _run() -> void:
 	var space := player.get_world_3d().direct_space_state
 	_expect(yard.find_children("*","MeshInstance3D",true,false).size() == 8, "exterior, roof, glass and garden")
 	for target in [[Vector3(2.0,1.45,1.6),Vector3(2,1.45,-.7)],
-			[Vector3(-4.0,.82,5.7),Vector3(-4.55,.82,4.35)],
+			[Vector3(-1.036,.77,5.31),Vector3(-1.036,.77,3.611)],
+			[Vector3(-2.0,1.04,8.608),Vector3(-2.0,1.04,7.312)],
+			[Vector3(6.412,1.469,6.361),Vector3(6.412,1.469,5.295)],
 			[Vector3(6.0,1.04,6.0),Vector3(6.0,1.04,3.82)],
 			[Vector3(-2.0,.13,9.0),Vector3(-2.0,.13,7.2)]]:
 		var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(yard.to_global(target[0]),yard.to_global(target[1]),1))
@@ -24,7 +26,7 @@ func _run() -> void:
 	player.velocity = Vector3.ZERO
 	await _wait(30)
 	for interior in [Vector3(-381.19,5.054,-43), Vector3(-384.26,5.025,-39.58),
-			Vector3(-381.08,4.919,-48.1),Vector3(-384.26,4.205,-43)]:
+			Vector3(-381.08,4.919,-48.1),Vector3(-384.26,4.205,-43), Vector3(-387.83,5.16,-39.31)]:
 		player.call("request_flight_toggle")
 		await _wait(2)
 		player.global_position = interior

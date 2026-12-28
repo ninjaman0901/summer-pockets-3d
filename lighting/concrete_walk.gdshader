@@ -24,5 +24,15 @@ void fragment(){
         vec3 stone=mix(vec3(.617,.596,.536),vec3(.753,.706,.586),worn);
         ALBEDO=mix(ALBEDO,stone+variation,blend*.76);
     }
+    // Maintain the original concrete port and house fronts. New inner-loop
+    // tread is tagged in the blue channel and fades out towards its verge.
+    if(tint.b<.35) {
+        float ditch=grain(land*.65)*.65+grain(land*4.4)*.35;
+        float edge=smoothstep(.18,.376,tint.r+(ditch-.5)*.26);
+        if(edge<.37)discard;
+        vec3 earth=mix(vec3(.345,.292,.178),vec3(.488,.426,.307),ditch);
+        vec3 lane=mix(vec3(.21,.332,.104),earth,edge)+variation;
+        ALBEDO=mix(lane,ALBEDO,smoothstep(.28,.35,tint.b));
+    }
     ROUGHNESS=.96;
 }

@@ -95,6 +95,8 @@ static func dress(island:Node3D, planting:Node3D)->void:
 			if plan.has("lots") and lots.is_empty(): lots=plan.lots
 			if plan.has("crowns") and not plan.crowns.is_empty(): extra=plan.crowns
 	var batches:={}
+	var o_turn:=preload("res://scripts/o_arrival.gd").transfer()
+	var o_back:=o_turn.affine_inverse()
 	for group in ["Upper","Lower","Headland","Hamlet","Shop","School","Detail","Coast","Estuary"]:
 		var shop_path := "res://assets/village/shop_flora.json"
 		var rows:Array
@@ -119,6 +121,8 @@ static func dress(island:Node3D, planting:Node3D)->void:
 			rows = extra if group=="Hamlet" else PUFFS.data[group]
 		for clump in rows:
 			var p:=Vector3(clump[0],clump[1],clump[2])
+			var o_move:bool=group in ["Upper","Lower","Headland","Hamlet","Shop","Detail"]
+			if o_move:p=o_back*p
 			if group not in ["Coast","School","Estuary"] and preload("res://scripts/school_approach.gd").covers(p): continue
 			var diam:=2.*Vector3(clump[3],clump[4],clump[5])
 			if group=="School":
@@ -131,7 +135,7 @@ static func dress(island:Node3D, planting:Node3D)->void:
 					if p.x + diam.x * 0.62 > -332.35:
 						diam.x *= 0.72
 						p.x = minf(p.x, -332.45 - diam.x * 0.62)
-			if group not in ["Hamlet","Shop","Detail","Coast","Estuary"] and p.z< -277.6 and _held(p,lots): continue
+			if group not in ["Hamlet","Shop","Detail","Coast","Estuary"] and p.z< -277.6 and _held(o_turn*p,lots): continue
 			# Keep the western village's east exit open at eye level. Tall
 			# crowns remain on the existing stand; no road posts are moved.
 			if group=="Lower" and p.x> -548.4 and p.x< -543.5 and p.z> -334.1 and p.z< -326.74:
@@ -184,15 +188,29 @@ static func dress(island:Node3D, planting:Node3D)->void:
 			# Isolated spreading tip over the southern school entrance.
 			if p.distance_squared_to(Vector3(-450.869,8.33,-291.176))<.003:
 				diam*=Vector3(.868,.837,.586)
-			var key:=Vector3i(floori(p.x/24.),floori(p.z/24.),int(group=="Coast"))
+			var pose:=Transform3D(Basis(Vector3.UP,p.z*11.99+p.x*2.72).scaled(diam),p)
+			if o_move:
+				pose=o_turn*pose
+			var key:=Vector3i(floori(pose.origin.x/24.),floori(pose.origin.z/24.),int(group=="Coast"))
 			if not batches.has(key): batches[key]=[]
-			batches[key].append(Transform3D(Basis(Vector3.UP,p.z*11.99+p.x*2.72).scaled(diam),p))
+			batches[key].append(pose)
+			# Only the isolated lower bank of the retained school cut is
+			# mirrored beside OShortcut's copied bark; no campus trees move.
+			if group=="School" and p.x< -420.0 and p.z< -244.0:
+				# The original School copy is already in its own cell above.
+				if preload("res://scripts/o_clearance.gd").retired_copy(clump):continue
+				var moved_pose:Transform3D=o_turn*pose
+				var moved_key:=Vector3i(floori(moved_pose.origin.x/24.),floori(moved_pose.origin.z/24.),0)
+				if not batches.has(moved_key):batches[moved_key]=[]
+				batches[moved_key].append(moved_pose)
 	var school_material:=material.duplicate() as ShaderMaterial
 	school_material.shader=preload("res://lighting/campus_crowns.gdshader")
 	school_material.set_shader_parameter("strokes",ImageTexture.create_from_image(tex))
 	var school_mesh:=_spray(school_material,true)
 	var campus_batches:={}
-	for row in preload("res://assets/village/campus_crowns.json").data:
+	var planted:Array=preload("res://assets/village/campus_crowns.json").data.duplicate()
+	planted.append_array(preload("res://assets/village/hamlet_gardens.json").data)
+	for row in planted:
 		var pos:=Vector3(row[0],row[1],row[2])
 		var diam:=Vector3(row[3],row[4],row[5])*2.0
 		var cut:=preload("res://scripts/school_trees.gd").cut(pos)
@@ -225,7 +243,15 @@ static func dress(island:Node3D, planting:Node3D)->void:
 		b.name="Bower_%d_%d"%[key.x,key.y]
 		if key.z==1:
 			b.name="Seawall_%d_%d"%[key.x,key.y]
-			b.visibility_range_end=218.
-			b.visibility_range_end_margin=19.
+			# Only these north-bay and school-fringe pine cells use the same
+			# persistent range as their matching mesh trunks.
+			var bay_cell:bool=(key.x>=-10 and key.x<=-8 and key.y>=-13 and key.y<=-10)
+			var fringe_cell:bool=(key.x>=-17 and key.x<=-12 and key.y>=-13 and key.y<=-12)
+			# Two trees at the west edge share one of these cells with
+			# Pine_shopcut_00. Include just its other three crown cells.
+			var shared_cell:bool=(key.x==-19 and (key.y==-14 or key.y==-13)) or (key.x==-18 and key.y==-13)
+			if not (bay_cell or fringe_cell or shared_cell):
+				b.visibility_range_end=218.
+				b.visibility_range_end_margin=19.
 		b.multimesh=mm
 		planting.add_child(b)
