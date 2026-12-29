@@ -24,6 +24,19 @@ static func install(parent: Node3D) -> void:
             clay.roughness=.97
             mesh.material_override=clay
     parent.add_child(layer)
+    # The public soil stays the sole grade collider. Eaves/stone feet are a
+    # sibling so the native grass/saddle support rays still see only the earth.
+    var facades:=load("res://assets/village/PortTerrace.glb") as PackedScene
+    if facades==null:
+        push_error("Port terrace exterior missing")
+        return
+    var parish:=facades.instantiate() as Node3D
+    parish.name="PortTerrace"
+    parent.add_child(parish)
+    preload("res://scripts/anime_landmarks.gd").dress(parish)
+    var gardens:Dictionary=preload("res://assets/village/harbor_ridge_study.json").data.terraces
+    preload("res://scripts/anime_landmarks.gd")._add_foliage(parish,gardens.sprays)
+    print("PORT_TERRACE mounted meshes=",parish.find_children("*","MeshInstance3D",true,false).size()," bodies=",parish.find_children("*","StaticBody3D",true,false).size())
     print("HARBOR_TERRACE active meshes=",layer.find_children("*","MeshInstance3D",true,false).size()," hulls=",layer.find_children("*","StaticBody3D",true,false).size())
 
 # Called only by the study map, after the original exclusion set is built.
@@ -35,9 +48,16 @@ static func protect_study(walks:RefCounted)->void:
     walks.call("add",record.slit,1.13)
     walks.call("add",record.turn,1.46)
     walks.call("add",record.saddle,1.58)
+    walks.call("add",record.back_lane,1.42)
+    walks.call("add",record.court_join,1.18)
     walks.call("add",record.wood_probe,1.17)
     walks.call("add",record.get("grass_saddle",[]),1.70)
+    var stair:Dictionary=record.terraces
+    walks.call("add",stair.axis,1.31)
+    walks.call("add",stair.bend,1.34)
+    for stoop in stair.aprons:walks.call("add",stoop,.92)
     var pads:Array=[record.plate_xz]
+    pads.append_array(stair.boxes)
     pads.append_array(record.get("occupied_frontages",record.empty_reserves))
     for row in pads:
         var y:float=float(row[4]) if row.size()>4 else float(record.site[1])

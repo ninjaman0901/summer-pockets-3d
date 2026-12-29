@@ -174,6 +174,17 @@ void fragment() {
 	col = mix(col, mossy_clover, rim * 0.22 * (1.0 - junc));
 	col *= mix(vec3(1.0), dapple_tint, smoothstep(0.0, 0.45, road_mask));
 
+	// Two foot-worn breaks in the WEST verge only, where the original road
+	// touches the clinic apron. The road centre, alpha and height stay native.
+	if(land.x< -398.25 && land.x> -401.26 && land.y>48.5 && land.y<71.7){
+		vec2 local=land-vec2(-411.,55.);
+		float nib=near_detail*(gravel_m-.5)*.16;
+		float mouth=1.-smoothstep(.62,1.47,abs(local.y+4.71+.72*(local.x-9.85)+nib));
+		mouth*=1.-smoothstep(10.24,10.82,local.x);
+		float yard=1.-smoothstep(.89,1.73,abs(local.y-14.07+.06*(local.x-11.8)+nib));
+		yard*=1.-smoothstep(12.12,12.69,local.x-.19*(local.y-14.07));
+		col=mix(col,lane_col*mix(vec3(.981,.976,.94),vec3(1.),sunlit),max(mouth,.92*yard));
+	}
 	ALBEDO = clamp(col, vec3(0.0), vec3(1.0));
 	ALPHA = alpha_cut;
 	ALPHA_SCISSOR_THRESHOLD = 0.5;

@@ -6,7 +6,7 @@ func _run()->void:
     root.add_child(rig)
     var home:=load("res://assets/village/KatoResidence.glb").instantiate() as Node3D
     home.name="A02_Kato"
-    home.position=Vector3(-105.,18.75,-16.)
+    home.position=Vector3(-105.,18.75,-22.)
     rig.add_child(home)
     preload("res://scripts/harbor_ridge.gd").install(rig)
     preload("res://scripts/site_repairs.gd")._kura_side(rig)
@@ -15,7 +15,7 @@ func _run()->void:
     inside=true
     for pending in [false,true]:
         for z:float in [0.,.02,-.02,.048,-.045,-.06,-.035,.075,.035,.09]:
-            var p:=global_path(home,[[-6.08,0,3.21],[-6.08,0,-3.635],[-5.82,0,-3.68],[-5.575,.025,-3.887+z],[-5.37,.065,-4.033+z],[-4.89,.20,-4.06+z],[-4.,.258,-4.06+z],[-4.,.44,-5.20],[-4.,.44,-6.6]])
+            var p:=global_path(home,[[-3.673,0,-1.96],[-3.471,0,-3.155],[-2.41,0,-4.135],[-2.15,0,-4.18],[-1.905,0.025,-4.387+z],[-1.7,0.065,-4.533+z],[-1.22,0.2,-4.56+z],[-0.33,0.258,-4.56+z],[-0.33,0.44,-5.7],[-0.33,0.44,-7.1]])
             player.position=p[0]+Vector3.UP*.10
             player.velocity=Vector3.ZERO
             await _wait(20)

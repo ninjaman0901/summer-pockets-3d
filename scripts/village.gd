@@ -47,6 +47,11 @@ static func place(parent: Node3D) -> void:
 			preload("res://scripts/hill_hamlets.gd").dress(building, lot_index)
 			preload("res://scripts/woodland_street.gd").frontage(building, lot_index)
 			preload("res://scripts/hamlet_finish.gd").dress(building, lot_index)
+		if site.id == "C02_Dam":
+			# Colour follows the live grade in terrace_blend, not a pair
+			# of thin, differently tessellated stand-alone road quads.
+			for overlay in building.find_children("Dirt_Approach_*","MeshInstance3D",true,false):
+				overlay.hide()
 		if site.id == "C01_Headland":
 			preload("res://scripts/headland_finish.gd").apply_to(building)
 		if site.id == "B03_School":
@@ -89,8 +94,10 @@ static func place(parent: Node3D) -> void:
 
 
 static func inside_lot(point: Vector2, scatter_seed:bool=false) -> bool:
-	# Clear a landing and the narrow footpath from ReservoirWalk to the dam.
-	if Rect2(-204.4,-109.,5.4,20.1).has_point(point):
+	# Historical exclusion only for the old tree RNG. Live placement uses the new spur.
+	if scatter_seed and Rect2(-204.4,-109.,5.4,20.1).has_point(point):
+		return true
+	if not scatter_seed and Rect2(-555.,-266.,11.,26.).has_point(point):
 		return true
 	if point.x > -6.0 and point.x < 21.0 and absf(point.y-5.0)<5.0:
 		return true
@@ -106,11 +113,13 @@ static func inside_lot(point: Vector2, scatter_seed:bool=false) -> bool:
 			var b := Vector2(lane[i][0],lane[i][1])
 			if point.distance_squared_to(Geometry2D.get_closest_point_to_segment(point,a,b)) < 8.0:
 				return true
-	return _in_sites(point, SITES.data) or _in_sites(point, active_places())
+	return _in_sites(point, SITES.data) or _in_sites(point, active_places(), scatter_seed)
 
-static func _in_sites(point: Vector2, sites: Array) -> bool:
+static func _in_sites(point: Vector2, sites: Array, scatter_seed:bool=false) -> bool:
 	for site in sites:
-		var delta := (point - Vector2(site.p[0], site.p[2])).rotated(deg_to_rad(site.yaw))
+		var centre:=Vector2(site.p[0],site.p[2])
+		if scatter_seed and site.has("seed_xz"):centre=Vector2(site.seed_xz[0],site.seed_xz[1])
+		var delta := (point-centre).rotated(deg_to_rad(site.yaw))
 		if absf(delta.x) < site.half[0]+1.5 and absf(delta.y) < site.half[1]+1.5:
 			return true
 	return false

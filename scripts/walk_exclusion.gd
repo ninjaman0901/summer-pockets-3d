@@ -19,8 +19,10 @@ func build()->void:
 	var terrain:Dictionary=preload("res://assets/village/terrain_contract.json").data
 	var widths:Dictionary=preload("res://assets/village/footways.json").data
 	add(terrain.ring_centerline_xyz,1.76)
-	add([[-202.734,5.9713,-88.369],[-202.6,6.5,-97.],[-201.,6.65,-106.],[-201.,6.65,-110.]],1.45)
-	add([[-215.,6.65,-110.],[-187.,6.65,-110.]],1.45)
+	var bank:Dictionary=preload("res://assets/village/school_forest.json").data
+	add(bank.approach,1.36)
+	add(bank.crest,1.45)
+	add(bank.spillway,1.35)
 	add(terrain.lighthouse_spur_xyz,1.37)
 	var wood:Dictionary=preload("res://assets/village/cape_woods.json").data
 	for traverse in wood.qa_walks.values():

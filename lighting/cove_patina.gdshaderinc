@@ -23,6 +23,51 @@ vec4 cove_pigment(vec3 island_pt,vec3 axis,vec3 pigment){
             return vec4(mix(stone,weed,smoothstep(.2,.6,s.g+.33*(t.g-.4))),curve_bed*.91);
         }
     }
+    // Cove bay only. The tunnel exits north of z=179, the strand and
+    // deck are left unpainted. All three projections use existing ink.
+    if(cove_layer==1 && pos.z>181.4 && pos.z<222. && pos.x> -320. && pos.x< -246.){
+        vec3 face=normalize(axis);
+        float wing=max(1.-smoothstep(-304.,-299.,pos.x),smoothstep(-267.,-261.,pos.x));
+        float arch=smoothstep(206.,212.,pos.z);
+        float extent=smoothstep(181.4,185.6,pos.z)*(1.-smoothstep(217.,222.,pos.z))
+            *smoothstep(-320.,-316.,pos.x)*(1.-smoothstep(-251.,-246.,pos.x));
+        float inner=max(wing,arch)*extent*(1.-smoothstep(.57,.94,face.y));
+        if(inner>.002){
+            vec3 tilted=pos;
+            tilted.y+=pos.x*.12-pos.z*.165+.31*sin(pos.z*.83+pos.x*.51);
+            vec4 strata=cove_litho(tilted*vec3(.39,.42,.45),face);
+            vec4 flake=cove_litho(tilted*vec3(1.15,1.52,1.04)+.68*strata.b,face);
+            vec4 chalk=cove_litho(pos*4.07+vec3(.41,.13,.62),face);
+            float bed=(strata.r-.57)*.96+(flake.r-.58)*.56+(chalk.b-.49)*.28;
+            float lip=smoothstep(.12,.93,-face.y);
+            float line=1.-smoothstep(.11,.38,flake.g+.27*(chalk.a-.54));
+            vec3 body=mix(vec3(.179,.189,.165),vec3(.578,.515,.401),clamp(.52+bed,0.,1.));
+            body*=1.-line*.17-lip*.38;
+            // Uneven fingers of scrub descend the wooded headland. Salt-
+            // stripped rock is still visible below them and under the arch.
+            float wooded=(1.-smoothstep(-308.,-302.,pos.x))*(1.-smoothstep(206.,214.,pos.z));
+            float leaf=smoothstep(18.9,24.8,pos.y+wooded*4.1+7.6*(strata.g-.48)+4.7*(flake.b-.51));
+            vec3 leafrock=mix(vec3(.047,.113,.059),vec3(.255,.356,.112),clamp(.42+bed,0.,1.));
+            // Shade the gullies beneath their actual scrub sites. Distinct
+            // intermittent rock gutters run all the way to the waterline.
+            float wrinkle=(strata.g-.51)*2.55+(flake.r-.53)*1.8+.62*(chalk.a-.53);
+            float chain=pos.z+wrinkle;
+            float c1=abs(chain-185.6-.14*(pos.y-12.));
+            float c2=abs(chain-191.5-.42*(pos.y-8.));
+            float c3=abs(chain-198.9-.16*(pos.y-9.));
+            float c4=abs(chain-204.1-.31*(pos.y-15.));
+            float shelf=max(max((1.-smoothstep(.4,2.16,c1))*smoothstep(8.,13.,pos.y),
+                (1.-smoothstep(.46,2.01+.16*pos.y,c2))*smoothstep(3.4,8.,pos.y+wrinkle)),
+                max((1.-smoothstep(.33,1.84,c3))*smoothstep(5.,9.,pos.y-wrinkle),
+                    (1.-smoothstep(.52,2.83,c4))*smoothstep(11.,17.,pos.y+wrinkle)));
+            float underleaf=wooded*shelf*(.61+.32*chalk.g);
+            body=mix(body,leafrock,max(underleaf,leaf*(1.-lip)*(.46+.44*wooded)));
+            body*=1.-underleaf*.44;
+            float tide=1.-smoothstep(.39,2.18,pos.y+.71*(flake.g-.52)+.92*(strata.r-.59));
+            body*=mix(vec3(1.),vec3(.38,.52,.60),tide);
+            return vec4(body,inner*.81);
+        }
+    }
     if(pos.y<16.95||pos.x< -329.||pos.x> -212.||pos.z<116.||pos.z>155.) return vec4(0.);
     vec3 u=normalize(axis);
     float top=abs(u.y);

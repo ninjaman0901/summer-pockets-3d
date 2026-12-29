@@ -13,6 +13,17 @@ func _check() -> void:
 	root.add_child(world)
 	var terrain := preload("res://assets/village/ground.glb").instantiate() as Node3D
 	world.add_child(terrain)
+	# The active lakebed is the northern half-metre mantle. Keep the original
+	# production ground too: any stale terrain protruding through it is real.
+	var mantle:=preload("res://assets/village/NorthRevival.glb").instantiate() as Node3D
+	world.add_child(mantle)
+	# Pond1 in the original field intersects the active K school apron.
+	# Gating this check on the buried substrate alone used to report the
+	# deliberate 1.6 m cut under the campus as shoreline exposed to air.
+	var frontage:=preload("res://assets/village/CampusEntryGround.glb").instantiate() as Node3D
+	frontage.position=Vector3(-297.,26.4,-146.)
+	frontage.rotation.y=PI
+	world.add_child(frontage)
 	await physics_frame
 	await physics_frame
 	var space := world.get_world_3d().direct_space_state
@@ -30,6 +41,20 @@ func _check() -> void:
 				var b: Vector3 = pond.to_global(faces[i+(e+1)%3])
 				var key := [a,b] if a < b else [b,a]
 				counts[key] = counts.get(key, 0) + 1
+		if pond_name=="Pond0":
+			var underwater:=0
+			var native:=0
+			var clipping:=0
+			for v:Vector3 in faces:
+				var sample_point:=pond.to_global(v)
+				var vertical:=PhysicsRayQueryParameters3D.create(sample_point+Vector3.UP*36.,sample_point-Vector3.UP*7.)
+				var bed:=space.intersect_ray(vertical)
+				if not bed.is_empty() and bed.collider.get_parent().name=="OReturnHill":
+					native+=1
+					if bed.position.y<sample_point.y-.01:underwater+=1
+				else:clipping+=1
+			print("NORTH_BASIN mantle_hits=",native," underwater=",underwater," unseated=",clipping)
+			if clipping!=0 or underwater<3000:problems.append("water covers missing/wrong surface")
 		var rim := 0
 		var probes := 0
 		var bad := 0

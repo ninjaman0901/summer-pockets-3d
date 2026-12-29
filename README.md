@@ -1,23 +1,10 @@
-# 鸟白岛 3D 漫游 · Summer Pockets（Godot 4.4.1）
+# 鸟白岛 3D 漫游 · Summer Pockets v0.3
 
-> **当前本地试玩：L · 推箱长街。** [启动与走法](L-试玩说明.md) · [九页实走对照](proof/torii/L版_推箱长街与两端坡地.pdf) · [苍线跨集核查（现状，未重建）](proof/torii/空门苍_山路跨集核对.pdf)。用 `bash visit-lane.sh` 从第一户出发；末尾加 `alley` 看白鸟居，`eastbank` 看东侧坡脚。
+**[打开网页版](https://kamome.eu.cc/)** · [从港后坡村开始](https://kamome.eu.cc/?start=portterrace) · [版本说明与复测](docs/release-0.3.md) · [构建手机版](web/README.md)
 
-> **上一版记录：K · 校前三村。** [试玩说明](K-试玩说明.md) · [十页实走对照](proof/hamlets/鸟白岛_K版_校前三村实走对照.pdf) · [村巷实测图](proof/hamlets/maps/校前三村实测图.png)。执行 `bash visit-hamlets.sh` 从高村出发，或 `bash visit-hamlets.sh gateexit` 从校门里开门出发。下方 J 及此前内容都是历史记录。
+手机上用左侧摇杆走路，右侧拖动转向，从地图选择 29 个起点。浏览器需要支持 WebGL 2；首次进入要下载岛屿资源，建议使用 Wi-Fi。
 
-> **上一版记录：J · 山腰林径与校前中巷。** [启动与路线](J-试玩说明.md) · [十三页实机与路线对比](proof/hillside/鸟白岛_J版_校前中巷与山腰林径.pdf) · [跨集地点依据](proof/hillside/index.md)。执行 `bash visit-hillside.sh` 从校前中巷出发；原码头启动不变。
-
-> **上一版记录：I · 西村八户与果园岬。** [启动与路线](BREATHING.md) · [十二页实机对比](proof/breathing/西村八户与果园岬_I版实机对照.pdf) · [八户门前小巷](proof/breathing/settlement/estate_plan.png) · [等尺度扩岸图](proof/breathing/west_headland_comparison.png)。原码头启动不变；要从新住区开始，请执行 `bash visit-west.sh`。以下是 H 及更早的版本记录。
-
-> **此前本地试玩：H · 山脚民居与隐径。** [启动与路线](HIDDEN.md) · [十页实机对比](proof/hidden/山脚民居与隐径_H版实机对照.pdf) · [入口图](proof/hidden/鸟白岛-H版住宅与步行路网.png)。以下为 G 及更早记录。
-
-> **此前本地试玩：G · 鸣濑外院、村巷与旧轨（过渡版）。** [启动与路线](WOODLAND.md) · [八页实机对照](proof/woodland/鸣濑外院与旧轨林道_G版实机对照.pdf)。下方为 F 和以前的历史记录。
-
-> **此前本地试玩：F · 校坡、草鞍和灯塔林。** [启动与路线](CONTINUITY.md) · [八页实机对照](proof/continuity/校坡、草鞍与灯塔林_F版实机对照.pdf)。下方为 E 和以前的历史记录。
-
-> **此前本地试玩：E · 港后坡巷与加藤家。** [启动与路线](EPISODE_LANE.md) · [六页同机位对照](proof/episode-lane/港后坡巷与加藤家_E版实机对照.pdf)。以下保留 D 及以前工作记录。
-
-> **当前为自然步行独立试玩版**。[启动与核查说明](NATURAL_WALK.md) · [8 页实机图册](proof/natural-walk/鸟白岛实机核查.pdf) · [350 项位置清单](proof/natural-walk/建筑与地标350项.csv)。
-> 用 `bash run-summer-pockets.sh` 从码头出发。山腰是试位，加藤家仍在原址。文内旧版说明只作历史记录。
+**初次来访**：从渡口登岸，沿住户门前的坡巷走到加藤家。面对院门往右，顺着山肩绕弯，穿过一段近乎平缓的街，再沿两侧都有房子的下坡路回村。这一带新增 14 户住宅外景，平屋和两层楼各 7 户。街巷的连接与模型距离是漫游设计，并非原作测绘。
 
 基于 **Godot 4.4.1** 制作的非官方、非商业性质《Summer Pockets》鸟白岛（鳥白島）全岛 3D 漫游与室内探索复刻工程。所有 3D 场景、着色器与脚本均独立自建，不包含任何原作官方素材。
 
@@ -25,7 +12,7 @@
 > - 原作《Summer Pockets》（含《Summer Pockets REFLECTION BLUE》）及其世界观、地点设定与相关知识产权的版权均归 **Visual Arts Co., Ltd.（株式会社ビジュアルアーツ）** 及 **Key 社** 所有。
 > - 本项目采用 **[CC BY-NC-SA 4.0（署名-非商业性使用-相同方式共享 4.0）](LICENSE)** 发布，**严禁用于任何形式的商业用途或盈利性分发**，并须严格遵守 Visual Arts / Key 社的二次创作规范。详情见 [LICENSE](LICENSE)。
 
-## 快速启动
+## 桌面版启动
 
 需要 **Godot 4.4+**（推荐 `4.4.1.stable`）。在项目根目录运行：
 
@@ -35,24 +22,48 @@ bash run-summer-pockets.sh           # 从港口码头出发漫游全岛
 bash run-cape-forest.sh              # 海岬与林下视角启动
 ```
 
-**常用操作**：`WASD` 移动、`Shift` 跑步、`F` 切换步行/自由飞览（飞行中 `Space`/`Ctrl` 升降）、`V` 整岛俯览、`M` 导览图、`T` 切换白天/日落/星夜、`E` 交互（开门/推窗/攀爬）、`H` 隐藏界面拍照、`Esc` 释放鼠标。
+**常用操作**：`WASD` 移动、`Shift` 跑步、`F` 切换步行/自由飞览（飞行中 `Space`/`Ctrl` 升降）、`V` 整岛俯览、`G` 切换北岸上学路指引、`M` 导览图、`T` 切换白天/日落/星夜、`E` 交互（开门/推窗/攀爬）、`H` 隐藏界面拍照、`Esc` 释放鼠标。
+
+## v0.3 漫游路线
+
+> **加藤家街区**
+> 运行 `bash visit-hillside.sh ridgegate`，面朝院门向右，沿门前巷绕过拐角的住宅。到小鸟居外巷口，直行穿两户间的窄口就回到第五排；转向鸟居可回原来的上坡街。不要穿过宅院。原先左侧架高的长条路已收回为林坡；从第五排下方顺短土坡接田路，仍可往西村。
+> 街道经过院门的关系参考街景与动画。拐角、回街及田边的具体走法是试玩设计，非动画测绘。学校路线仅保留北岸引导，学校及泳池不搬。
+
+> **西村诊所**
+> 快看：`bash run-summer-pockets.sh -- --harbor=clinic`。从西村丁字口沿旧路向南走几步，往右踏上浅土前庭。穿过半圆窗下的白双门，走到木廊里再右转进浅黄移门。两道门走近自动开。
+> 全程：默认从渡口上台阶，首个岔口往左，经瞭望处下行，沿田间路到西村六户前街。**M** 图第 14 点标正门；**G** 只在北岸上学路线附近给出方向。诊所在西村是试玩选址，不是动画坐标。
+
+> **村路与北岸上学路**
+> 渡口不再单独标一条上学线。默认运行 `bash run-summer-pockets.sh`，可步行上码头台阶，从首个岔口右转，经低处住户巷和树旁土径，沿泳池挡墙上坡。到门把手旁按 **E**。这些路仍服务沿途住户、海边或学校。
+> 要从北岸按指引走，请用 `bash run-cape.sh 13`。**M** 上的薄荷绿线约 319 米，是试玩模型中的北岸路线，不是动画实测。**G** 在路线附近显示方向和距离；离开路线后不再显示箭头。
+
+> **久岛鸥洞湾**
+>
+> 从海滩走上跳板，穿过甲板抵达船长室。左侧石拱通向海面，回营地则要走沙滩另一侧的洞道。运行 `bash visit-reach.sh piratecove`，或[在浏览器里从海湾开始](https://kamome.eu.cc/?start=piratecove)。
+
+> **林间水库**
+>
+> 用 `bash visit-weave.sh basinfork` 从林缘上坝。蓄水区与校内泳池、营地浅塘是三个不同地点。
 
 ## 核心地标与可探索区域
 
-可通过 `bash run-summer-pockets.sh -- --harbor=<入口名>` 直达各场景（也可从港口全程步行抵达）：
+可通过 `bash run-summer-pockets.sh -- --harbor=<入口名>` 从指定位置开始。快速入口和沿路步行使用同一张岛图。
 
 | 地标 / 区域 | 快速入口 | 简介 |
 |---|---|---|
+| **港后坡村** | `portterrace` / `ridgegate` | 山肩缓街、门前巷和顺坡回街的 14 户住宅外景 |
+| **岛内诊所（West Clinic）** | `clinic` | 西村原丁字口、浅土前庭、门厅、木廊与一间双床病房 |
 | **加藤家（Kato Residence）** | `kato` / `katoliving` / `katokura` | 庭院、主屋玄关、起居室、缘侧走廊与后院土藏 |
 | **海之家食堂（Marin Canteen）** | `canteen` / `canteeninside` | 港口旁双层木造食堂，含开放式吧台与室内餐区 |
 | **鸣濑神社（Naruse Shrine）** | `naruseshrine` / `shrinesteps` / `shrinesanctuary` | 石阶、白鸟居、参道、神殿与观景台 |
-| **高山秘密基地（Secret Base）** | `hideout` / `hideoutin` | 沿山路回头弯支径直达的山腰木屋与室内乒乓球桌空间 |
+| **高山秘密基地（Secret Base）** | `hideout` / `hideoutin` | 沿山路回头弯支径直达的山腰木屋，与学校阁楼分开 |
 | **鸟白岛学校（2 层教学楼 + 阁楼）** | `schoolfoyer` / `schoolclass` / `schoollibrary` / `schoolmusic` / `loft` | 可自由步行的双层教室、图书室、音乐室走廊楼梯与屋顶阁楼 |
-| **久岛鸥森林铁道、洞窟与海盗船海湾** | `kamometrail` / `kamomecave` / `piratecove` / `piratecabin` | 约 174m 森林旧轨与岔道、约 115m 封闭岩洞与 28m 三桅海盗船海湾 |
-| **港口山坡村巷与山脊望海路** | `portalleys` / `hillridge` | 多级错层山坡石阶巷道与沿海山脊上坡路 |
+| **久岛鸥森林铁道、洞窟与海盗船海湾** | `kamometrail` / `kamomecave` / `piratecove` / `piratecabin` | 林间歧路、营地与浅塘、旧轨和岩洞；可由海湾沙滩经跳板进入船长室 |
+| **港口山坡村巷与山脊望海路** | `portalleys` / `hillridge` | 港后地形、坡村和上坡路 |
 | **加藤家上坡路** | `sidealley` / `homehill` / `lastbend` / `gateinside` | 从主路看鸟居侧巷、最后一段浅色窄坡、两屋之间的转角、门内回望 |
 | **灯塔室内 & 小卖铺室内** | `lighthousein` / `littleshopin` | 可步入探索的灯塔底层/楼梯与粗点心店室内 |
-| **蓄水池、环岛海堤与林间山径** | `reservoir` · `bash run-seawall.sh` · `bash run-mountain.sh` | 水库堤岸、约 3.28km 环岛步行路线、山顶大树与自然化绿坡农田 |
+| **蓄水池、环岛海堤与林间山径** | `reservoir` · `bash run-seawall.sh` · `bash run-mountain.sh` | 林间水库与堤岸、主岛环线、神木与农田 |
 
 ---
 
@@ -74,6 +85,29 @@ bash run-cape-forest.sh              # 海岬与林下视角启动
 [同机位前后对照、跑图和接缝检查](proof/cape-forest/README.md) · [画面依据、哪些是推断、复测方式](docs/CAPE_FOREST.md)
 
 ---
+<details>
+<summary>早期区域试玩与走法（仅作历史记录）</summary>
+
+> **历史试玩：L · 推箱长街。** [启动与走法](L-试玩说明.md)。用 `bash visit-lane.sh` 从第一户出发；末尾加 `alley` 看白鸟居，`eastbank` 看东侧坡脚。
+
+> **早期记录：K · 校前三村。** [试玩说明](K-试玩说明.md)。执行 `bash visit-hamlets.sh` 从高村出发，或 `bash visit-hamlets.sh gateexit` 从校门里开门出发。下方 J 及此前内容都是历史记录。
+
+> **早期记录：J · 山腰林径与校前中巷。** [启动与路线](J-试玩说明.md)。执行 `bash visit-hillside.sh` 从校前中巷出发；原码头启动不变。
+
+> **早期记录：I · 西村八户与果园岬。** [启动与路线](BREATHING.md)。原码头启动不变；要从新住区开始，请执行 `bash visit-west.sh`。以下是 H 及更早的版本记录。
+
+> **此前本地试玩：H · 山脚民居与隐径。** [启动与路线](HIDDEN.md)。以下为 G 及更早记录。
+
+> **此前本地试玩：G · 鸣濑外院、村巷与旧轨（过渡版）。** [启动与路线](WOODLAND.md)。下方为 F 和以前的历史记录。
+
+> **此前本地试玩：F · 校坡、草鞍和灯塔林。** [启动与路线](CONTINUITY.md)。下方为 E 和以前的历史记录。
+
+> **此前本地试玩：E · 港后坡巷与加藤家。** [启动与路线](EPISODE_LANE.md)。以下保留 D 及以前工作记录。
+
+> **历史记录：自然步行独立试玩版**。[启动与核查说明](NATURAL_WALK.md)。
+> 用 `bash run-summer-pockets.sh` 从码头出发。山腰是试位，加藤家仍在原址。文内旧版说明只作历史记录。
+
+</details>
 
 <details>
 <summary>上一版及更早版本的记录（历史图片、旧里程与旧校验值不代表当前构建）</summary>
@@ -112,7 +146,7 @@ bash run-cape-forest.sh              # 海岬与林下视角启动
 | [桌面三件物品](proof/campus-rebuild/views/23-table.png)，走动恢复普通视角 | `bash run-cape.sh 23` |
 | [邻窗开窗后](proof/campus-rebuild/views/19-open.png)，按 E 开合 | `bash run-cape.sh 19` |
 | 校内面向大门，E 开门出校，右转沿池墙下坡 | `bash run-cape.sh 22` |
-| 从小卖铺经村子到学校 | `bash run-cape.sh 13` |
+| 从北岸经村子到学校（已开启 G） | `bash run-cape.sh 13` |
 
 **WASD** 行走，鼠标转向，**E** 攀爬或开窗，**G** 开关路线提示，**H** 隐藏提示，**M** 地图。16 已开启引导，按 G 会收起。攀爬点可原路返回；窗边的三件物品是可近看的摆设。
 
@@ -143,7 +177,7 @@ bash run-cape.sh 23
 从这里开始：`bash run-cape.sh 17`。按 **Esc** 回到操场，走到泳池菱网旁按 **E**。沿白设备屋、木棚、蓝灰色屋面到瓦顶，左窗进阁楼，旁窗再按 **E**。
 
 - **小卖铺**：`11` 从海堤走过来；`shoproad` 看来路；`eaves` 在檐下看斜邻屋；`12` 看扭蛋机和两屋之间的空位。
-- **学校**：`13` 从小卖铺外按 **G** 走到校门；`16` 直接到网边；`18` 入口天窗；`19` 邻窗；`22` 开门后右转下坡。
+- **学校**：`13` 从北岸按箭头走到校门（**G** 开关）；`16` 直接到网边；`18` 入口天窗；`19` 邻窗；`22` 开门后右转下坡。
 - **山腰村**：`alley` 看白鸟居，左右都能走；`rooftops` 看栏杆下的房子。`6` 是另一处面海的神社入口。
 
 [本版修正、保留和差异](docs/ISLAND_DETAILS.md) · [学校全景](proof/island-details/views/17-campusview.png) · [檐下](proof/island-details/views/33-eaves.png) · [鸟居巷](proof/island-details/views/23-alley.png)
@@ -158,7 +192,7 @@ bash run-cape.sh 23
 **先试 `bash run-cape.sh 22`。** 人在校内面朝大门，按 **E** 开门，沿中间走出，再顺着右边泳池的菱纹墙往下。过一道弯就是第一排屋前；回头可从同一条坡回到学校。本版窗口标题含 **Pool Grade**。
 
 - `20` 从坡道转角向住宅看，`21` 从第二排的低巷回望；`14` 校口望海，`17` 俯视校区。
-- `13` 从小卖铺出发，经低处的住宅巷汇入同一条坡。**G** 导向学校，**M** 开关地图，**H** 隐藏提示。
+- `13` 从北岸出发，经低处的住宅巷汇入同一条坡。**G** 导向学校，**M** 开关地图，**H** 隐藏提示。
 - `15` 操场朝木楼，`16` 从池网旁开始翻越，`18` 灰瓦屋顶，`19` 阁楼内推窗。
 
 [本版断面与实测](docs/SCHOOL_POOL_GRADE.md) · [校门外](proof/pool-grade/07_gate_out.png) · [泳池墙脚](proof/pool-grade/01b_toe.png) · [旧岔路原位置](proof/pool-grade/02_forest_report.png)
@@ -174,7 +208,7 @@ bash run-cape.sh 23
 
 ### 学校入口与阁楼
 
-从小卖铺外走上山用 `bash run-cape.sh 13`，校门望海用 `14`，进校看操场用 `15`，池畔按 **E** 翻网用 `16`，俯看全校用 `17`，灰瓦上翻窗用 `18`，阁楼内推开邻窗用 `19`。**G** 切换上学路线提示，**M** 看地图。
+从北岸走上山用 `bash run-cape.sh 13`，校门望海用 `14`，进校看操场用 `15`，池畔按 **E** 翻网用 `16`，俯看全校用 `17`，灰瓦上翻窗用 `18`，阁楼内推开邻窗用 `19`。**G** 切换上学路线提示，**M** 看地图。
 
 [历史版实机校区总览](proof/school/17.png) · [上版历史验证](docs/SCHOOL_CLIMB.md) · [校口望海](proof/school/14.png) · [俯看全校](proof/school/17.png) · [从邻窗望出去](proof/school/19.png)
 
@@ -304,7 +338,7 @@ godot --path . --resolution 1280x720 --script res://tests/capture_landscape.gd -
 
 ## 范围
 
-项目以海岛外景为主。岩台边的两处开口可以走进去，住宅仅为外景。没有地图内的传送、完整音景或浏览器发行。没有将 1080p 60 FPS 作为已经验证的指标。
+项目以海岛外景为主。岩台边的两处开口可以走进去，住宅仅为外景。该历史版本没有地图内的传送、完整音景或浏览器发行。没有将 1080p 60 FPS 作为已经验证的指标。
 
 
 </details>

@@ -71,6 +71,7 @@ static func seating(terrain:Node3D)->void:
     # The footprint is now part of the actual hillside material. Keep the node
     # for survey tools; the retired display has no physics children.
     forest.visible=false
+    _byways(terrain)
     CN.paint(2).set_shader_parameter("woodlane",texture())
     CN.paint(2).set_shader_parameter("old_rail_field",rail())
     CN.paint(3).set_shader_parameter("headland_wear",headland())
@@ -95,3 +96,88 @@ static func frontage(building:Node3D,i:int)->void:
         mat.roughness=.91
         m.material_override=mat
 
+
+
+# 08 · Reclaim the margins of the empty lowland links, not the school
+# paving or the unmodified guide routes. No physics or navigation objects.
+const BYWAYS := preload("res://assets/village/byway_wear.json")
+static var _wear: ImageTexture
+
+static func byway_field() -> ImageTexture:
+    if _wear == null:
+        var buf := FileAccess.get_file_as_bytes("res://lighting/byway_wear.dat")
+        assert(buf.size() == 512 * 512 * 4)
+        var data := Image.create_from_data(512, 512, false, Image.FORMAT_RGBA8, buf)
+        _wear = ImageTexture.create_from_image(data)
+    return _wear
+
+static func _byways(terrain: Node3D) -> void:
+    var affected: Array[MeshInstance3D] = []
+    for key in ["IslandRingRoad", "HeadlandFootpath", "HarborRoad"]:
+        var path := terrain.find_child(key, true, false) as MeshInstance3D
+        if not path or not path.material_override is ShaderMaterial:
+            push_error("08: missing local surface " + key)
+            return
+        affected.append(path)
+    # These are the three concrete ribbons at startup. Duplicating the
+    # material here leaves all the other, shared concrete instances alone.
+    var material := affected[0].material_override.duplicate() as ShaderMaterial
+    material.set_shader_parameter("byway_field", byway_field())
+    material.set_shader_parameter("byway_local", true)
+    for path in affected:
+        path.material_override = material
+    # Sparse, unaligned clusters; stems sit in the original sampled triangle.
+    # One mesh for all six tapers. No global RNG, alpha textures or shadows.
+    var vertices := PackedVector3Array()
+    var shades := PackedColorArray()
+    var normals := PackedVector3Array()
+    var faces := PackedInt32Array()
+    var prng := RandomNumberGenerator.new()
+    for row in BYWAYS.data.plants:
+        prng.seed = int(row[4])
+        var seed := Vector3(row[0], row[1] - .014, row[2])
+        var h := float(row[3])
+        var depth := prng.randf_range(.28, .97)
+        var low := Color(.085, .157, .032).lerp(Color(.144, .229, .051), depth)
+        var high := Color(.157, .303, .066).lerp(Color(.364, .482, .092), depth)
+        if prng.randf() < .081:
+            high = Color(.522, .513, .181)
+        for i in prng.randi_range(4, 8):
+            var theta := prng.randf_range(0., TAU)
+            var toward := Vector3(cos(theta), 0., sin(theta))
+            var stalk := seed + toward * h * prng.randf_range(.01, .37)
+            var len_m := h * prng.randf_range(.55, 1.12)
+            var half := toward.cross(Vector3.UP) * maxf(.011, len_m * .112)
+            var tip := stalk + Vector3.UP * len_m + toward * len_m * prng.randf_range(.11, .88)
+            # Same upward normal on each side. Flipping a back-face
+            # normal on a cross-blade otherwise makes half the grass black.
+            var base := vertices.size()
+            for j in [0,1,2,2,1,0]: faces.append(base+j)
+            vertices.append(stalk - half)
+            vertices.append(stalk + half)
+            vertices.append(tip)
+            shades.append(low)
+            shades.append(low)
+            shades.append(high)
+            var norm := (Vector3.UP + toward*.32).normalized()
+            for k in 3: normals.append(norm)
+    var arr := []
+    arr.resize(Mesh.ARRAY_MAX)
+    arr[Mesh.ARRAY_VERTEX] = vertices
+    arr[Mesh.ARRAY_COLOR] = shades
+    arr[Mesh.ARRAY_NORMAL] = normals
+    arr[Mesh.ARRAY_INDEX] = faces
+    var blades := ArrayMesh.new()
+    blades.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+    var herbs := MeshInstance3D.new()
+    herbs.name = "MeadowToes08"
+    herbs.mesh = blades
+    herbs.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    var paint := StandardMaterial3D.new()
+    paint.cull_mode = BaseMaterial3D.CULL_BACK
+    paint.vertex_color_use_as_albedo = true
+    paint.roughness = .97
+    herbs.material_override = paint
+    terrain.add_child(herbs)
+    print("BYWAY08 stretches=", BYWAYS.data.parts.size(), " roots=", BYWAYS.data.plants.size(),
+        " blades=", vertices.size()/3, " visual only")

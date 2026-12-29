@@ -122,32 +122,39 @@ func _school() -> bool:
 	return await _leg("B03 down to ring",hill,true)
 
 func _dam() -> bool:
+	# Enter and leave at the old western junction. The former through-track
+	# remains a dry link; the actual dam is now an optional CapeRoad spur.
 	var path:=_positions(map_data.trails.ReservoirWalk)
-	var spur:=Vector3(-202.734,5.9713,-88.369)
-	if not await _leg("ReservoirWalk from ring",_track(path,path[0],spur),true):
-		return false
-	var crest:=Vector3(-201,6.65,-110.)
-	var approach:Array[Vector3]=[Vector3(-202.6,6.5,-97),Vector3(-201,6.65,-106),crest]
-	if not await _leg("C02 Pond0 dam crest",approach):
-		return false
-	if not await _test_rail("C02 waterside safety rail",crest,-112.4,-111.0):
-		return false
-	if not await _leg("C02 crest west",[Vector3(-215,6.65,-110.)]):
-		return false
-	if not await _leg("C02 crest east",[Vector3(-187,6.65,-110.)]):
-		return false
-	var spill:Array[Vector3]=[Vector3(-187,6.65,-110.9),Vector3(-183.1,6.725,-110.9),Vector3(-173.6,6.725,-110.9),Vector3(-172,6.6,-110.9)]
-	if not await _leg("C02 spillway both abutments",spill):
-		return false
+	var cape:=_positions(map_data.trails.CapeRoad)
+	var spur:=cape[249]
+	var west:=_track(ring,path[0],cape[0])
+	var to_spur:=_track(cape,cape[0],spur)
+	_expect(west[0].distance_to(path[0])<.10 and west[-1].distance_to(cape[0])<.10 and to_spur[-1].distance_to(spur)<.10,"C02 uses shared ring and CapeRoad junctions")
+	if not await _leg("west entrance to CapeRoad",west,true):return false
+	if not await _leg("CapeRoad to forest spur",to_spur,true):return false
+	var crest:=Vector3(-551.,6.65,-266.)
+	var approach:=_positions(preload("res://assets/village/school_forest.json").data.approach).slice(1)
+	if not await _leg("C02 Pond0 dam crest",approach):return false
+	if not await _test_rail("C02 waterside safety rail",crest,-268.4,-267.0):return false
+	var lock:=Vector3(-561.1,6.65,-266.)
+	if not await _leg("C02 intake", [lock]):return false
+	if not await _test_rail("C02 closed sluice guard",lock,-268.4,-267.0):return false
+	if not await _leg("C02 crest west",[Vector3(-565.,6.65,-266.)]):return false
+	if not await _leg("C02 crest east",[Vector3(-537.,6.65,-266.)]):return false
+	var spill:Array[Vector3]=[Vector3(-537.,6.65,-266.9),Vector3(-533.1,6.725,-266.9),Vector3(-523.6,6.725,-266.9),Vector3(-522.,6.6,-266.9)]
+	if not await _leg("C02 spillway both abutments",spill):return false
 	spill.reverse()
-	if not await _leg("C02 spillway back",spill):
-		return false
+	if not await _leg("C02 spillway back",spill):return false
 	approach.reverse()
 	approach.append(spur)
-	if not await _leg("C02 back to ReservoirWalk",approach):
-		return false
-	if not await _leg("ReservoirWalk to ValleyRoad",_track(path,spur,path[-1]),true):
-		return false
+	if not await _leg("C02 back to CapeRoad",approach):return false
+	to_spur.reverse()
+	west.reverse()
+	if not await _leg("CapeRoad back to ring",to_spur,true):return false
+	if not await _leg("return to western junction",west,true):return false
+	var old_turn:=Vector3(-202.734,5.9713,-88.369)
+	if not await _leg("retained path to old turn",_track(path,path[0],old_turn),true):return false
+	if not await _leg("retained path to ValleyRoad",_track(path,old_turn,path[-1]),true):return false
 	var valley:=_positions(map_data.trails.ValleyNorth)
 	return await _leg("ValleyRoad to north ring",_track(valley,path[-1],valley[-1]),true)
 

@@ -10,6 +10,8 @@ config_version=5
 
 [application]
 
+config/version="0.3"
+
 config/name="Summer Pockets | 鸟白岛 · VillageWeave"
 run/main_scene="res://scenes/main_island.tscn"
 config/use_custom_user_dir=true

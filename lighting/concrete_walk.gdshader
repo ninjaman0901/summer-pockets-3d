@@ -1,5 +1,7 @@
 shader_type spatial;
 render_mode specular_disabled;
+#include "res://lighting/byway_wear.gdshaderinc"
+uniform bool byway_local=false;
 varying vec2 land;
 varying vec3 tint;
 float hash(vec2 p){
@@ -33,6 +35,31 @@ void fragment(){
         vec3 earth=mix(vec3(.345,.292,.178),vec3(.488,.426,.307),ditch);
         vec3 lane=mix(vec3(.21,.332,.104),earth,edge)+variation;
         ALBEDO=mix(lane,ALBEDO,smoothstep(.28,.35,tint.b));
+    }
+    // Three selected mesh instances only. Their old display triangles
+    // recede into broken edges, revealing the continuous textured ground.
+    // No global colour rule: untouched meshes use the default false.
+    if(byway_local){
+        vec4 stretch=byway_at(land);
+        if(stretch.r>.002){
+            vec4 feet=byway_tread(land,stretch,length(VERTEX));
+            // Oblique two-sided failure of the old binder. Crushed
+            // aggregate and grasses encroach sooner from the uphill edge.
+            float rip=byway_noise(land*.83)+.5*byway_noise(land*2.37)+.32*byway_noise(land*8.43);
+            float side=(stretch.b-.5);
+            float lip=clamp(.2+.55*feet.a+.17*rip-.31*side,.11,.91);
+            if(stretch.r>lip) discard;
+            float travel=stretch.r/lip;
+            float rubble=byway_noise(land*5.43)+.49*byway_noise(land*14.22);
+            float chip=smoothstep(.107,.45,rubble+.24*rip);
+            vec3 grit=mix(vec3(.355,.313,.241),vec3(.444,.397,.307),chip);
+            grit+=.045*rip+.061*rubble+.42*variation;
+            vec3 canopy=vec3(.154,.274,.061)+.064*rip+.051*rubble;
+            vec3 edge=mix(canopy,feet.rgb,feet.a);
+            float grind=smoothstep(.016,.61,travel+.34*rip+.17*rubble);
+            float breach=smoothstep(.33,.99,travel+.27*rip-.14*chip);
+            ALBEDO=mix(mix(ALBEDO,grit,grind),edge,breach);
+        }
     }
     ROUGHNESS=.96;
 }

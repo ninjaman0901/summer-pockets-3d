@@ -17,7 +17,7 @@ const HILL_PINS := {"MountainTrail": Vector2(718,193), "MountainGrove": Vector2(
 const WALKS := {
 	"C01_Headland": [1,"临海草岬","沿港湾路"],
 	"B03_School": [2,"山腰学校","池畔攀登"],
-	"C02_Dam": [3,"蓄水池堤顶","沿湖小道"],
+	"C02_Dam": [3,"蓄水池堤顶","海岬林径"],
 	"C03_Seahouse": [4,"海之家","沿沙滩走"],
 	"C04_Breakwater": [5,"南滩小堤","海之家旁"],
 	"C06_Fields": [6,"田间小径","村道旁"],
@@ -25,9 +25,10 @@ const WALKS := {
 	"OuterShelf": [8,"岛外缘岩台","堤岸尽头"],
 	"MountainTrail": [9,"林道登山口","山腰岔道"],
 	"MountainGrove": [10,"神木草地","树根旁转入"],
-	"C07_Hideout": [11,"秘密基地","山林小路"],
+	"C07_Hideout": [11,"少年团小屋","山林小路"],
 	"C05_Shrine": [12,"鸣濑神社","岬山石阶"],
 	"KamomeCove": [13,"海贼船秘境","山洞海湾"],
+	"WestClinic": [14,"岛内诊所","西村丁字口"],
 }
 var stops: Dictionary = {}
 const PROMENADE := Color("ffd08e")
@@ -36,7 +37,18 @@ var _woodland_gap:=PackedVector2Array()
 var _seaside_branches:Array[PackedVector2Array]=[]
 var _seaside_m:=0.
 var _spur_m := 0.
+const SCHOOL_NORTH := preload("res://assets/village/school_grade.json")
+const NORTH_INK := Color("70f1c6")
 var _school_m := 0.
+
+func _survey_length(points:Array)->float:
+	var total:=0.
+	for i in range(1,points.size()):
+		var a:Array=points[i-1]
+		var b:Array=points[i]
+		total+=Vector3(a[0],a[1],a[2]).distance_to(Vector3(b[0],b[1],b[2]))
+	return total
+
 var player: Node3D
 var font := SystemFont.new()
 var pin := Polygon2D.new()
@@ -59,11 +71,7 @@ func _ready() -> void:
 		var packed:=PackedVector2Array()
 		for q in leg.points:packed.append(xy(q[0],q[2]))
 		_seaside_branches.append(packed)
-	var to_school:Array=preload("res://assets/village/school_grade.json").data.route
-	for i in range(1,to_school.size()):
-		var p0:Array=to_school[i-1]
-		var p1:Array=to_school[i]
-		_school_m+=Vector3(p0[0],p0[1],p0[2]).distance_to(Vector3(p1[0],p1[1],p1[2]))
+	_school_m=_survey_length(SCHOOL_NORTH.data.route)
 	var spur:Array = DATA.data.lighthouse_spur_xyz
 	for i in range(1,spur.size()):
 		var a:Array = spur[i-1]
@@ -90,6 +98,9 @@ func _ready() -> void:
 		if player.get_parent().has_node("Landmarks/KamomeCove"):
 			var cabin:Array=preload("res://assets/village/kamome_route_waypoints.json").data.walk_waypoints[-1]
 			stops["KamomeCove"] = xy(cabin[0],cabin[2])
+		if player.get_parent().has_node("Landmarks/WestClinic"):
+			var entrance:Vector3=preload("res://scripts/west_clinic.gd").ENTRANCE
+			stops["WestClinic"]=xy(entrance.x,entrance.z)
 	pin.polygon = PackedVector2Array([Vector2(0,-13),Vector2(10,10),Vector2(0,6),Vector2(-10,10)])
 	pin.color = Color("ff592b")
 	add_child(pin)
@@ -200,6 +211,33 @@ func route(rows: Array, w: float, color: Color) -> void:
 	draw_polyline(points,INK,w+1.65,true)
 	draw_polyline(points,color,w,true)
 
+# Match local foot-wear, not the existence of an old width entry. Leave
+# the promenade overlay, the northern G guide and all destination IDs untouched.
+const PATH_EARTH := Color("e7d5ac")
+func _street_segments(key: String, rows: Array, width: float, ink: Color) -> void:
+	var cuts: Array = []
+	for span in preload("res://assets/village/byway_wear.json").data.parts:
+		if span.source==key:
+			cuts.append([int(span.first),int(span.last),span.points])
+		elif key=="IslandRingRoad" and span.source=="woodlane":
+			var last:=int(preload("res://assets/village/woodlane.json").data.d)
+			var reverse:Array=span.points.duplicate()
+			reverse.reverse()
+			cuts.append([last-int(span.last),last-int(span.first),reverse])
+	# 09: the pink ferry line used to hide the ordinary paving here.
+	# Existing foot-worn spans in ground.glb (blue channel < .35, rounded
+	# to the centreline samples). Keep grey junctions and occupied fronts.
+	if key=="IslandRingRoad":
+		for edge in [[873,969],[979,1019],[1075,1117],[1126,1264]]:
+			cuts.append([edge[0],edge[1],rows.slice(edge[0],edge[1]+1)])
+	cuts.sort_custom(func(a,b):return a[0]<b[0])
+	var cursor:=0
+	for part in cuts:
+		if part[0]>cursor:route(rows.slice(cursor,part[0]+1),width,ink)
+		route(part[2],1.23,PATH_EARTH)
+		cursor=part[1]
+	if cursor < rows.size()-1:route(rows.slice(cursor),width,ink)
+
 func marker(at: Vector2, n: int) -> void:
 	draw_circle(at,12,INK,true,-1,true)
 	draw_circle(at,10,LEMON,true,-1,true)
@@ -261,7 +299,9 @@ func _draw() -> void:
 	var water_body:=PackedVector2Array()
 	for v0 in bank.rim:water_body.append(xy(v0[0],v0[1]))
 	draw_colored_polygon(water_body,Color("216683"))
-	route([bank.spur,[-202.6,6.5,-97.],bank.dam,[-201.,6.65,-110.]],1.46,PAPER)
+	route(bank.approach,1.46,PAPER)
+	route(bank.crest,1.46,PAPER)
+	route(bank.spillway,1.28,PAPER)
 	for pond in GROVES.data.pools.slice(1):
 		draw_set_transform(xy(pond[0],pond[1]),pond[4],Vector2(pond[2],pond[3])*SCALE)
 		draw_circle(Vector2.ZERO,1,Color("216683"))
@@ -284,10 +324,17 @@ func _draw() -> void:
 		var extents:=Vector2(house.w,house.d)*SCALE
 		draw_rect(Rect2(-extents*.5,extents),Color("40645a"))
 	draw_set_transform(Vector2.ZERO)
-	route(o_survey.north_join,1.77,Color("70f1c6"))
+	route(o_survey.north_join,1.77,PAPER)
 	for key in data.trails:
 		var width := float(preload("res://assets/village/footways.json").data.get(key, 0.0))
-		route(data.trails[key],maxf(1.25,width*.78),PAPER if width>0 else Color("e7d5ac"))
+		# ForestPass survives as the blue channel of woodlane.dat; its
+		# original display mesh is hidden but the exposed path still exists.
+		if key in ["ForestPass","ValleyNorth","ReservoirWalk"]:
+			route(data.trails[key],1.15,PATH_EARTH)
+		elif key=="HarborRoad":
+			_street_segments(key,data.trails[key],maxf(1.25,width*.78),PAPER)
+		else:
+			route(data.trails[key],maxf(1.25,width*.78),PAPER if width>0 else PATH_EARTH)
 	for branch in preload("res://assets/village/lane_walk.json").data.routes.values():
 		route(branch,2.25,Color("ffbe6c"))
 	for yard in preload("res://assets/village/household_lanes.json").data:
@@ -314,15 +361,19 @@ func _draw() -> void:
 		route(rail.slice(63),1.85,Color("fbefc8"))
 	if player.get_parent().has_node("Landmarks/HarborRidgeStudy"):
 		var high:Dictionary=preload("res://assets/village/harbor_ridge_study.json").data
-		for tread in [high.slit,high.turn,high.saddle,high.court]:route(tread,1.65,Color("fbdf9c"))
+		for tread in [high.slit,high.turn,high.saddle,high.court,high.back_lane,high.court_join]:route(tread,1.65,Color("fbdf9c"))
+		var terrace:Dictionary=high.terraces
+		for site in terrace.homes:
+			var shape10:=PackedVector2Array()
+			for pt in site:shape10.append(xy(pt[0],pt[1]))
+			draw_colored_polygon(shape10,Color("765e50"))
+		for tread in [terrace.bend,terrace.axis]:route(tread,1.62,Color("fbdf9c"))
+		for stoop in terrace.aprons:route(stoop,1.,Color("c1b49c"))
 	if stops.has("NaruseCourt"):
 		route([[-399,0,-43],[-391,0,-43]],1.5,Color("e7d5ac"))
 	if stops.has("OuterShelf"):
 		route([[-252,0,-292],[-247,0,-299.2],[-242.7,0,-305.2],[-241.5,0,-312.3],[-241.7,0,-316],[-246,0,-319]],2.1,Color("e7d5ac"))
-	route(preload("res://scripts/woodland_street.gd").profile(data.ring_centerline_xyz),2.9,PAPER)
-	var way:Array=preload("res://assets/village/school_grade.json").data.route.duplicate()
-	# The shared route terminates at the real outside gate handle.
-	route(way,2.7,Color("70f1c6"))
+	_street_segments("IslandRingRoad",preload("res://scripts/woodland_street.gd").profile(data.ring_centerline_xyz),2.9,PAPER)
 	var downhill:Array=[]
 	for q in preload("res://assets/village/lower_lane.json").data.side:
 		downhill.append([-297.-q[0],26.4+q[1],-146.-q[2]])
@@ -341,11 +392,12 @@ func _draw() -> void:
 	draw_rect(Rect2(xy(-287.6,-142.1),Vector2(44,8)*SCALE),Color("69564d"))
 	draw_rect(Rect2(xy(-262.3,-128.2),Vector2(14.,14.)*SCALE),Color("d9e2da"))
 	draw_rect(Rect2(xy(-255.25,-159.),Vector2(25.,10.08)*SCALE),Color("268ca0"))
-	route(data.lighthouse_spur_xyz,3.6,Color("ffd15c"))
+	_street_segments("HeadlandFootpath",data.lighthouse_spur_xyz,3.6,Color("ffd15c"))
 	route(data.port_connector_xyz,2.8,PAPER)
 	var ep:Dictionary=preload("res://assets/village/kato_walk.json").data
 	for path in ep.alleys:route(path,1.14,PAPER)
-	route(ep.rise,1.83,PAPER)
+	route(ep.rise.slice(0,73),1.83,PAPER)
+	route(ep.rise.slice(72),1.22,Color("d1b785"))
 	route(ep.final,1.87,PAPER)
 	for h in ep.houses+ep.upper:draw_rect(Rect2(xy(h[0]-h[3]*h[6]*.5,h[1]-h[4]*h[6]*.5)-Vector2(2.,2.),Vector2(4.,4.)),INK)
 	draw_line(xy(-2,5),xy(42,5),PAPER,2.5)
@@ -373,12 +425,15 @@ func _draw() -> void:
 		draw_polyline(_woodland_gap,INK,4.5,true)
 		for i in range(1,_woodland_gap.size(),3):
 			draw_line(_woodland_gap[i-1],_woodland_gap[mini(i+1,_woodland_gap.size()-1)],Color("f7e5b3"),2.7,true)
+	# Lay over the routes we actually share, below the numbered stops.
+	# Only the north walk has school guidance. Ordinary streets keep their own ink.
+	route(SCHOOL_NORTH.data.route,2.7,NORTH_INK)
 	for item in [
 		["果园岬",-387.6,176.35,7,-88],["木屋巷",-256.17,71.88,108,-63],
 		["神社",-102,210,59,-38],["灯塔",-69.32,323.53,41,-6],["港口",40,5,-119,8],["镇公所",-40,81,-158,-111],
 		["食堂",-20,49,-142,-67],["加藤家",-105,-22,-102,-78],
 		["粗点心店",-329,26,146,18],["西村",-372,44,163,-34],
-		["蓄水池",-190,-136,-97,36],["沙滩",-79,-215,-98,79],
+		["蓄水池",bank.pool[0],bank.pool[1],-100,-47],["沙滩",-79,-215,-98,79],
 		["堤岸",-252,-292,42,34],["海岬步道",-645,-253,24,-83],
 		["山腰村道",56.728958809,163.545972142,-142,31],["海坡",57.744334180,203.894070150,-131,18],
 		["沿海步道",75.417200784,241.384199331,-128,-64],["海堤小卖铺",22.861106792,247.747923424,-168,-5],
@@ -395,7 +450,7 @@ func _draw() -> void:
 	label("鸟白岛",Vector2(30,103),42,PAPER)
 	label("步行导览",Vector2(170,101),19,FOAM)
 	draw_line(Vector2(33,127),Vector2(269,127),Color("54818a"),1)
-	var y := 156
+	var y := 153
 	for id in WALKS:
 		if not stops.has(id):
 			continue
@@ -403,6 +458,13 @@ func _draw() -> void:
 		var badge: Vector2 = stops[id]
 		# Offset labels from all four places where the player can stand.
 		# Keep their numbers legible even when the player covers the dot.
+		if id=="WestClinic":
+			var target:=Vector2(929,410)
+			draw_line(badge,target,INK,3.4,true)
+			draw_line(badge,target,LEMON,1.3,true)
+			draw_circle(badge,4,INK,true,-1,true)
+			draw_circle(badge,2.4,LEMON,true,-1,true)
+			badge=target
 		if id in INLET.SITES or id in HILL_PINS:
 			var callout := Vector2(850,457) if id == "NaruseCourt" else Vector2(696,680)
 			if id in HILL_PINS:
@@ -416,18 +478,18 @@ func _draw() -> void:
 		marker(Vector2(44,y-6),rec[0])
 		label(rec[1],Vector2(68,y),17,PAPER)
 		label(rec[2],Vector2(192,y),15,FOAM)
-		y += 24
+		y += 22
 	draw_line(Vector2(33,455),Vector2(269,455),Color("54818a"),1)
 	y = 478
-	for item in [["环岛步行  %.2f km" % (_seaside_m*.001),PROMENADE],["水泥步道",PAPER],["灯塔路   %.0f m" % _spur_m,Color("ffd15c")],["田舍道与小径",Color("e7d5ac")],["林中折返山径",CLIMB],["上学路  %.0f m" % _school_m,Color("70f1c6")],["池墙下坡到村",Color("f6aa7c")],["你的位置" if pin.visible else "飞览位置在图外",pin.color]]:
+	for item in [["环岛步行  %.2f km" % (_seaside_m*.001),PROMENADE],["水泥步道",PAPER],["灯塔路   %.0f m" % _spur_m,Color("ffd15c")],["田舍道与小径",Color("e7d5ac")],["林中折返山径",CLIMB],["北岸上学路  %.0f m" % _school_m,NORTH_INK],["池墙下坡到村",Color("f6aa7c")],["你的位置" if pin.visible else "飞览位置在图外",pin.color]]:
 		if item[1] == pin.color:
 			draw_colored_polygon(PackedVector2Array([Vector2(50,y-16),Vector2(58,y+2),Vector2(50,y-1),Vector2(42,y+2)]),pin.color)
 		else:
 			draw_line(Vector2(34,y-6),Vector2(66,y-6),item[1],4)
 		label(item[0],Vector2(84,y),16,PAPER)
-		y += 22
+		y += 19
 	draw_line(Vector2(33,641),Vector2(269,641),Color("54818a"),1)
-	label("G   上学路指引",Vector2(34,697),15,FOAM)
+	label("G   北岸上学路指引",Vector2(34,697),15,FOAM)
 	label("M   收起地图",Vector2(34,666),18,PAPER)
 	_draw_profile()
 	if _orchard_window():_orchard_plan()
@@ -475,7 +537,7 @@ func _lane_inset() -> void:
 		if pos.x>1237. or pos.y>214.: break
 		schoolink.append(pos)
 	if schoolink.size()>1:
-		draw_polyline(schoolink,Color("70f1c6"),3.5,true)
+		draw_polyline(schoolink,Color("ffbe6c"),3.5,true)
 	for route_rows in preload("res://assets/village/lane_walk.json").data.routes.values():
 		var line:=PackedVector2Array()
 		for row in route_rows:

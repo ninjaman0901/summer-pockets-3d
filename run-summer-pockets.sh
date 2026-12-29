@@ -29,6 +29,7 @@ if [[ ! -r "$project_dir/project.godot" || ! -r "$project_dir/scenes/main_island
 fi
 
 required_files=(
+  assets/village/WestClinic.glb scripts/west_clinic.gd lighting/clinic_bay.gdshader lighting/clinic_verge.gdshader
   assets/village/{OExtension.glb,NorthRevival.glb,OShortcut.glb,o_lanes.json} scripts/o_arrival.gd
   lighting/{o_lane_banks.gdshader,o_lane_paint.gdshader,o_shop_ink.gdshader,o_return.gdshader}
   assets/village/{SouthReach.glb,RainPool.glb,CampGrounded.glb,YoungBoar.glb,kamome_cove_local.json,reach_woods.json}
@@ -47,7 +48,7 @@ required_files=(
   assets/village/{SettlementSupport.glb,household_lanes.json,threshold_spines.json,kato_doors.json,school_alleys.json,paddy_entry.json}
   scripts/site_repairs.gd lighting/home_paths.gdshader
   assets/village/{C02_Dam.glb,school_forest.json,kamome_route_waypoints.json}
-  scripts/harbor_ridge.gd lighting/harbor_ridge_study.gdshader assets/village/{HarborRidgeStudy.glb,harbor_ridge_study.json}
+  scripts/harbor_ridge.gd lighting/harbor_ridge_study.gdshader assets/village/{HarborRidgeStudy.glb,harbor_ridge_study.json,PortTerrace.glb}
   scripts/botanical_tree.gd lighting/{woodland_boughs.gdshader,berth_stone.gdshader,anime_building.gdshader}
   assets/village/kato_walk.json lighting/kato_lane.gdshader
   scripts/anime_landmarks.gd assets/village/{KatoResidence.glb,MarinCanteen.glb,C07_Hideout.glb,hideout_sprays.json,CapeShrineHall.glb,cape_shrine_sprays.json,LighthouseInterior.glb,LittleShopInterior.glb,SchoolInterior.glb,AnimeTerrainDressing.glb,anime_terrain_sprays.json,KamomeCove.glb,kamome_cove_sprays.json,kamome_route_waypoints.json,PortHillsideAlleys.glb,port_alleys_sprays.json}

@@ -67,6 +67,10 @@ func _build() -> void:
 		_dress_saddle()
 	_flush()
 	preload("res://scripts/lane_bowers.gd").dress(get_parent().get_parent(),self)
+	if OS.has_feature("web"):
+		var web := get_node_or_null("../../KamomeWeb")
+		if web:
+			web.vegetation_ready()
 
 var _banking:=false
 func _dress_watergreen()->void:
@@ -227,6 +231,8 @@ func _suppressed(p:Vector3,kind:String)->bool:
 		return true
 	# The old shore scatter was baked at the former elevation. Defer to
 	# the new site's rooted plants; still consume the legacy RNG stream.
+	if not _north_pass and p.x> -611. and p.x< -482. and p.z> -336. and p.z< -242.:
+		return true
 	if not _north_pass and p.x > -700. and p.x < -407. and p.z < -232.:
 		if p.z < -265. or (p.z < -236. and (p.x < -666. or p.x > -436.)) or (p.x > -592. and p.x < -477.):
 			return true
@@ -325,7 +331,7 @@ func _grow(p:Vector3,h:float,replanted:bool=false)->void:
 	if replanted:moved+=1
 
 func _plant_tree(p:Vector3,h:float)->void:
-	_grow(p,h)
+	if h>0.:_grow(p,h)
 	# Advance the old stream identically. Later civic props should not jump
 	# to a different lot just because these trees now have a better model.
 	_rng.randf_range(-.36,.36)
@@ -382,7 +388,8 @@ func _port_and_junction_clear(p: Vector3, clearance: float) -> bool:
 		if p.z>284 and p.x>-65: return false
 		if p.z>188 and p.z<219 and p.x< -87: return false
 		if p.z>204 and absf(p.x-(-102.0+.285*(p.z-210)))<7: return false
-	for pond in preload("res://assets/village/groves.json").data.pools:
+	# Seed footprint only; the relocated water uses the surveyed school_forest mask.
+	for pond in preload("res://assets/village/groves.json").data.seed_pools:
 		var local := (q - Vector2(pond[0], pond[1])).rotated(-pond[4])
 		local.y += .75*sin(local.x*.27)
 		if (local / Vector2(pond[2],pond[3])).length() < 1.33:
@@ -655,6 +662,7 @@ func _finish_civic_bank() -> void:
 	preload("res://scripts/summer_sward.gd").paint(1).set_shader_parameter("slope_axis",shared_axis)
 	finish.set_shader_parameter("headland_wear",preload("res://scripts/woodland_street.gd").headland())
 	finish.set_shader_parameter("woodlane",preload("res://scripts/woodland_street.gd").texture())
+	finish.set_shader_parameter("byway_field",preload("res://scripts/woodland_street.gd").byway_field())
 	preload("res://scripts/summer_sward.gd").paint(2).set_shader_parameter("rootfall",woodfoot)
 	finish.set_shader_parameter("old_rail_field",preload("res://scripts/woodland_street.gd").rail())
 	var harvest:=Image.create_from_data(721,993,false,Image.FORMAT_RGBA8,FileAccess.get_file_as_bytes("res://lighting/west_harvest.dat"))
@@ -738,6 +746,7 @@ func _north_banks() -> void:
 		var hue:=_rng.randf_range(.217,.31)
 		var twist:=_rng.randf_range(-PI,PI)
 		var tint:=_rng.randf_range(.31,.47)
+		if size<=0.:continue
 		# One shrub = four lobes. Random values were already consumed.
 		if _woven_clearance.local_area(p) and _woven_clearance.overlaps(p,size*.791):continue
 		for j in 4:
@@ -754,11 +763,13 @@ func _north_banks() -> void:
 		var p:=Vector3(row[0],row[1],row[2])
 		var a:=_rng.randf_range(-PI,PI)
 		var color:=Color.from_hsv(_rng.randf_range(.181,.285),.56,_rng.randf_range(.31,.52))
+		if row[3]<=0.:continue
 		_record("grass",_pose(p,Vector3(1.75,1.18,1.75)*float(row[3]),a),color)
 	for row in landscaping.rocks:
 		var p:=Vector3(row[0],row[1],row[2])
 		var a:=_rng.randf_range(-PI,PI)
 		var tint:=Color.from_hsv(.134,.127,_rng.randf_range(.32,.49))
+		if row[3]<=0.:continue
 		_record("rock",_pose(p,Vector3(.87,.61,.73)*float(row[3]),a),tint)
 
 

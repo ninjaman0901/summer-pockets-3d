@@ -32,6 +32,12 @@ const MOUNTAIN = preload("res://scripts/mountain_access.gd")
 @onready var _look: Node3D = $LookPivot
 @onready var _capsule: CollisionShape3D = $Capsule
 
+# Set only by the browser bridge. Native keyboard / mouse bindings stay intact.
+var web_touch := false
+var web_blocked := false
+var web_move := Vector2.ZERO
+var web_run := false
+var web_lift := 0.0
 var is_flying: bool = false
 var is_photo_mode: bool = false
 var _fly_toggle_pending: bool = false
@@ -57,7 +63,7 @@ func _ready() -> void:
 	_last_grounded_feet = global_position
 	_starting_feet = global_position
 	_is_headless = DisplayServer.get_name() == "headless"
-	if capture_mouse_on_start and not _is_headless:
+	if capture_mouse_on_start and not _is_headless and not OS.has_feature("web"):
 		_set_mouse_capture(true)
 
 
@@ -67,6 +73,8 @@ func _notification(what: int) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if web_blocked or (web_touch and event is InputEventMouse):
+		return
 	if event.is_action_pressed(&"sp_release_pointer"):
 		_set_mouse_capture(false)
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
@@ -104,11 +112,13 @@ func _physics_process(delta: float) -> void:
 	if _fly_toggle_pending:
 		_fly_toggle_pending = false
 		_set_flight_mode(not is_flying)
-	var has_controls: bool = _is_headless or Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+	var has_controls: bool = not web_blocked and (_is_headless or web_touch or Input.mouse_mode == Input.MOUSE_MODE_CAPTURED)
 	var movement := Vector2.ZERO
 	if has_controls:
 		movement = Input.get_vector(&"sp_left", &"sp_right", &"sp_forward", &"sp_back", 0.0)
-	var fast: bool = has_controls and Input.is_action_pressed(&"sp_run")
+	if web_touch and has_controls:
+		movement = (movement + web_move).limit_length()
+	var fast: bool = has_controls and (Input.is_action_pressed(&"sp_run") or (web_touch and web_run))
 	if is_flying:
 		_step_free_flight(movement, fast, has_controls, delta)
 	else:
@@ -146,6 +156,8 @@ func _step_on_foot(movement: Vector2, fast: bool, delta: float) -> void:
 
 func _step_free_flight(movement: Vector2, fast: bool, has_controls: bool, delta: float) -> void:
 	var lift: float = Input.get_axis(&"sp_fly_down", &"sp_fly_up") if has_controls else 0.0
+	if web_touch and has_controls:
+		lift = clampf(lift + web_lift, -1.0, 1.0)
 	var direction: Vector3 = (_look.global_basis * Vector3(movement.x, 0.0, movement.y) + Vector3.UP * lift).limit_length()
 	global_position += direction * (fly_fast_speed if fast else fly_speed) * delta
 

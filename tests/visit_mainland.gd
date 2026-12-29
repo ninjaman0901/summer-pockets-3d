@@ -2,7 +2,7 @@ extends SceneTree
 ## Opt-in first-person starts, using the ordinary scene and player.
 ## The default project remains a walk from the original port.
 const STARTS := {
-	"bank": [Vector3(-235.8011,6.81066,-101.996),Vector3(-254,7.4,-110.5),-.0448],
+	"bank": [Vector3(-551.,6.72,-263.05),Vector3(-548.,7.4,-295.),-.0448],
 	"valley": [Vector3(-106.1736,4.86724,38.3252),Vector3(-108,10,85),.0778],
 	"office": [Vector3(-9.95056,4.26571,57.04603),Vector3(-45,8.5,86),.0603],
 	"village": [Vector3(-155.2391,6.73757,85.23153),Vector3(-132,5.5,54),-.0700],

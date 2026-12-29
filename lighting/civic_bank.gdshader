@@ -14,6 +14,7 @@ uniform sampler2D root_shade : filter_linear_mipmap, repeat_disable;
 #include "res://lighting/south_reach.gdshaderinc"
 #include "res://lighting/headland_wear.gdshaderinc"
 #include "res://lighting/west_harvest.gdshaderinc"
+#include "res://lighting/byway_wear.gdshaderinc"
 varying vec3 real_up;
 varying vec3 soil;
 varying float steep;
@@ -165,7 +166,8 @@ void fragment(){
     ALBEDO=soil_root(ALBEDO,same_ground,root,dist);
     SPECULAR*=1.-same_ground;
     ROUGHNESS=mix(ROUGHNESS,.99,same_ground);
-    vec4 village=wood_soil(soil,axis,root,dist);
+    vec4 byway=byway_at(loc);
+    vec4 village=wood_soil_local(soil,axis,root,dist,byway.r);
     ALBEDO=mix(ALBEDO,village.rgb,village.a);
     SPECULAR*=1.-village.a;
     EMISSION=mix(EMISSION,village.rgb*.017,village.a);
@@ -197,5 +199,25 @@ void fragment(){
         SPECULAR*=1.-reach_ink.a;
         vec3 pool_local=soil-vec3(-546.,16.4,253.);
         if(dot(pool_local.xz,pool_local.xz)<240.) ALBEDO=pond_bed(pool_local,ALBEDO);
+    }
+
+    // BW08: the worn path is part of the physical hill surface. Its two
+    // edges follow different widths, with rough dirt and interrupted turf.
+    if(byway.r>.002 && byway.a>.01){
+        vec4 foot=byway_tread(loc,byway,dist);
+        float light=1.-.34*root;
+        float side=byway_noise(loc*.45);
+        float broken=byway_noise(loc*2.24+side*.46);
+        float tips=byway_noise(loc*8.31)*(1.-smoothstep(9.,32.,dist));
+        float stain_mix=clamp(.43+.77*side+.57*broken+.21*tips,.0,1.);
+        vec3 regrowth=mix(vec3(.103,.195,.059),vec3(.272,.397,.105),stain_mix)*light;
+        float fringe=1.-smoothstep(.17,.56,abs(byway.g-.38));
+        vec3 healed=mix(ALBEDO,regrowth,.47*fringe+.15);
+        vec3 dry=mix(healed,foot.rgb*light,.96*foot.a);
+        float touch=byway.r;
+        if (loc.y<0. || loc.x> -80.) touch=smoothstep(.018,.63,touch);
+        ALBEDO=mix(ALBEDO,dry,touch);
+        SPECULAR*=1.-.84*byway.r;
+        ROUGHNESS=mix(ROUGHNESS,.989,byway.r);
     }
 }

@@ -8,6 +8,8 @@ const ARRIVAL_FACING := Vector3.LEFT
 const PORT3_ORIGIN := Vector3(18.0, 2.0, 67.0)
 # Optional first-person starts. They use the same player, not capture cameras.
 const QUAY_STARTS := {
+	"portterrace": [Vector3(-96.14912,16.21767,-40.83852),Vector3(-87.45864,17.25384,-40.1859),65.],
+	"clinic": [Vector3(-400.,3.613,44.),Vector3(-409.126,6.08,60.70),59.],
 	# O village walk starts.
 	"oshop": [Vector3(23.85950,3.33100,248.27301),Vector3(22.43050,4.71000,253.32780),65.],
 	"owall": [Vector3(-19.96658,9.23252,264.49710),Vector3(-30.93029,10.73747,259.13000),65.],
@@ -80,8 +82,8 @@ const QUAY_STARTS := {
 	"naruseshrine": [Vector3(-102.5,34.05,208.2),Vector3(-105.0,36.2,199.5),54.],
 	"shrinesteps": [Vector3(-99.1,29.13855,220.0),Vector3(-102.0,35.6,210.0),56.],
 	"shrinesanctuary": [Vector3(-104.8,34.86,200.2),Vector3(-105.9,36.1,196.2),64.],
-	"katoliving":[Vector3(-105.3,19.21,-19.3),Vector3(-107.2,20.2,-20.5),65.],
-	"katokura":[Vector3(-109.0,19.19,-27.2),Vector3(-109.2,20.4,-29.8),65.],
+	"katoliving":[Vector3(-108.425, 19.21, -14.82),Vector3(-110.325, 20.2, -16.02),65.],
+	"katokura":[Vector3(-105.33, 19.19, -27.7),Vector3(-105.53, 20.4, -30.3),65.],
 	"canteeninside": [Vector3(-18.8,4.29,48.0),Vector3(-22.2,5.65,48.5),65.],
 	"towerfoot":[Vector3(-69.32,4.67,320.15),Vector3(-69.32,6.06,323.45),65.],
 	"towerlight":[Vector3(-69.33,15.17,324.54),Vector3(-69.3,16.71,337.9),66.],
@@ -89,8 +91,8 @@ const QUAY_STARTS := {
 	"oldhouse":[Vector3(-95.9,18.84,-19.28),Vector3(-102.4,20.48,-19.69),63.],
 	"lighthousein": [Vector3(-62.5,4.58,322.2),Vector3(-65.5,5.9,324.0),65.],
 	"littleshopin": [Vector3(22.079251536,3.270000000,246.815881388),Vector3(20.146580329,4.300000000,244.767764690),65.],
-	"piratecove": [Vector3(-490.50000,2.55000,324.50000),Vector3(-495.50000,8.50000,341.00000),64.],
-	"piratecabin": [Vector3(-501.20000,3.86000,337.50000),Vector3(-508.00000,5.20000,337.50000),66.],
+	"piratecove": [Vector3(-492.20000,2.39000,324.80000),Vector3(-495.50000,8.50000,341.00000),64.],
+	"piratecabin": [Vector3(-485.20000,3.57000,337.50000),Vector3(-478.40000,5.20000,337.50000),66.],
 	"saddlewest": [Vector3(-131.,4.97,-42.),Vector3(-126.,7.39,-51.),64.],
 	"saddlehigh": [Vector3(-83.861,11.83,-55.666),Vector3(-74.86,12.44,-55.7),66.],
 	"capewood": [Vector3(-80.861,5.11,258.792), Vector3(-76.38,6.77,268.1),64.],
@@ -127,7 +129,8 @@ const QUAY_STARTS := {
 	"schoolclass": [Vector3(-294.60,26.86,-139.10),Vector3(-288.00,28.10,-139.10),65.],
 	"schoollibrary": [Vector3(-311.40,26.86,-139.20),Vector3(-318.00,28.10,-138.40),65.],
 	"schoolmusic": [Vector3(-322.00,29.80,-139.20),Vector3(-331.00,31.10,-139.50),65.],
-	"reservoir": [Vector3(-201.,6.68,-109.8),Vector3(-196.,7.5,-132.),58.],
+	"reservoir": [Vector3(-551.,6.68,-265.8),Vector3(-546.,7.5,-288.),58.],
+	"basinfork": [Vector3(-544.415,4.573,-239.9),Vector3(-551.,7.10,-248.),63.],
 	"schoolwood": [Vector3(-274.,26.7,-121.8),Vector3(-272.,29.5,-111.),64.],
 	"schoolwoodside": [Vector3(-256.8,26.55,-124.3),Vector3(-247.8,29.1,-120.3),65.],
 	"weirwest": [Vector3(-329.,4.43,-78.),Vector3(-323.6,6.7,-82.7),65.],
@@ -252,6 +255,8 @@ func _ready() -> void:
 		pond_mat.shader = preload("res://lighting/inland_water.gdshader")
 		for pond in terrain.find_children("Pond*", "MeshInstance3D", true, false):
 			pond.material_override = pond_mat
+			# Keep the thin reservoir mesh visible when facing back across its shore.
+			if pond.name == &"Pond0":pond.extra_cull_margin=1.25
 			pond.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		# Road ribbons sit just above continuous terrain; casting their own
 		# millimetre-scale shadows would create a dark zipper at the junctions.
@@ -417,6 +422,9 @@ func _ready() -> void:
 	preload("res://scripts/living_collars.gd").install(landmark_root)
 	preload("res://scripts/west_orchard.gd").mount(landmark_root)
 	preload("res://scripts/site_repairs.gd").install(landmark_root)
+	var clinic:=preload("res://scripts/west_clinic.gd").new()
+	clinic.name="WestClinic"
+	landmark_root.add_child(clinic)
 	var verge := landmark_root.get_node("CampusVerge")
 	var gate := preload("res://scripts/school_gate.gd").new()
 	gate.name="SchoolGate"
@@ -469,7 +477,11 @@ func _ready() -> void:
 			add_child(placeholder)
 			placeholder.look_at(placeholder.position + ARRIVAL_FACING * 35.0)
 			placeholder.make_current()
-		if DisplayServer.get_name() != "headless":
+		if OS.has_feature("web") and JavaScriptBridge.get_interface("Kamome") != null and player != null:
+			var browser := preload("res://scripts/kamome_web.gd").new()
+			browser.name = "KamomeWeb"
+			add_child(browser)
+		elif DisplayServer.get_name() != "headless":
 			_make_hud(player)
 	else:
 		_capture.call_deferred(capture_path, capture_port_only)

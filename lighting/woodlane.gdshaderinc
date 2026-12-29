@@ -2,10 +2,13 @@
 // approaches and office. B: worn leaves on the ForestPass path. A: outdoor
 // soil influence, filtered in world coordinates. No extra surface or blocker.
 uniform sampler2D woodlane:filter_linear_mipmap,repeat_disable;
-vec4 wood_soil(vec3 p, vec3 normal, float d_root, float range_d){
+vec4 wood_soil_local(vec3 p, vec3 normal, float d_root, float range_d, float reclaim){
     if(p.x< -323.||p.x> -23.||p.z<48.||p.z>148.) return vec4(0.);
     vec2 uv=((p.xz+vec2(323.,-48.))*5.+vec2(.5))/vec2(1501.,501.);
     vec4 guide=texture(woodlane,uv);
+    // Reclaim the red street mask only. Keep all stairs, field mouths,
+    // the ForestPass branch and the original orchard ground shadow.
+    guide.r*=1.-reclaim;
     if(guide.a<.003) return vec4(0.);
     vec2 border=min(uv,1.-uv)*vec2(300.,100.);
     float border_mix=smoothstep(0.,5.,min(border.x,border.y))*smoothstep(2.4,3.75,p.y);
@@ -41,3 +44,7 @@ vec4 wood_soil(vec3 p, vec3 normal, float d_root, float range_d){
     return vec4(colour,guide.a*border_mix);
 }
 
+
+vec4 wood_soil(vec3 p, vec3 normal, float d_root, float range_d){
+    return wood_soil_local(p,normal,d_root,range_d,0.);
+}

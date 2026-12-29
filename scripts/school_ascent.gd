@@ -59,44 +59,80 @@ var remains := PackedFloat32Array()
 var route_note := ""
 var scan_timeout := 0.
 var _atlas_search := false
+var _school_source := -1 # 0 = northern shore (13), -1 = no local guidance
+var _school_left := 0.
 
 func _init() -> void:
 	guiding="--harbor=schoolwalk" in OS.get_cmdline_user_args() or "--harbor=poolside" in OS.get_cmdline_user_args()
 	for p in preload("res://assets/village/school_grade.json").data.route:
 		route.append(Vector3(p[0],p[1],p[2]))
-	# school_grade includes the residential approach and the real gate handle.
-	remains.resize(route.size())
-	for i in range(route.size()-2,-1,-1):
-		remains[i]=remains[i+1]+route[i].distance_to(route[i+1])
+	remains=_to_gate(route)
+
+func _to_gate(line:PackedVector3Array)->PackedFloat32Array:
+	var distances:=PackedFloat32Array()
+	distances.resize(line.size())
+	for i in range(line.size()-2,-1,-1):
+		distances[i]=distances[i+1]+line[i].distance_to(line[i+1])
+	return distances
+
+# Project onto the real 3D path even when surveyed vertices are far apart.
+# Result = (metres off course, segment start index, fractional progress).
+func _match_school(here:Vector3,line:PackedVector3Array)->Vector3:
+	var best:=INF
+	var idx:=0
+	for i in range(line.size()-1):
+		var foot:=Geometry3D.get_closest_point_to_segment(here,line[i],line[i+1])
+		var d:=here.distance_squared_to(foot)
+		if d<best:
+			best=d
+			idx=i
+	var span:=line[idx+1]-line[idx]
+	var t:=clampf((here-line[idx]).dot(span)/maxf(.000001,span.length_squared()),0.,1.)
+	return Vector3(sqrt(best),idx,t)
+
+func _school_target(here:Vector3)->Vector3:
+	# 09: the green north approach is the only signed school walk.
+	# The ferry and residential streets remain ordinary walkable ground.
+	var line:=route
+	var mark:=_match_school(here,line)
+	if mark.x>25.:
+		_school_source=-1
+		_school_left=0.
+		return Vector3.INF
+	_school_source=0
+	var i:=int(mark.y)
+	var foot:=line[i].lerp(line[i+1],mark.z)
+	_school_left=mark.x+remains[i+1]+foot.distance_to(line[i+1])
+	if mark.x>3.:return foot
+	# Preserve the north approach's turn cadence and sprint lookahead.
+	var ahead:=2.4
+	var turn_reach:=.85
+	for j in range(i+1,line.size()):
+		var length_m:=foot.distance_to(line[j])
+		if length_m>ahead:return foot.lerp(line[j],ahead/length_m)
+		if j+1<line.size() and here.distance_to(line[j])>turn_reach:
+			var before:=line[j-1].direction_to(line[j])
+			if before.dot(line[j].direction_to(line[j+1]))<.74:return line[j]
+		ahead-=length_m
+		foot=line[j]
+	return line[-1]
 
 func _guide(delta:float) -> String:
-	if not guiding or route.size()<3: return ""
+	if not guiding:return ""
 	scan_timeout-=delta
 	if scan_timeout>0.:return route_note
 	scan_timeout=.12
-	var best:=INF
-	var match_index:=0
 	var here:=player.global_position
-	for i in route.size():
-		var d:=here.distance_squared_to(route[i])
-		if d<best:
-			best=d
-			match_index=i
-	if best>625.:
-		route_note="M 查看上学路    ·    G 收起"
+	var target:=_school_target(here)
+	if not target.is_finite():
+		route_note="M 查看北岸路线    ·    G 收起"
 		return route_note
-	var to:=match_index
-	if best<16.:
-		while to<route.size()-1 and route[to].distance_to(here)<5.:
-			to+=1
-	if remains[match_index]<2.5 and best<15.:
-		guiding=false
-		return "校门按 E 打开 · 泳池在进门左侧"
-	var face:=player.global_basis.inverse()*(route[to]-here)
+	# The real gate sensor, not a distance estimate, is responsible for E.
+	var face:=player.global_basis.inverse()*(target-here)
 	var bearing:=atan2(face.x,-face.z)
 	var compass:=["↑","↗","→","↘","↓","↙","←","↖"]
 	var arrow:String=compass[posmod(roundi(bearing/(PI/4.)),8)]
-	route_note="%s  学校   %d m    ·    G 收起"%[arrow,roundi(sqrt(best)+remains[match_index])]
+	route_note="%s  学校   %d m    ·    G 收起"%[arrow,roundi(_school_left)]
 	return route_note
 
 var hint := Label.new()
@@ -147,13 +183,14 @@ func _ready() -> void:
 	player.photo_mode_changed.connect(func(on:bool): _hidden_for_picture=on)
 
 func _allowed() -> bool:
-	return not player.get("is_flying") and not cape.get("active") and not (_atlas and _atlas.visible) and not _hidden_for_picture and not player.get("is_photo_mode") and (player.get("_is_headless") or Input.mouse_mode==Input.MOUSE_MODE_CAPTURED)
+	return not player.get("is_flying") and not cape.get("active") and not (_atlas and _atlas.visible) and not _hidden_for_picture and not player.get("is_photo_mode") and not player.get("web_blocked") and (player.get("_is_headless") or player.get("web_touch") or Input.mouse_mode==Input.MOUSE_MODE_CAPTURED)
 
 func _input(event:InputEvent) -> void:
 	if not event is InputEventKey:
 		return
 	if event.physical_keycode==KEY_G and event.pressed and not event.echo and _allowed() and not active:
 		guiding=not guiding
+		_school_source=-1
 		scan_timeout=0.
 		get_viewport().set_input_as_handled()
 		return
@@ -178,12 +215,18 @@ func _nearest(pos:Vector3)->int:
 	return found
 
 func _link_note(pos:Vector3)->String:
+	# An inbound visitor has not reached the physical handle yet. Never send
+	# them back downhill. Preserve downhill descriptions with G off, and all
+	# indoor/pool prompts. Marker 11 (the actual gate) always wins over these.
+	if guiding and pos.z>20. and pos.z<22.5 and absf(pos.x+8.35)<3.18 and absf(pos.y)<.4:
+		if gate.opening:return "校门开启中"
+		if gate.open:return "穿过校门 · 进门左边是泳池"
 	if pos.z>21.75 and pos.z<33.48 and pos.x>-16.2 and pos.x<-4.8 and absf(pos.y)<3.49:
-		return "右转沿泳池挡墙下坡 · 前方是村子"
+		return "" if guiding else "右转沿泳池挡墙下坡 · 前方是村子"
 	if pos.x< -16.2 and pos.x> -44.3 and pos.z>28.55 and pos.z<35.1 and pos.y<.5 and pos.y> -7.3:
-		return "上层是泳池 · 沿墙走到坡下住宅"
+		return "" if guiding else "上层是泳池 · 沿墙走到坡下住宅"
 	if pos.x > -14. and pos.x < -7.3 and pos.z>13. and pos.z<25.5 and pos.y<.55:
-		return "池畔铁网  ·  靠近网中段翻越"
+		return "" if guiding and pos.z>20. else "池畔铁网  ·  靠近网中段翻越"
 	if pos.x < -14. and pos.x> -44.3 and pos.z<28.54 and pos.z>5. and pos.y<.56:
 		if pos.z>12.03 and pos.x> -17.4: return _to(pos,Vector2(-15.50,11.817),"绕过泳池短边")
 		if pos.x> -36.77:return _to(pos,Vector2(-37.27,11.781),"沿池边去最左的白屋")
@@ -197,7 +240,7 @@ func _link_note(pos:Vector3)->String:
 			if pos.z< -10.873:return _to(pos,Vector2(-23.,-10.5),"下到连廊上方的屋檐")
 		return _to(pos,Vector2(-10.42,-10.50),"沿后连廊到木校舍")
 	if pos.x>4.43 and pos.x<12.77 and pos.y>7.7 and pos.y<9.65 and pos.z> -15.4 and pos.z< -3.27:
-		if pos.x<7.693 and pos.z< -7.6:return _to(pos,Vector2(8.017,-9.16),"进入秘密基地 · 桌在左边柜前")
+		if pos.x<7.693 and pos.z< -7.6:return _to(pos,Vector2(8.017,-9.16),"进入学校阁楼 · 桌在左边柜前")
 		if (pos.z< -5.832 or pos.z> -5.242) and pos.x>6.056:return _to(pos,Vector2(7.979,-5.57),"沿木箱旁的走道到隔壁窗")
 		return _to(pos,Vector2(4.811,-5.57),"走上木台 · 到邻窗看海")
 	if pos.x > -9.6 and pos.x < 33. and pos.z< -3.3 and pos.z> -13. and pos.y>6.:
@@ -242,6 +285,12 @@ func _physics_process(delta:float) -> void:
 		request=false
 		return
 	var local:=here
+	# Stop outdoor navigation only after actually crossing the open gate.
+	# Starting directly beside the pool must not disable its own tutorial.
+	if guiding and _school_source>=0 and gate.open and local.z<20. and local.z>16. and absf(local.x+8.35)<3.2 and absf(local.y)<.6:
+		guiding=false
+		_school_source=-1
+		scan_timeout=0.
 	marker=11 if gate.can_request(local) else (10 if at_sash else _nearest(local))
 	reminder-=delta
 	var note:=""

@@ -24,6 +24,8 @@ static func _kura_side(parent:Node3D)->void:
 	if yard==null or yard.has_node("WestKuraStep"):return
 	var root:=StaticBody3D.new()
 	root.name="WestKuraStep"
+	# A02 · 05: keep the west turning stone at the translated doorway.
+	root.position=Vector3(3.67,0.,-.5)
 	var stone:=BoxMesh.new()
 	stone.size=Vector3(.683,.148,.759)
 	var ashlar:=MeshInstance3D.new()
@@ -42,10 +44,13 @@ static func _kura_side(parent:Node3D)->void:
 	var hull:=ConvexPolygonShape3D.new()
 	var shape:=CollisionShape3D.new()
 	var pts:=PackedVector3Array()
+	# Keep the west turn continuous; do not leave a vertical stop on its front.
 	for xx:float in [-6.125,-4.963,-3.237]:
 		for zz:float in [-3.53,-4.424]:
 			pts.append(Vector3(xx,-.003 if xx<-6. else .289,zz))
 			pts.append(Vector3(xx,-.087,zz))
+		pts.append(Vector3(xx,-.003,-2.931))
+		pts.append(Vector3(xx,-.087,-2.931))
 	hull.points=pts
 	shape.shape=hull
 	root.add_child(shape)
