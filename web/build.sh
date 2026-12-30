@@ -19,7 +19,7 @@ from pathlib import Path
 from shutil import copy2
 import sys,hashlib,filecmp
 stage=Path(sys.argv[1])
-assert hashlib.sha256(Path('assets/village/Seawall.glb').read_bytes()).hexdigest()=='9164e1280728f2ecb0de6b3b47269ec827e95c70358a76065df087d2c63a087e','Unexpected Seawall.glb; expected the validated 0.4 release coastline'
+assert hashlib.sha256(Path('assets/village/Seawall.glb').read_bytes()).hexdigest()=='9164e1280728f2ecb0de6b3b47269ec827e95c70358a76065df087d2c63a087e','Unexpected Seawall.glb; expected the validated 0.4.1 release coastline'
 from web.source_id import runtime_files, source_id
 files=set(runtime_files())
 stage=stage.resolve()
@@ -37,7 +37,7 @@ for p in sorted(files):
  elif not target.exists() or not filecmp.cmp(p, target, shallow=False):copy2(p,target)
 (stage.parent/'source-id.txt').write_text(source_id()+'\n')
 raw=Path('project.godot').read_text()
-assert 'config/version="0.4"' in raw
+assert 'config/version="0.4.1"' in raw
 raw=raw.replace('[application]','[application]\nboot_splash/show_image=false\nboot_splash/bg_color=Color(0.07, 0.19, 0.24, 1)\nrun/max_fps=60')
 raw=raw.replace('window/stretch/mode="canvas_items"','window/stretch/mode="disabled"\nwindow/handheld/orientation=6\nwindow/dpi/allow_hidpi=false\n\n[input_devices]\npointing/emulate_mouse_from_touch=false\npointing/emulate_touch_from_mouse=false')
 # Five imported camp, orchard and boar textures need a mobile fallback.

@@ -362,6 +362,13 @@ func _draw() -> void:
 	if player.get_parent().has_node("Landmarks/HarborRidgeStudy"):
 		var high:Dictionary=preload("res://assets/village/harbor_ridge_study.json").data
 		for tread in [high.slit,high.turn,high.saddle,high.court,high.back_lane,high.court_join]:route(tread,1.65,Color("fbdf9c"))
+		var left_court:Dictionary=high.left_lane
+		for site in left_court.homes:
+			var footprint:=PackedVector2Array()
+			for pt in site:footprint.append(xy(pt[0],pt[1]))
+			draw_colored_polygon(footprint,Color("765e50"))
+		route(left_court.axis,1.62,Color("fbdf9c"))
+		for stoop in left_court.aprons:route(stoop,1.,Color("c1b49c"))
 		var terrace:Dictionary=high.terraces
 		for site in terrace.homes:
 			var shape10:=PackedVector2Array()

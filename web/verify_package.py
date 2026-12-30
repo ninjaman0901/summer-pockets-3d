@@ -15,8 +15,8 @@ with zipfile.ZipFile(package) as z:
  assert all(re.fullmatch(r'(index\.html|_headers|404\.html|icon\.svg|NOTICE\.txt|static/(?:engine|atlas|island)-[a-f0-9]{16}\.(?:css|js)|pkg/(?:pck|wasm)-[a-f0-9]{20}\.bin)',f) for f in names),names
  html=z.read('index.html').decode()
  manifest=json.loads(re.search('<script type="application/json" id="manifest">([^<]+)</script>',html).group(1))
- assert manifest['version']=='0.4' and re.fullmatch('[a-f0-9]{64}',manifest['source'])
- assert '<title>鸟白岛 · 海岬漫游 · v0.4</title>' in html and 'v0.3' not in html
+ assert manifest['version']=='0.4.1' and re.fullmatch('[a-f0-9]{64}',manifest['source'])
+ assert '<title>鸟白岛 · 海岬漫游 · v0.4.1</title>' in html and 'v0.3' not in html
  from source_id import source_id
  assert source_id()==manifest['source'], 'This release does not match the current source tree.'
  print('RELEASE',manifest['version'],'source SHA256',manifest['source'])

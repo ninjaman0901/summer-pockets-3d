@@ -6,6 +6,11 @@ static func dress(node:Node3D)->void:
 	var paint:={}
 	for child in node.find_children("*","MeshInstance3D",true,false):
 		var part:=child as MeshInstance3D
+		# The cape's sandy descent already has continuous terrain and collision.
+		# Retire only its four cosmetic paving meshes, never the coastal guard.
+		if node.name == &"CapeForest" and part.name in [&"SandSlip", &"SandLip_0", &"SandLip_1", &"SandLip_end"]:
+			part.hide()
+			continue
 		var group:=String(part.name).get_slice("_",0)
 		var face:int={"Surf":0,"Form":1,"Fill":2,"Shoulder":2,"Pipes":3,"Lines":3,"Pine":3,"Stone":4}.get(group,3)
 		if group in ["SandSlip","SandLip"]:face=5

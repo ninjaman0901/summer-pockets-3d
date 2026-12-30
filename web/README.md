@@ -1,4 +1,4 @@
-# 鸟白岛 · 触屏与 Web 导出 0.4
+# 鸟白岛 · 触屏与 Web 导出 0.4.1
 
 本目录为 Godot 4.4.1 原岛屿场景的浏览器外壳，实际地图、地形、角色碰撞与交互仍在原项目里。桌面原生版启动方式不变。没有把项目证明图、工程原稿、动画原片或原作音频作为网页素材。
 
@@ -27,7 +27,7 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory exports/pages
 在本机打开 `http://127.0.0.1:8080/?start=portterrace`。手机需通过 HTTPS 访问发布站点，支持 WebGL 2、WebAssembly、Pointer Events 及 gzip DecompressionStream。初次游戏资源下载约 160 MiB，建议使用 Wi-Fi。首屏可见进度；如设备内存紧张，关闭其他标签页，进入菜单选择「流畅」。不含离线模式。
 
 - `web/build.sh` 仅把运行所需文件复制到隔离的 `exports/engine/stage`。也可设 `KAMOME_WORK` 和 `KAMOME_RELEASE` 两个独立、可写的绝对路径，分别替代默认的 `exports/engine` 和 `exports/pages`。不要指向工程根目录、用户资料或已有其他文件的目录。发现过期输入时，切换到干净的构建目录。
-- Web 导出使用 [Godot 的单线程模板](https://docs.godotengine.org/en/4.4/tutorials/export/exporting_for_web.html)，同时提供 ETC2 和 S3TC 纹理；构建暂存区单独调整触控映射、窗口及阴影，不改桌面版存档目录或启动方式。版本 0.4 保留手感设置 `kamome.look`、`kamome.quality`。校区引导只指向仍可走的北岸校路。
+- Web 导出使用 [Godot 的单线程模板](https://docs.godotengine.org/en/4.4/tutorials/export/exporting_for_web.html)，同时提供 ETC2 和 S3TC 纹理；构建暂存区单独调整触控映射、窗口及阴影，不改桌面版存档目录或启动方式。版本 0.4.1 保留手感设置 `kamome.look`、`kamome.quality`。校区引导只指向仍可走的北岸校路。
 - 构建检查海堤文件、港后 14 户、校区附属构件脚本、食堂、神社及灯塔坡岸模型、地图 29 个落点及其 ID。页面中的 `manifest.source` 应与 `python3 web/source_id.py` 一致。它是运行输入的 SHA-256 指纹，不是 Git 提交号或整个 ZIP 的校验码；导出环境差异可造成包字节不同。不要在更新实际地形或模型后跳过验证。
 - 构建脚本自动执行 `verify_package.py`。它复原 WASM 和 PCK，校验压缩前后分片及 Godot 导出文件，读取 PCK 内部目录并检查允许发布的运行资源、纹理和关键脚本。每个传输分片以 6 MiB 原始数据为上限；站点文件严格小于 [Cloudflare Pages 的单文件上限](https://developers.cloudflare.com/pages/platform/limits/)。
 - 只部署 `exports/pages/` 的内容或 `exports/pages.zip`，包括 `_headers` 和 `NOTICE.txt`。不上传工程、暂存区、导出原件、测试资料或生成的 `pages.files.json` 明细。网页仅在同源缓存验证通过的分片，存储不可用时回退到 HTTP 缓存。不要把这个压缩包当桌面工程备份。

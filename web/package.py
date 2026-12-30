@@ -26,7 +26,7 @@ def chunk(b):
 from source_id import source_id
 fingerprint=source_id()
 assert (out.parent/'source-id.txt').read_text().strip()==fingerprint, 'Sources changed after staging. Rebuild to keep the binary and map together.'
-manifest={'version':'0.4','source':fingerprint}
+manifest={'version':'0.4.1','source':fingerprint}
 for ext in ('wasm','pck'):
  raw=(out/f'game.{ext}').read_bytes()
  assert raw.startswith(b'\0asm' if ext=='wasm' else b'GDPC')
@@ -126,6 +126,10 @@ def atlas():
  path(ep['rise']);path(ep['final'])
  hill=village('harbor_ridge_study')
  for k in ['slit','turn','saddle','court','back_lane','court_join']:path(hill[k])
+ left_lane=hill.get('left_lane',{})
+ if left_lane:
+  path(left_lane['axis'])
+  many(left_lane['aprons'])
  terrace=hill['terraces']
  assert terrace['version']==10 and len(terrace['plots'])==14
  path(terrace['axis']);path(terrace['bend']);many(terrace['aprons'])
@@ -137,7 +141,7 @@ def atlas():
  houses=[point(row['p']) for row in village('hamlets')]+[point(row[:3]) for row in village('dock_homes')]
  houses+=[point([row['x'],row['z']]) for row in lots['lots']+village('woven')['lots']]
  houses+=[point(row[:2]) for row in ep['houses']+ep['upper']]
- blocks=[seq(roof) for roof in terrace['homes']+school['homes']]
+ blocks=[seq(roof) for roof in terrace['homes']+left_lane.get('homes',[])+school['homes']]
  pools=[[170-x,365-z,w,h,a] for x,z,w,h,a,_ in g['pools'][1:]]
  return dict(stops=stops,shore=seq(d['shore_curve_xz_y_near_minus_0p82']),reservoir=seq(bank['rim']),paths=paths,pools=pools,trees=trees,houses=houses,blocks=blocks)
 

@@ -36,6 +36,15 @@ static func install(parent: Node3D) -> void:
     preload("res://scripts/anime_landmarks.gd").dress(parish)
     var gardens:Dictionary=preload("res://assets/village/harbor_ridge_study.json").data.terraces
     preload("res://scripts/anime_landmarks.gd")._add_foliage(parish,gardens.sprays)
+    var left := (load("res://assets/village/KatoLeftCourt.glb") as PackedScene).instantiate() as Node3D
+    left.name = &"KatoLeftCourt"
+    parent.add_child(left)
+    preload("res://scripts/anime_landmarks.gd").dress(left)
+    for mesh in left.find_children("*","MeshInstance3D",true,false):
+        if mesh.name in [&"KawaraRoof", &"Stonework"]:
+            (mesh as MeshInstance3D).lod_bias=3.5
+    var left_data:Dictionary = preload("res://assets/village/harbor_ridge_study.json").data.left_lane
+    preload("res://scripts/anime_landmarks.gd")._add_foliage(left,left_data.get("sprays",[]))
     print("PORT_TERRACE mounted meshes=",parish.find_children("*","MeshInstance3D",true,false).size()," bodies=",parish.find_children("*","StaticBody3D",true,false).size())
     print("HARBOR_TERRACE active meshes=",layer.find_children("*","MeshInstance3D",true,false).size()," hulls=",layer.find_children("*","StaticBody3D",true,false).size())
 
@@ -56,7 +65,11 @@ static func protect_study(walks:RefCounted)->void:
     walks.call("add",stair.axis,1.31)
     walks.call("add",stair.bend,1.34)
     for stoop in stair.aprons:walks.call("add",stoop,.92)
+    var left:Dictionary=record.left_lane
+    walks.call("add",left.axis,1.48)
+    for apron in left.aprons:walks.call("add",apron,.92)
     var pads:Array=[record.plate_xz]
+    pads.append_array(left.boxes)
     pads.append_array(stair.boxes)
     pads.append_array(record.get("occupied_frontages",record.empty_reserves))
     for row in pads:
