@@ -15,7 +15,8 @@ with zipfile.ZipFile(package) as z:
  assert all(re.fullmatch(r'(index\.html|_headers|404\.html|icon\.svg|NOTICE\.txt|static/(?:engine|atlas|island)-[a-f0-9]{16}\.(?:css|js)|pkg/(?:pck|wasm)-[a-f0-9]{20}\.bin)',f) for f in names),names
  html=z.read('index.html').decode()
  manifest=json.loads(re.search('<script type="application/json" id="manifest">([^<]+)</script>',html).group(1))
- assert manifest['version']=='0.3' and re.fullmatch('[a-f0-9]{64}',manifest['source'])
+ assert manifest['version']=='0.4' and re.fullmatch('[a-f0-9]{64}',manifest['source'])
+ assert '<title>鸟白岛 · 海岬漫游 · v0.4</title>' in html and 'v0.3' not in html
  from source_id import source_id
  assert source_id()==manifest['source'], 'This release does not match the current source tree.'
  print('RELEASE',manifest['version'],'source SHA256',manifest['source'])
@@ -62,9 +63,11 @@ with zipfile.ZipFile(package) as z:
   for key in ['scripts/kamome_web.gdc','scripts/player_controller.gdc','scripts/main_island.gdc','scripts/school_ascent.gdc','assets/village/Seawall.glb.import','assets/village/ground.glb.import','assets/village/B03_School.glb.import','assets/landmarks/berth.glb.import','assets/village/leaf_ink.dat','assets/village/tide_distance.dat','assets/village/cape_litter.dat']:
    assert key in inventory,key
   assert all(k not in b for k in [b'/home/',b'/private/tmp/',b'/workspace/',b'res://tests/',b'res://proof/',b'res://tools/'])
-  for model in ['HarborRidgeStudy','PortTerrace','WestClinic','KamomeCove','KatoResidence','SouthReach','C02_Dam','C07_Hideout']:
+  for model in ['HarborRidgeStudy','PortTerrace','WestClinic','KamomeCove','KatoResidence','SouthReach','C02_Dam','C07_Hideout','CapeForest','MarinCanteen','CapeShrineHall','CapeLanding']:
    assert 'assets/village/'+model+'.glb.import' in inventory,model
    assert any(f.startswith('.godot/imported/'+model+'.glb-') and f.endswith('.scn') for f in inventory),model
+  for script in ['marin_access','shrine_lattice','cape_landing','school_yard_trim','pool_restroom_trim']:
+   assert 'scripts/'+script+'.gdc' in inventory,script
   for tex in ['CampGrounded_camp_woven','CampGrounded_camp_mineral','CampGrounded_camp_timber','YoungBoar_Bristle grain','WestOrchard_WestBotanyInk']:
    for fmt in ['etc2','s3tc']:
     assert any(f.startswith('.godot/imported/'+tex+'.png-') and f.endswith('.'+fmt+'.ctex') for f in inventory),(tex,fmt)

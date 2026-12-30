@@ -130,6 +130,11 @@ static func dress(node: Node3D) -> void:
 			mats[mode] = mat
 		part.material_override = mats[mode]
 		part.lod_bias = 256. if node.name=="PortHillsideAlleys" and key=="StreetCast" else 12.
+		if node.name == &"PortHillsideAlleys":
+			if key == "KawaraRoof":
+				part.lod_bias = 3.5
+			if key == "Stonework":
+				part.lod_bias = 3.5
 		part.add_to_group("NorthPaint")
 		if key == "LampGlow":
 			part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -228,7 +233,8 @@ static func dress(node: Node3D) -> void:
 				[5.25, 0.50, -4.95, 1.12, 0.98, 1.12, 2.4],
 			])
 		"B02_Shop":
-			# Crisp legible chalk menu on A-frame board + interior wall menus + warm dining hall lighting
+			var access := preload("res://scripts/marin_access.gd").new()
+			access.mount(node)
 			_add_sign(node, "本日\nチャーハン\n親子丼\nかき氷", Vector3(-3.659, 0.53, 2.511), -0.28, 0.00138, Color("f7f3e4"), 56, 2.0)
 			_add_sign(node, "焼\nき\nそ\nば", Vector3(-0.85, 2.24, -4.355), 0.0, 0.0023, Color("1f1812"), 64, -10.0)
 			_add_sign(node, "チ\nャ\n｜\nハ\nン", Vector3(-0.51, 2.24, -4.355), 0.0, 0.0021, Color("1f1812"), 62, -12.0)
@@ -236,9 +242,9 @@ static func dress(node: Node3D) -> void:
 			_add_sign(node, "か\nき\n氷", Vector3(0.17, 2.24, -4.355), 0.0, 0.0025, Color("1f1812"), 66, -8.0)
 			_add_sign(node, "定\n食", Vector3(0.51, 2.24, -4.355), 0.0, 0.0027, Color("1f1812"), 68, -6.0)
 			_add_sign(node, "ラ\n｜\nメ\nン", Vector3(0.85, 2.24, -4.355), 0.0, 0.0023, Color("1f1812"), 64, -10.0)
-			_add_interior_light(node, Vector3(0.65, 2.48, -1.40), 9.0, Color("ffe8c0"), 1.00)
-			_add_interior_light(node, Vector3(3.15, 2.48, -1.40), 7.5, Color("ffe8c0"), 0.85)
-			_add_interior_light(node, Vector3(-2.60, 2.48, -1.80), 7.5, Color("ffdfb0"), 0.95)
+			_add_interior_light(node, Vector3(0.10, 2.54, -1.81), 7.1, Color("fff3e1"), 0.68)
+			_add_interior_light(node, Vector3(2.76, 2.54, -0.19), 7.2, Color("fff0d8"), 0.70)
+			_add_interior_light(node, Vector3(-3.27, 2.54, -1.40), 6.9, Color("fff2e7"), 0.62)
 			_add_night_lamp(node, Vector3(-1.00, 1.85, 2.85), 8.5, Color("ffdc96"))
 			_add_night_lamp(node, Vector3(2.65, 1.75, 2.85), 7.5, Color("ffd78a"))
 			_add_foliage(node, [

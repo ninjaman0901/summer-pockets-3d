@@ -69,23 +69,23 @@ const QUAY_STARTS := {
 	"forestwest":[Vector3(-277.,4.2,70.),Vector3(-275.,6.35,79.2),65.],
 	# The harbor grade, footpaths, and single A02 compound are one playable build.
 	"ridgeview":[Vector3(23.,2.02,5.),Vector3(13.,6.35,5.),65.],
-	"ridgepass":[Vector3(-45.59,12.49,3.05),Vector3(-45.59,13.95,-6.95),65.],
+	"ridgepass":[Vector3(-45.59,12.369,3.05),Vector3(-45.59,13.829,-6.95),65.],
 	"ridgeslot":[Vector3(-45.63,12.55,-7.1),Vector3(-55.63,14.58,-6.59),65.],
 	"ridgegate":[Vector3(-95.82,18.84,-19.8),Vector3(-101.62,20.31,-19.49),65.],
 	"ridgebench":[Vector3(-85.0,17.92,-13.67),Vector3(-75.69,17.18,-9.9),65.],
-	"ridgewest":[Vector3(-174.0,19.5,-12.0),Vector3(-164.0,20.56,-12.25),65.],
+	"ridgewest":[Vector3(-174.0,19.371,-12.0),Vector3(-164.0,20.431,-12.25),65.],
 	"marinaview": [Vector3(76.21699,2.04,-5.66214),Vector3(69.34647,3.48282,-19.98987),65.],
-	"hideout": [Vector3(-115.5,35.68,136.2),Vector3(-108.5,37.3,135.8),62.],
-	"hideoutin": [Vector3(-107.2,36.05,135.6),Vector3(-104.5,37.1,135.4),65.],
+	"hideout": [Vector3(-115.5,35.725,136.2),Vector3(-108.5,37.3,135.8),62.],
+	"hideoutin": [Vector3(-107.2,36.055,135.51),Vector3(-104.5,37.1,135.4),65.],
 	"kato":[Vector3(-95.8,18.77,-19.8),Vector3(-100.2,20.5,-20.2),52.],
 	"canteen": [Vector3(-12.5,4.30,52.8),Vector3(-18.5,5.85,48.2),56.],
 	"naruseshrine": [Vector3(-102.5,34.05,208.2),Vector3(-105.0,36.2,199.5),54.],
 	"shrinesteps": [Vector3(-99.1,29.13855,220.0),Vector3(-102.0,35.6,210.0),56.],
-	"shrinesanctuary": [Vector3(-104.8,34.86,200.2),Vector3(-105.9,36.1,196.2),64.],
+	"shrinesanctuary": [Vector3(-104.82,34.85,200.15),Vector3(-105.9,36.1,196.2),64.],
 	"katoliving":[Vector3(-108.425, 19.21, -14.82),Vector3(-110.325, 20.2, -16.02),65.],
 	"katokura":[Vector3(-105.33, 19.19, -27.7),Vector3(-105.53, 20.4, -30.3),65.],
 	"canteeninside": [Vector3(-18.8,4.29,48.0),Vector3(-22.2,5.65,48.5),65.],
-	"towerfoot":[Vector3(-69.32,4.67,320.15),Vector3(-69.32,6.06,323.45),65.],
+	"towerfoot":[Vector3(-69.32,4.520,320.15),Vector3(-69.32,5.910,323.45),65.],
 	"towerlight":[Vector3(-69.33,15.17,324.54),Vector3(-69.3,16.71,337.9),66.],
 	"shopdoor":[Vector3(23.859497357,3.340000000,248.273010352),Vector3(20.933927320,4.650000000,245.770303825),65.],
 	"oldhouse":[Vector3(-95.9,18.84,-19.28),Vector3(-102.4,20.48,-19.69),63.],
@@ -131,14 +131,14 @@ const QUAY_STARTS := {
 	"schoolmusic": [Vector3(-322.00,29.80,-139.20),Vector3(-331.00,31.10,-139.50),65.],
 	"reservoir": [Vector3(-551.,6.68,-265.8),Vector3(-546.,7.5,-288.),58.],
 	"basinfork": [Vector3(-544.415,4.573,-239.9),Vector3(-551.,7.10,-248.),63.],
-	"schoolwood": [Vector3(-274.,26.7,-121.8),Vector3(-272.,29.5,-111.),64.],
-	"schoolwoodside": [Vector3(-256.8,26.55,-124.3),Vector3(-247.8,29.1,-120.3),65.],
+	"schoolwood": [Vector3(-274.,26.513,-121.8),Vector3(-272.,29.313,-111.),64.],
+	"schoolwoodside": [Vector3(-256.8,26.433,-124.3),Vector3(-247.8,28.983,-120.3),65.],
 	"weirwest": [Vector3(-329.,4.43,-78.),Vector3(-323.6,6.7,-82.7),65.],
-	"coppice": [Vector3(-95.78,6.363,285.94),Vector3(-104.61,5.76,296.52),65.],
+	"coppice": [Vector3(-95.78,6.40,285.94),Vector3(-104.61,5.76,296.52),65.],
 	"strand": [Vector3(-50.,.82,317.9),Vector3(-51.81,4.26,306.17),65.],
 	"westwood": [Vector3(-112.80,3.146,298.56),Vector3(-102.60,6.16,294.14),65.],
 	"seawallview": [Vector3(-498.22570,2.13033,-213.49418),Vector3(-508.18139,3.28006,-214.42935),65.0],
-	"seawall": [Vector3(-585.67939,2.30169,-206.99235),Vector3(-594.7342,3.50454,-202.74911),65.],
+	"seawall": [Vector3(-585.67939,2.17269,-206.99235),Vector3(-594.7342,3.37554,-202.74911),65.],
 	"crate": [Vector3(-305.7800,34.4690,-136.3700),Vector3(-306.2700,35.5300,-140.1500),65.],
 	"steps":[Vector3(-291.22000,10.07123,-219.91000),Vector3(-292.82000,9.78123,-227.41000),68.0],
 	"bayfork": [Vector3(105.700000000,2.638000000,58.400000000),Vector3(108.830000000,5.283000000,65.920000000),65.],
@@ -189,7 +189,7 @@ const QUAY_STARTS := {
 	"low": [Vector3(58.673236448,13.407000000,204.346552830),Vector3(75.591621703,8.490000000,219.951290584),56.],
 	"shrine": [Vector3(-102.94,34.03,206.71),Vector3(-69.32,31.,323.53),50.5],
 	"coastal": [Vector3(-53.81,4.19,211.4),Vector3(-50.2,5.64,225.),56.],
-	"light": [Vector3(-51.88,3.29,303.44),Vector3(-58.39136,6.23,322.3504),74.],
+	"light": [Vector3(-52.1,3.38743,307.5),Vector3(-70.7514,10.1,324.147),58.],
 	"tower": [Vector3(-65.3,4.53,317.32),Vector3(-69,10,323)],
 	"arrival": [SPAWN,Vector3(-34,16,1)],
 	"gate": [Vector3(37,2.06,-12.8),Vector3(51,6.3,4.8)],
@@ -337,13 +337,13 @@ func _ready() -> void:
 			# Upgrade the ONE canonical hilltop shrine Haiden & courtyard with anime karahafu + walkable Inner Sanctuary
 			var hall_scene := _asset("res://assets/village/CapeShrineHall.glb")
 			if hall_scene != null:
-				for old_key in ["Haiden","Pillars","Cap","Lattice","Sill","ShrineRoof","Saisen","Bell","BellRope","Step","Torii","Kasagi","Nuki","Plaque","Shimenawa","Shide","StoneBase"]:
+				for old_key in ["Haiden","Pillars","Cap","Lattice","Sill","ShrineRoof","Saisen","Bell","BellRope","Step","Torii","Kasagi","Nuki","Plaque","Shimenawa","Shide","StoneBase","Toro"]:
 					var old_mesh := node.find_child(old_key, true, false) as Node3D
 					if old_mesh:
 						old_mesh.hide()
 				for body in node.find_children("*", "StaticBody3D", true, false):
 					var bn := String(body.name)
-					if bn.begins_with("Haiden") or bn.begins_with("Saisen"):
+					if bn.begins_with("Haiden") or bn.begins_with("Saisen") or bn in ["Lamp", "Lamp-colonly"]:
 						body.queue_free()
 					elif bn.begins_with("@StaticBody3D@"):
 						var cs := body.find_child("*", true, false) as CollisionShape3D
@@ -355,6 +355,7 @@ func _ready() -> void:
 				hall_scene.position = Vector3(-102.0, 34.0, 210.0)
 				hall_scene.rotation.y = atan2(0.2766211197136957, 0.9609790612330433)
 				preload("res://scripts/anime_landmarks.gd").dress(hall_scene)
+				hall_scene.add_child(preload("res://scripts/shrine_lattice.gd").new())
 				node.add_child(hall_scene)
 		if item[0] in ["LaneGrade","LaneUpper","LaneLower","LaneHamlet","LaneWharf"]:
 			var planting:=ShaderMaterial.new()
@@ -417,6 +418,7 @@ func _ready() -> void:
 		if item[0] in ["NorthRevival","OExtension","OShortcut"]:
 			preload("res://scripts/o_arrival.gd").dress(node)
 		landmark_root.add_child(node)
+	preload("res://scripts/cape_landing.gd").install(landmark_root,terrain)
 	preload("res://scripts/village.gd").place(landmark_root)
 	preload("res://scripts/harbor_ridge.gd").install(landmark_root)
 	preload("res://scripts/living_collars.gd").install(landmark_root)
@@ -550,7 +552,7 @@ func _hint(player:Node3D) -> String:
 	var lens := get_node_or_null("CapeView")
 	if lens and lens.active:
 		if lens.index==9:
-			return "Esc  Back to marina lawn	T  Light	 M  Map	 H  Photo"
+			return "Esc  Back to marina lawn     T  Light     M  Map     H  Photo"
 		if lens.index==8:
 			return "Esc  Return to the seawall     T  Light     M  Map     H  Photo"
 		if lens.index==7:

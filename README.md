@@ -1,10 +1,10 @@
-# 鸟白岛 3D 漫游 · Summer Pockets v0.3
+# 鸟白岛 3D 漫游 · Summer Pockets v0.4
 
-**[打开网页版](https://kamome.eu.cc/)** · [从港后坡村开始](https://kamome.eu.cc/?start=portterrace) · [版本说明与复测](docs/release-0.3.md) · [构建手机版](web/README.md)
+**[打开网页版](https://kamome.eu.cc/)** · [从食堂开始](https://kamome.eu.cc/?start=canteen) · [v0.4 导览与复测](docs/release-0.4.md) · [构建手机版](web/README.md)
 
 手机上用左侧摇杆走路，右侧拖动转向，从地图选择 29 个起点。浏览器需要支持 WebGL 2；首次进入要下载岛屿资源，建议使用 Wi-Fi。
 
-**初次来访**：从渡口登岸，沿住户门前的坡巷走到加藤家。面对院门往右，顺着山肩绕弯，穿过一段近乎平缓的街，再沿两侧都有房子的下坡路回村。这一带新增 14 户住宅外景，平屋和两层楼各 7 户。街巷的连接与模型距离是漫游设计，并非原作测绘。
+**v0.4 推荐走法**：从暖帘外走进 **まりん食堂**，坐席旁能看见灰色下墙和格窗。绕过双层柜台，回身看厨房和窗桌。再到[鸣濑神社](https://kamome.eu.cc/?start=shrine)，转身从两侧狛犬之间走向拜殿。最后去[海岬沙口](https://kamome.eu.cc/?start=strand)，从沙滩回看灯塔下两层弧形石墙。
 
 基于 **Godot 4.4.1** 制作的非官方、非商业性质《Summer Pockets》鸟白岛（鳥白島）全岛 3D 漫游与室内探索复刻工程。所有 3D 场景、着色器与脚本均独立自建，不包含任何原作官方素材。
 
@@ -22,9 +22,25 @@ bash run-summer-pockets.sh           # 从港口码头出发漫游全岛
 bash run-cape-forest.sh              # 海岬与林下视角启动
 ```
 
-**常用操作**：`WASD` 移动、`Shift` 跑步、`F` 切换步行/自由飞览（飞行中 `Space`/`Ctrl` 升降）、`V` 整岛俯览、`G` 切换北岸上学路指引、`M` 导览图、`T` 切换白天/日落/星夜、`E` 交互（开门/推窗/攀爬）、`H` 隐藏界面拍照、`Esc` 释放鼠标。
+**常用操作**：`WASD` 移动、`Shift` 跑步、`F` 切换步行/自由飞览（飞行中 `Space`/`Ctrl` 升降）、`V` 整岛俯览、`L` 灯塔观景（外景、回廊）、`J` 海坡观景（海面、弯道、坡路），重复按同一键切换，或按 `Esc` 返回步行视角。
 
-## v0.3 漫游路线
+`G` 切换北岸上学路指引、`M` 导览图、`T` 切换白天/日落/星夜、`E` 交互（开门/推窗/攀爬）、`H` 隐藏界面拍照、`Esc` 释放鼠标。
+
+## v0.4 快速入口
+
+| 地点 | 桌面版启动命令 | 观察位置 |
+|---|---|---|
+| まりん食堂 | `bash run-cape.sh 38` | 门外进入，绕到柜台侧面看后厨。 |
+| 鸣濑神社 | `bash run-cape.sh 40` | 从石阶上行看整个拜殿；用 39 从院前开始。 |
+| 灯塔岬 | `bash run-cape.sh 7` | 沿窄灰路向前，左支可下沙滩。 |
+| 校园 | `bash run-cape.sh 16` | 从泳池铁网附近看更衣区旁的标牌和通风口；用 15 看操场器械。 |
+
+参阅 [v0.4 版本说明](docs/release-0.4.md) 了解网页入口、验证范围及构建方式。
+
+## 既有漫游路线（[v0.3 说明](docs/release-0.3.md)）
+
+> **[港后坡村](https://kamome.eu.cc/?start=portterrace)**
+> 从渡口登岸，沿住户门前的坡巷走到加藤家。面对院门往右，顺着山肩绕弯，穿过一段近乎平缓的街，再沿两侧都有房子的下坡路回村。坡村这一带有 14 户住宅外景，平屋和两层楼各 7 户。街巷的连接与模型距离是漫游设计，并非原作测绘。
 
 > **加藤家街区**
 > 运行 `bash visit-hillside.sh ridgegate`，面朝院门向右，沿门前巷绕过拐角的住宅。到小鸟居外巷口，直行穿两户间的窄口就回到第五排；转向鸟居可回原来的上坡街。不要穿过宅院。原先左侧架高的长条路已收回为林坡；从第五排下方顺短土坡接田路，仍可往西村。
@@ -55,8 +71,8 @@ bash run-cape-forest.sh              # 海岬与林下视角启动
 | **港后坡村** | `portterrace` / `ridgegate` | 山肩缓街、门前巷和顺坡回街的 14 户住宅外景 |
 | **岛内诊所（West Clinic）** | `clinic` | 西村原丁字口、浅土前庭、门厅、木廊与一间双床病房 |
 | **加藤家（Kato Residence）** | `kato` / `katoliving` / `katokura` | 庭院、主屋玄关、起居室、缘侧走廊与后院土藏 |
-| **海之家食堂（Marin Canteen）** | `canteen` / `canteeninside` | 港口旁双层木造食堂，含开放式吧台与室内餐区 |
-| **鸣濑神社（Naruse Shrine）** | `naruseshrine` / `shrinesteps` / `shrinesanctuary` | 石阶、白鸟居、参道、神殿与观景台 |
+| **まりん食堂（Marin Canteen）** | `canteen` / `canteeninside` | 格窗与餐桌、双层柜台和后厨 |
+| **鸣濑神社（Naruse Shrine）** | `naruseshrine` / `shrinesteps` / `shrinesanctuary` | 石阶、石鸟居、参道、拜殿与观景台 |
 | **高山秘密基地（Secret Base）** | `hideout` / `hideoutin` | 沿山路回头弯支径直达的山腰木屋，与学校阁楼分开 |
 | **鸟白岛学校（2 层教学楼 + 阁楼）** | `schoolfoyer` / `schoolclass` / `schoollibrary` / `schoolmusic` / `loft` | 可自由步行的双层教室、图书室、音乐室走廊楼梯与屋顶阁楼 |
 | **久岛鸥森林铁道、洞窟与海盗船海湾** | `kamometrail` / `kamomecave` / `piratecove` / `piratecabin` | 林间歧路、营地与浅塘、旧轨和岩洞；可由海湾沙滩经跳板进入船长室 |
@@ -68,6 +84,8 @@ bash run-cape-forest.sh              # 海岬与林下视角启动
 ---
 
 ## 海岬与林下（前版导览入口）
+
+下表链接为历史机位图，灯塔岬等地的现状以 v0.4 实机为准。
 
 先运行 **`bash run-cape-forest.sh`**。画面正对小艇泊位，是按反馈截图配准的高机位。按 **Esc** 回到岸上，往蓝色门架走；从浮桥回头看，旧泊位的高低两排石墙都能看到。不是另一张地图，也没有把参考图贴上去。
 

@@ -33,7 +33,9 @@ func _ready() -> void:
 	add_child(gallery)
 	_origin_position=visitor.global_position
 	_origin_direction=-ground_eye.global_basis.z
-	_startup_lens=not is_equal_approx(ground_eye.fov,65.)
+	# Eye height and field of view can recover at different times.
+	var pivot:=ground_eye.get_parent() as Node3D
+	_startup_lens=not is_equal_approx(ground_eye.fov,65.) or not is_equal_approx(pivot.position.y,1.65)
 	set_process(_startup_lens)
 	visitor.fly_mode_changed.connect(_restore_lens)
 	var args:=OS.get_cmdline_user_args()
@@ -73,7 +75,7 @@ func _process(delta:float) -> void:
 		var pivot:=ground_eye.get_parent() as Node3D
 		pivot.position.y=move_toward(pivot.position.y,1.65,delta*1.38)
 		ground_eye.fov=move_toward(ground_eye.fov,65.,delta*36.)
-		if is_equal_approx(ground_eye.fov,65.):
+		if is_equal_approx(ground_eye.fov,65.) and is_equal_approx(pivot.position.y,1.65):
 			_restore_lens(false)
 
 func set_view(i:int) -> void:

@@ -26,4 +26,4 @@ static func dress(node:Node3D) -> void:
 				mat.set_shader_parameter("finish",COATS.get(String(part.name),0))
 				part.add_to_group("NorthPaint")
 		part.material_override=mat
-		part.lod_bias=16.0
+		part.lod_bias=3.0 if part.name==&"ShopBank" else 16.0

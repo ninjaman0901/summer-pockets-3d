@@ -11,7 +11,7 @@ static func install(parent: Node3D) -> void:
     var layer:=file.instantiate() as Node3D
     layer.name="HarborRidgeStudy"
     for mesh: MeshInstance3D in layer.find_children("*","MeshInstance3D",true,false):
-        mesh.lod_bias=32768.
+        mesh.lod_bias=3.0 if mesh.name==&"RidgeMantle" else 32768.
         if String(mesh.name).begins_with("RidgeMantle"):
             var paper:=preload("res://scripts/summer_sward.gd").paint(1)
             mesh.material_override=paper

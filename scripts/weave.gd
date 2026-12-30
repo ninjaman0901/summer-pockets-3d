@@ -32,6 +32,6 @@ static func mount(parent:Node3D)->void:
 	ground.shader=preload("res://lighting/weave.gdshader")
 	ground.set_shader_parameter("brush",preload("res://scripts/summer_sward.gd").paint(2).get_shader_parameter("brush"))
 	for part in terraces.find_children("*","MeshInstance3D",true,false):
-		part.lod_bias=1024.0
+		part.lod_bias=3.0 if part.name==&"SewnEarth" else 1024.0
 		part.material_override=ground
 	parent.add_child(terraces)

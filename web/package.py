@@ -26,7 +26,7 @@ def chunk(b):
 from source_id import source_id
 fingerprint=source_id()
 assert (out.parent/'source-id.txt').read_text().strip()==fingerprint, 'Sources changed after staging. Rebuild to keep the binary and map together.'
-manifest={'version':'0.3','source':fingerprint}
+manifest={'version':'0.4','source':fingerprint}
 for ext in ('wasm','pck'):
  raw=(out/f'game.{ext}').read_bytes()
  assert raw.startswith(b'\0asm' if ext=='wasm' else b'GDPC')

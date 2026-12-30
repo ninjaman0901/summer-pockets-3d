@@ -1,13 +1,9 @@
-"""S-Tier Canonical Hilltop Naruse Shrine (鳴瀬神社) Haiden + Walkable Inner Sanctuary (E20 19:05)
-+ Courtyard Upgrades (Komainu, Tamagaki, Bench, Streetlamp, Ema Rack).
-
-Mounted directly onto C05_Shrine (CapeWorks.glb) at world (-102.0, 34.0, 210.0) with
-rotation.y = atan2(0.2766211197136957, 0.9609790612330433), matching build_cape.py's shrine()
-local frame 100% identically (+Z toward Torii & Lighthouse, -Z into Haiden & Inner Sanctuary).
-
-Preserves Torii (z=0), FrontStairs (z>1), ShrineSteps (entering along z=-3, x<=0),
-ShrineDescent (x=0, z>=0), Toro lanterns (x=+-2.7, z=-5.0/-7.6), and view #6 Lighthouse sightline!
-Run from project root: python3 tools/build_cape_shrine_hall.py
+"""Hilltop shrine courtyard, Haiden and interior for the existing hill near the lighthouse.
+Local +Z faces the stone gate. Reference: visitor-supplied EP04 courtyard angles.
+The rear shrine interior is retained; the sliding day facade is an access design.
+Install only with the three narrow loader changes and scripts/shrine_lattice.gd.
+The older terrain fit corrections are already built in. Do not run a second
+post-fit pass. Run using the shared project's anime_mesh_lib.py from tools/.
 """
 import json
 from math import cos, pi, sin, tau
@@ -56,31 +52,366 @@ SANCT_Y = 0.86
 DAIS_Y = 1.20
 
 
+def battered(g, col, cx, cz, height, width, cap, bottom, depth=None, top_depth=None, hit=True):
+    """Low, weathered octagonal stone shoulders or skewed tapered square plinth."""
+    depth = depth or width
+    top_depth = top_depth or cap
+    def ring(w, d, y):
+        w, d = w/2, d/2
+        a = min(w,d) * .105
+        return [(cx+x,y,cz+z) for x,z in [(-w+a,-d),(w-a,-d),(w,-d+a),(w,d-a),(w-a,d),(-w+a,d),(-w,d-a),(-w,-d+a)]]
+    lo,hi = ring(width, depth, bottom),ring(cap,top_depth,bottom+height)
+    for kind in ([g,M.col_name] if hit else [g]):
+        M.face(kind, col, lo)
+        M.face(kind, shade(col,1.08), hi[::-1])
+        for i in range(8):
+            M.face(kind, col, [lo[i-1],hi[i-1],hi[i],lo[i]], vcols=[shade(col,.77),col,col,shade(col,.77)])
+
+
 def build_komainu(cx, cz, mirror=1):
-    """Sculpted stone Komainu guardian lion-dog on tiered granite pedestal (「献」/「奉」 via Label3D)."""
-    M.box(S, GRANITE_MID, (cx, 0.14, cz), (1.02, 0.28, 1.02), hit=True, bot_ao=0.76)
-    M.box(S, GRANITE_PALE, (cx, 0.60, cz), (0.76, 0.68, 0.76), hit=True, bot_ao=0.86)
-    M.box(S, shade(GRANITE_PALE, 1.04), (cx, 1.00, cz), (0.88, 0.12, 0.88))
+    """EP04 court pair; asymmetrical open/closed jaws and a turned-in gaze."""
+    q = 'bbb9ad'
+    g = 'a49e91'
+    shadow = '726e62'
+    battered(S, 'a8a49c', cx,cz,.35,1.125,1.125,-.055)
+    for sign in (-1,1):
+        M.box(S,'85837b',(cx+sign*.285,.155,cz+.563),(.008,.277,.005))
+    battered(S, '918d84',cx,cz,.027,.865,.837,.295)
+    # Keep a flush, straight letter panel behind the existing 奉 and 献.
+    battered(S,'c7c3b6',cx,cz,.542,.846,.678,.322,.786,.682)
+    M.box(S,'c7c3b6',(cx,.597,cz+.379),(.499,.42,.033))
+    battered(S,'aaa699',cx,cz,.05,.757,.906,.864)
+    battered(S,'d6cdbf',cx,cz,.102,.915,.915,.914)
+    battered(S,'c3bbae',cx,cz,.113,.717,.699,1.016)
+    by=1.129
+    def p(x,y,z):
+        a=mirror*.86
+        return (cx+x*cos(a)-z*sin(a),by+y,cz+x*sin(a)+z*cos(a))
+    def rock(col,x,y,z,rx,ry,rz,n=8,m=5):
+        M.sphere(S,col,p(x,y,z),rx,ry,rz,seg=n,rings=m)
+    def rod(col,a,b,r,r2=None):
+        M.tube(S,col,p(*a),p(*b),r,sides=7,r2=r2)
+    rock(g,0,.245,-.139,.20,.24,.216)
+    rod(q,(0,.22,-.143),(0,.47,.113),.185,.164)
+    rock(q,0,.411,.09,.191,.224,.193)
+    for side in (-1,1):
+        rock(g,side*.141,.168,-.156,.126,.165,.125)
+        rock(q,side*.149,.047,-.105,.087,.060,.153)
+        rod(q,(side*.12,.05,.22),(side*.108,.39,.116),.056,.085)
+        rock(q,side*.128,.046,.229,.073,.047,.09)
+        for toe in range(-1,2):
+            rock('c4c1b3',side*.128+toe*.04,.033,.286,.027,.034,.046,6,4)
+        # Scroll relief on the thigh and shoulder.
+        for k in range(8):
+            a=tau*(k/8.0)
+            rock('b7b3a7',side*.227,.201+.061*cos(a),-.132+.063*sin(a),.024,.029,.029,5,3)
+        # Fluted rising tail with tapered tip, free of the plinth.
+        for dx in (-.043,0,.043):
+            rod(q,(dx,.206,-.253),(dx,.411,-.363),.036,.046)
+            rod(q,(dx,.411,-.363),(dx,.578,-.355),.047,.033)
+            rod(q,(dx,.578,-.355),(dx*.68,.665,-.307),.033,.011)
+    rock('a39e92',0,.576,.074,.205,.20,.199,10,6)
+    # Separate curling locks catch light below and behind the face.
+    for j in range(10):
+        t=tau*j/10
+        rock(q,.17*cos(t),.574+.175*sin(t),.054,.068,.072,.075,7,4)
+        rock(g,.169*cos(t),.574+.175*sin(t),.113,.041,.043,.029,6,4)
+    rock(q,0,.631,.184,.181,.156,.154,10,7)
+    rock('c8c3b5',0,.723,.157,.121,.083,.120)
+    for side in (-1,1):
+        rod(q,(side*.116,.677,.126),(side*.183,.78,.08),.055,.012)
+        rock(q,side*.102,.56,.22,.073,.076,.081)
+        rock(shadow,side*.075,.645,.298,.044,.034,.030)
+        rock('c6c2b4',side*.078,.65,.321,.02,.018,.018,6,4)
+        rod(q,(side*.018,.67,.326),(side*.141,.702,.257),.023,.044)
+        rock('cac6bb',side*.037,.598,.319,.065,.036,.051)
+    rock('817b72',0,.632,.344,.054,.027,.044)
+    if mirror<0:
+        rock('5a584e',0,.56,.301,.073,.035,.052)
+        rock(q,0,.53,.299,.089,.034,.073)
+        for side in (-1,1):rod('cdc9bf',(side*.048,.586,.347),(side*.047,.55,.351),.01,.004)
+    else:
+        rock(shadow,0,.566,.31,.073,.010,.053)
+        rock(q,0,.55,.301,.082,.021,.061)
+    # Match the crouching body, in addition to the actual pedestal collision.
+    M.colbox((cx,by+.35,cz),(.47,.70,.47))
 
-    by = 1.06
-    yaw = mirror * 0.26
-    co, si = cos(yaw), sin(yaw)
 
-    def kp(lx, ly, lz):
-        return (cx + lx * co - lz * si, by + ly, cz + lx * si + lz * co)
+def court_lantern(cx,cz):
+    """Side-boundary lantern seen looking out from the porch; not a second row by the lions."""
+    battered(S,'aaa995',cx,cz,.24,.79,.78,-.132)
+    M.tube(S,'aeac9e',(cx,.105,cz),(cx,.27,cz),.34,sides=10,r2=.265)
+    M.tube(S,'b4b2a5',(cx,.27,cz),(cx,1.14,cz),.185,sides=12,r2=.148,hit=True)
+    M.tube(S,'9c9b90',(cx,1.1,cz),(cx,1.25,cz),.186,sides=10,r2=.34)
+    M.box(S,'cbc7bb',(cx,1.27,cz),(.64,.09,.64),hit=True)
+    M.box(S,'55564e',(cx,1.48,cz),(.415,.35,.415))
+    for x in (-.202,.202):
+        for z in (-.202,.202):
+            M.box(S,'bebcaf',(cx+x,1.49,cz+z),(.097,.37,.097))
+    for dx,dz in ((0,.216),(0,-.216),(.216,0),(-.216,0)):
+        M.box(S,'b1afa0',(cx+dx,1.49,cz+dz),(.072,.35,.072))
+    M.box(S,'978f81',(cx,1.684,cz),(.59,.095,.59))
+    M.tube(S,'bdbdb1',(cx,1.723,cz),(cx,1.87,cz),.54,sides=8,r2=.26)
+    M.tube(S,'c9c6bb',(cx,1.87,cz),(cx,2.,cz),.26,sides=8,r2=.146)
+    M.sphere(S,'c9c7bc',(cx,2.08,cz),.098,.125,.098,seg=8,rings=5)
 
-    M.sphere(S, GRANITE_PALE, kp(0.0, 0.22, -0.14), 0.21, 0.21, 0.25, seg=10, rings=6)
-    M.beam(S, GRANITE_PALE, kp(0.0, 0.26, -0.10), kp(0.0, 0.54, 0.12), 0.28, 0.30)
-    for sx in (-0.12, 0.12):
-        M.tube(S, GRANITE_PALE, kp(sx, 0.04, 0.19), kp(sx, 0.44, 0.14), 0.064, sides=8, r2=0.074)
-        M.sphere(S, GRANITE_MID, kp(sx, 0.05, 0.22), 0.075, 0.048, 0.095, seg=7, rings=4)
-    M.sphere(S, shade(GRANITE_PALE, 1.05), kp(0.0, 0.68, 0.16), 0.18, 0.17, 0.20, seg=10, rings=7)
-    M.box(S, GRANITE_PALE, kp(0.0, 0.64, 0.29), (0.13, 0.10, 0.11), yaw=yaw)
-    for sx in (-0.11, 0.11):
-        M.sphere(S, shade(GRANITE_PALE, 0.94), kp(sx, 0.76, 0.14), 0.056, 0.076, 0.056, seg=6, rings=4)
-    M.tube(S, shade(GRANITE_PALE, 0.96), kp(0.0, 0.22, -0.32), kp(0.0, 0.56, -0.30), 0.082, sides=8, r2=0.105)
-    M.sphere(S, shade(GRANITE_PALE, 1.02), kp(0.0, 0.62, -0.26), 0.11, 0.12, 0.095, seg=8, rings=5)
 
+def timber_screen(kind, x0, x1, z, glass=False, solid=False):
+    """Flush cedar wainscot, six courses, then closely pitched kumiko and a framed transom."""
+    mid=(x0+x1)/2
+    span=x1-x0
+    # The neutral paper at the wings is reflected light, not a night lamp.
+    M.box(kind, "372b26", (mid,1.321,z-.024), (span,.914,.046))
+    M.box(PL if glass else kind, "aba6a2" if glass else "251e21", (mid,2.393,z-.036), (span,1.272,.035))
+    for j in range(6):
+        M.box(kind, "594337" if j%2 else "543f35", (mid,.95+j*.144,z+.002),(span-.025,.134,.035),bot_ao=.87)
+        M.box(kind, "684f41", (mid,1.017+j*.144,z+.023),(span-.018,.014,.022))
+    for j in range(1,round(span/.115)):
+        px=x0+span*j/round(span/.115)
+        M.box(kind, "655041" if glass else "50392f", (px,2.401,z+.015),(.023,1.227,.033))
+    for j in range(1,4):
+        M.box(kind, "5f4539", (mid,1.785+j*.305,z+.022),(span,.029,.035))
+    for x in (x0+.025,x1-.025):
+        M.box(kind, "5b4336", (x,1.955,z),(.05,2.15,.084))
+    for y in (.897,1.782,3.015):
+        M.box(kind, "49352d", (mid,y,z+.011),(span,.053,.068))
+    if solid:
+        # Side pockets are deeper than the opening; a visitor leaning against
+        # the wall must never get caught as a leaf travels into its pocket.
+        M.colbox((mid,1.955,z+.049),(span,2.15,.271))
+        M.box(W,'695141',(mid,.891,z+.081),(span,.066,.189))
+
+
+def facade(zfront):
+    # 3.6 m meeting pair opens in front of, not through, the fixed flanking paper bays.
+    for side,leaf in ((-1,'HaidenLeft'), (1,'HaidenRight')):
+        for a,b in ((1.806,3.48),(3.48,5.165)):
+            timber_screen(W,*sorted((a*side,b*side)),zfront+.065,True,True)
+        timber_screen(leaf,*sorted((.003*side,1.800*side)),-10.26)
+        M.box(leaf,'9a8866',(side*.15,1.65,-10.211),(.039,.172,.011))
+        M.box(leaf,'403331',(side*.15,1.65,-10.203),(.021,.143,.006))
+    # Integrated tracks remain below the visitor's step height.
+    M.box(W,'715748',(0,.866,-10.286),(7.33,.020,.22))
+    M.box(W,'382922',(0,3.061,-10.306),(7.35,.071,.26))
+    for xx in (-5.2,-3.48,-1.89,1.89,3.48,5.2):
+        M.box(W, "503d30", (xx,2.53,zfront+.079),(.117,3.38,.127),hit=True)
+    for yy,size in ((3.10,.092),(3.18,.043),(3.77,.059),(4.16,.143)):
+        M.box(W,TIMBER_DARK,(0,yy,zfront+.108),(10.56,size,.157))
+
+
+def saisen_box():
+    y,z=PORCH_Y,-9.62
+    for x in (-.586,.586):
+        for zz in (-.262,.262):
+            M.box(W,'44342d',(x,y+.054,z+zz),(.125,.103,.113))
+    M.box(W,'372d28',(0,y+.126,z),(1.39,.086,.716))
+    M.box(W,'352b27',(0,y+.392,z),(1.298,.562,.636),hit=True)
+    for s in (-1,1):
+        M.box(PL,'c1beb1',(0,y+.429,z+s*.327),(1.16,.515,.021))
+        M.box(PL,'bdbbb2',(s*.653,y+.429,z),(.019,.515,.544))
+        for sx in (-.612,.612):
+            M.box(W,'44342d',(sx,y+.431,z+s*.309),(.081,.546,.068))
+    M.box(W,'443932',(0,y+.709,z),(1.407,.079,.737))
+    M.box(W,'312924',(0,y+.762,z),(1.442,.036,.77))
+    for k in range(8):
+        M.box(W,'71594a',(0,y+.787,z-.279+.08*k),(1.298,.035,.037),bot_ao=.84)
+    for x in (-.666,.666):
+        M.box(W,'534438',(x,y+.788,z),(.057,.053,.696))
+    M.colbox((0,y+.41,z),(1.396,.79,.72))
+
+
+def shimenawa():
+    def p(t):
+        return (t*2.435,3.256+.334*abs(t)**2.14,-8.145)
+    for i in range(38):
+        a,b=p(i/19.-1),p((i+1)/19.-1)
+        M.tube(CL,"96724a",a,b,.048,sides=7)
+    # Fine raised plies, a separate line of five brush-shaped straw pendants.
+    for j in range(57):
+        t=(j-28)/28.7
+        x,y,z=p(t)
+        M.tube(CL,'c69b60',(x-.024,y-.039,z+.026),(x+.024,y+.036,z+.039),.022,sides=6)
+    for x in (-1.52,-.76,0,.76,1.52):
+        _,y,z=p(x/2.435)
+        M.tube(CL,'ac8450',(x,y-.03,z),(x,y-.37,z),.016,sides=8,r2=.106)
+        for k in range(9):
+            a=tau*k/9
+            M.tube(CL,'b28d54' if k%2 else 'cfaa69',(x+.016*cos(a),y-.091,z+.016*sin(a)),(x+.106*cos(a),y-.359-.048*cos(k*7.8),z+.106*sin(a)),.008,sides=5,r2=.019)
+    for i,x in enumerate((-1.204,-.418,.401,1.19)):
+        _,y,z=p(x/2.435)
+        # Each fold lands on the last corner of the previous ribbon.
+        M.tube(CL,'e8ded0',(x,y-.03,z+.008),(x,y-.17,z+.01),.012,sides=5)
+        for j in range(5):
+            def fold(k):
+                return (x+(.062 if k%2 else -.050)+.018*sin(i*1.5+k),y-.133-.165*k,z+.032+(.04 if k%2 else -.019))
+            a=fold(j);b=fold(j+1)
+            M.face(CL,'faf6f3' if j%2 else 'dedce2',[(a[0]-.086,a[1]+.016,a[2]),(b[0]-.086,b[1]+.016,b[2]),(b[0]+.086,b[1]-.016,b[2]),(a[0]+.086,a[1]-.016,a[2])])
+
+
+def shaped_roofs():
+    """A broad, tiled hipped hall behind a distinct, low, projecting curved portico.
+    Sweep the hips and flare the corners, rather than bending a flat triangle."""
+    from math import exp
+    def slope(u,t,s,dy=0):
+        x=u*(6.72-1.62*t)
+        y=4.27+2.49*(.74*t+.26*t*t)+.32*abs(u)**5*(1-t)**1.35
+        return (x,y+dy,-13.05+s*4.18*(1-t))
+    def raised(a,v):
+        return (a[0],a[1]+v,a[2])
+    def line(a,b,col,w,d,mat=W):
+        M.beam(mat,col,a,b,w,d)
+    for s in (-1,1):
+        for i in range(52):
+            lo,hi=i/26-1,(i+1)/26-1
+            for j in range(5):
+                a,b=j/5,(j+1)/5
+                roof=[slope(lo,a,s),slope(hi,a,s),slope(hi,b,s),slope(lo,b,s)]
+                if s<0:roof.reverse()
+                M.face(R,'8d929b',roof)
+                M.face(W,'4b3830',[raised(t,-.106) for t in roof[::-1]])
+                M.tube(R,"a0a6ae",slope(lo,a,s,.032),slope(lo,b,s,.032),.036,sides=6,caps=False)
+            p,q=slope(lo,0,s),slope(hi,0,s)
+            line(raised(p,-.102),raised(q,-.102),'51392c',.143,.14)
+            line(raised(p,.018),raised(q,.018),'9298a3',.076,.146,R)
+            line(slope(lo,.09,s,-.177),slope(hi,.09,s,-.177),'40322b',.109,.15)
+            M.tube(R,'a5abb3',(p[0],p[1]+.026,p[2]+s*.08),slope(lo,.026,s,.076),.057,sides=8)
+            M.tube(R,'747e8a',(p[0],p[1]+.026,p[2]+s*.086),(p[0],p[1]+.026,p[2]+s*.068),.035,sides=7)
+            line(slope(lo,0,s,-.20),slope(lo,.42,s,-.20),'564032',.09,.067)
+        # Tile courses follow the same edge curve.
+        for j in range(1,14):
+            t=j/14.
+            for k in range(10):
+                line(slope(k/5-1,t,s,.009),slope((k+1)/5-1,t,s,.009),'727985',.016,.039,R)
+        for a in (-1,1):
+            for j in range(5):
+                p,q=slope(a,j/5,s),slope(a,(j+1)/5,s)
+                M.tube(R,'a2a7b0',raised(p,.068),raised(q,.068),.098,sides=8)
+                M.beam(W,'524034',raised(p,-.06),raised(q,-.06),.162,.156)
+            p=slope(a,0,s)
+            M.tube(R,'858a93',raised(p,.065),raised(p,.291),.088,r2=.070,sides=7)
+            M.tube(R,'b4bac3',(p[0]-.097,p[1]+.293,p[2]),(p[0]+.097,p[1]+.293,p[2]),.064,sides=8)
+    # Side tiles and diagonal hips seal both end triangles.
+    for s in (-1,1):
+        for k in range(5):
+            a,b=k/5,(k+1)/5
+            quad=[slope(s,a,-1),slope(s,b,-1),slope(s,b,1),slope(s,a,1)]
+            if k==4:quad.pop(1)
+            if s<0:quad.reverse()
+            M.face(R,'898f98',quad)
+            M.face(W,'44332d',[raised(t,-.114) for t in quad[::-1]])
+        for j in range(-12,13):
+            t=1-abs(j)/13
+            a=(s*6.72,4.621,-13.05+4.18*j/13)
+            b=slope(s,t,1 if j>0 else -1,.024)
+            M.tube(R,'a3a7ae',a,b,.036,sides=6)
+            line(raised(a,-.183),raised(b,-.211),'49382d',.073,.057)
+        line((s*6.72,4.48,-17.23),(s*6.72,4.48,-8.87),'4d392c',.151,.154)
+        # Tapered bearing wall and timber braces close the dark slot under the overhang.
+        for z in (-15.69,-14.05,-12.4,-10.43):
+            M.box(W,'543e31',(s*5.247,2.528,z),(.113,3.38,.14))
+            line((s*5.24,3.66,z),(s*6.068,4.269,z),'52382d',.126,.14)
+            M.box(W,'533e33',(s*5.772,4.176,z),(1.073,.139,.19))
+    for y,w,col in ((6.82,.304,'636975'),(6.914,.244,'8b959e'),(7.004,.183,'b1b5ba')):
+        M.box(R,col,(0,y,-13.05),(10.457,.10,w))
+    M.tube(R,'a9b0b9',(-5.29,7.086,-13.05),(5.29,7.086,-13.05),.101,sides=10)
+    # A full dark ceiling at the wall plate, rather than an open shaft to the sky.
+    M.box(W,'4f392e',(0,4.176,-13.05),(10.61,.118,5.427))
+    zf=-7.29
+    def curve(u):
+        return 4.125+1.49*exp(-4.53*u*u)+.134*abs(u)**7
+    def portico(u,t,dy=0.):
+        return (u*(3.474-.43*t),curve(u)+dy+.77*t*t+.127*t,-7.29-5.69*t)
+    for j in range(40):
+        a,b=j/20-1,(j+1)/20-1
+        for k in range(5):
+            t0,t1=k/5,(k+1)/5
+            quad=[portico(a,t0),portico(b,t0),portico(b,t1),portico(a,t1)]
+            M.face(R,'8b919b',quad)
+            M.face(W,'422f26',[raised(t,-.134) for t in quad[::-1]])
+            M.tube(R,'9ca2ad',portico(a,t0,.034),portico(a,t1,.034),.035,sides=6,caps=False)
+        # Individual ceramic tile rounds, a darker recessed center and a softly highlighted rim.
+        y=curve(a)
+        x=portico(a,0)[0]
+        M.tube(R,'b7bbc2',(x,y+.04,zf+.086),portico(a,.02,.039),.055,sides=8)
+        M.tube(R,'747b87',(x,y+.04,zf+.091),(x,y+.04,zf+.06),.036,sides=7)
+        # Sculpted double bargeboard; occlusion lines follow the actual canopy at its nose.
+        for z,dy,h,d,c in ((-.082,-.115,.251,.183,'4c362a'),(.016,-.044,.092,.11,'6b4b37'),(.010,-.175,.094,.085,'815f47'),(-.018,-.241,.037,.085,'ad835f'),(-.22,-.260,.103,.124,'553d30')):
+            line((portico(a,0)[0],curve(a)+dy,zf+z),(portico(b,0)[0],curve(b)+dy,zf+z),c,h,d)
+        if j%2==0:
+            line(portico(a,.023,-.179),portico(a,.7,-.204),'765844',.085,.08)
+        for t in (.175,.348,.516):
+            line(portico(a,t,-.254),portico(b,t,-.254),'503c31',.093,.143)
+        for k in range(1,10):
+            t=k/15.
+            line(portico(a,t,.011),portico(b,t,.011),'6e757e',.016,.032,R)
+    for sign in (-1,1):
+        M.tube(R,'a5aab1',portico(sign,0,.038),portico(sign,.6,.068),.049,sides=6)
+        for j in range(5):
+            start=portico(sign,j/5,-.086)
+            end=portico(sign,(j+1)/5,-.086)
+            line(start,end,'544032',.21,.145)
+        # Deep transverse support, curved beneath, between forward posts and wall tops.
+        for k in range(10):
+            t0,t1=k/10,(k+1)/10
+            side_arch=lambda t:(sign*2.42,3.671+.271*sin(pi*t),-8.38-2.02*t)
+            line(side_arch(t0),side_arch(t1),'5b4438',.174,.221)
+        M.box(W,'5f4536',(sign*2.42,3.997,-8.87),(.233,.221,2.735))
+        # Offset bearing blocks, stepped tokyo arms and curved projecting timber noses.
+        for y,span,h,d,c in ((3.608,.397,.14,.429,'5f483a'),(3.693,.563,.083,.566,'473328'),(3.77,.451,.102,.515,'6b5141'),(3.847,.852,.098,.583,'503a2d'),(3.946,.957,.107,.699,'534032')):
+            M.box(W,c,(sign*2.42,y,-8.38),(span,h,d),bot_ao=.68)
+        for sx in (-1,1):
+            M.box(W,'644b3a',(sign*2.42+.344*sx,3.919,-8.38),(.159,.168,.489),bot_ao=.75)
+        def nose(u,v,z=-8.211):
+            return (sign*(2.42+u),3.538+v,z)
+        def carving(seq,color,r,z=-8.211):
+            for a,b in zip(seq,seq[1:]):
+                M.tube(W,color,nose(*a,z),nose(*b,z),r,sides=7,caps=False)
+        carving([(.093,.008),(.29,-.034),(.45,.011),(.562,.067),(.648,.037),(.783,.125)],'705443',.082)
+        carving([(.113,.129),(.237,.206),(.424,.167),(.531,.088),(.678,.131)],'785b47',.056)
+        carving([(.148,-.018),(.291,-.119),(.426,-.082),(.432,-.009)],'80624f',.041)
+        for off,r in ((.205,.112),(.42,.067)):
+            pts=[(off+cos(k*.46)*r*(1-k/21),.071+sin(k*.46)*r*(1-k/21)) for k in range(19)]
+            carving(pts,'9c7656',.017,-8.137)
+        # Twin curled ridge ends and a broad curved crest at the high point.
+        for i in range(9):
+            a,b=i/9,(i+1)/9
+            tip=lambda f:(sign*(.261+.124*cos(pi*2.21*f)*(1-f)),5.69+.104*sin(pi*2.21*f)*(1-f),zf+.068)
+            M.tube(R,'aeb4bb',tip(a),tip(b),.031,sides=6)
+        M.beam(R,'aeb5bd',(sign*.345,5.676,zf+.074),(0,5.856,zf+.074),.079,.097)
+    # Recessed triangular rear screen, with glazing courses left out of the opening.
+    # The viewer should see dark structure and several real rafters, never blue tile
+    # piercing through the front of the carved timber pediment.
+    for i in range(24):
+        a,b=(i-12)*.054,(i-11)*.054
+        x0,x1=3.36*a,3.36*b
+        y0,y1=curve(a)-.038,curve(b)-.038
+        M.face(W,'49362e',[(x0,4.011,-8.536),(x1,4.011,-8.536),(x1,y1,-8.536),(x0,y0,-8.536)])
+        line((x0,y0-.04,-8.499),(x1,y1-.04,-8.499),'674c38',.066,.082)
+    for sgn in (-1,1):
+        M.beam(W,'5c4232',(sgn*1.928,4.033,-8.466),(sgn*1.595,4.372,-8.466),.105,.102)
+    M.box(W,'563f32',(0,3.933,-8.365),(4.894,.205,.201))
+    M.box(W,'4b342b',(0,3.859,-8.401),(4.889,.089,.40))
+    M.box(W,'5d4132',(0,4.55,-8.52),(.184,1.169,.21))
+    M.box(W,'856044',(0,4.162,-8.52),(.34,.116,.31))
+    # Low-relief swept bird and crossed curling stems. The open spaces behind it are intentional.
+    for sign in (-1,1):
+        def petal(x,y,depth=.0):
+            return (sign*x,4.897+y,zf-.14+depth)
+        def tendril(seq,r,col,depth=0.):
+            for a,b in zip(seq,seq[1:]):
+                M.tube(W,col,petal(*a,depth),petal(*b,depth),r,sides=7)
+        for i in range(5):
+            t=i/4
+            x=.73-.16*t
+            tendril([(.024,-.087),(.243-.04*t,.031-.20*t),(.426-.094*t,.159-.135*t),(x,.216-.1*t)],.047,'957152' if i%2 else '76543b',-.015*i)
+        tendril([(.008,.027),(.246,.226),(.415,.219),(.528,.155)],.045,'b28b64',.03)
+        tendril([(.01,-.095),(.118,-.185),(.196,-.149),(.16,-.08)],.035,'b08c63',.05)
+        for k in range(12):
+            whorl=lambda u:(sign*(.23+.124*(1-u)*cos(tau*1.25*u)),4.19+.119*(1-u)*sin(tau*1.25*u),-8.418)
+            M.tube(W,'8a694d',whorl(k/12),whorl((k+1)/12),.037,sides=6)
+    M.sphere(W,'977354',(0,4.941,zf-.139),.121,.159,.088,seg=9,rings=5)
+    M.tube(W,'8b6545',(0,5.188,zf-.161),(0,5.379,zf-.155),.113,r2=.258,sides=6)
+    M.tube(W,'937051',(0,5.033,zf-.139),(0,5.238,zf-.161),.057,r2=.104,sides=7)
 
 def build_weathered_myojin_torii():
     """Authentic EP15 Weathered Pale-Ochre Granite Myojin Torii (石鳥居) replacing CapeWorks' blocky white Torii.
@@ -129,7 +460,8 @@ def build_weathered_myojin_torii():
 
 def build_stone_toro(cx, base_y, cz):
     """Ornate mossy carved granite Toro shrine lantern with curved lotus-petal roof cap (ep15_naruse_shrine!)."""
-    M.box(S, GRANITE_MID, (cx, base_y + 0.14, cz), (0.86, 0.28, 0.86), hit=True, bot_ao=0.76)
+    drop = {2.8:.40, 6.2:.63, 9.6:.76}[cz]
+    M.box(S, GRANITE_MID, (cx, base_y + 0.14 - drop/2, cz), (0.86, 0.28 + drop, 0.86), hit=True, bot_ao=0.76)
     M.tube(S, GRANITE_PALE, (cx, base_y + 0.28, cz), (cx, base_y + 1.18, cz), 0.20, sides=10, r2=0.15)
     M.box(S, GRANITE_WARM, (cx, base_y + 1.26, cz), (0.64, 0.16, 0.64))
     M.box(LG, "fff0ca", (cx, base_y + 1.56, cz), (0.36, 0.44, 0.36))
@@ -144,8 +476,8 @@ def build_chozuya_and_sacred_forest(sprays):
     """Authentic EP15 Chozuya water purification pavilion (手水舎), Omikuji tying rack, festival banners,
     staircase stone lanterns & dense encircling sacred cedar forest (鎮守の森) + Goshinboku sacred tree!
     Keeps central View #6 Lighthouse corridor (x=-2.3..+2.3, z>=0) 100% OPEN!"""
-    # 1. Grand Timber & Stone Chozuya Water Pavilion (手水舎) at East-rear courtyard (x = +4.85, z = -7.35)
-    chx, chz = 4.85, -7.35
+    # 1. Grand Timber & Stone Chozuya Water Pavilion (手水舎) at East-rear courtyard (x = +6.05, z = -7.21)
+    chx, chz = 6.05, -7.21
     M.box(S, GRANITE_MID, (chx, 0.05, chz), (2.25, 0.12, 1.85), hit=True)
     for ox in (-0.88, 0.88):
         for oz in (-0.68, 0.68):
@@ -166,10 +498,10 @@ def build_chozuya_and_sacred_forest(sprays):
         M.beam(W, CYPRESS_PALE, (chx - 0.56, 0.95, lz_h), (chx + 0.12, 0.95, lz_h), 0.022)
         M.tube(W, CYPRESS_PALE, (chx - 0.36, 0.94, lz_h), (chx - 0.36, 1.04, lz_h), 0.046, sides=8)
 
-    # 2. Omikuji Paper-Strip Tying Rack (おみくじ結び所) at West-rear (x = -4.85, z = -7.45)
-    ox_r, oz_r = -4.85, -7.45
+    # 2. Omikuji Paper-Strip Tying Rack (おみくじ結び所) at West-rear (x = -5.68, z = -7.45)
+    ox_r, oz_r = -5.68, -7.45
     for oz in (-0.75, 0.75):
-        M.box(W, TIMBER_WEATH, (ox_r, 0.88, oz_r + oz), (0.09, 1.76, 0.09), hit=True)
+        M.box(W, TIMBER_WEATH, (ox_r, 0.71, oz_r + oz), (0.09, 2.10, 0.09), hit=True)
     for ry in (0.72, 1.08, 1.44):
         M.tube(MT, "52565c", (ox_r, ry, oz_r - 0.74), (ox_r, ry, oz_r + 0.74), 0.010, sides=5)
         for k in range(11):
@@ -237,28 +569,31 @@ def build_courtyard_details():
     """Courtyard anime details from E07 05:35, E11 04:35, E15 21:05."""
     build_weathered_myojin_torii()
 
-    # Twin Komainu at (+-3.65, 0.0, -6.25) — clear of Toro lanterns (+-2.7, -5.0/-7.6) & ShrineSteps (z=-3)!
+    # Twin Komainu at (+-3.65, 0.0, -6.25) — clear of perimeter lanterns & ShrineSteps (z=-3)!
     build_komainu(-3.65, -6.25, mirror=-1)
     build_komainu(3.65, -6.25, mirror=1)
 
-    # Stone Tamagaki donor fence pillars (玉垣) framing East & West-rear shrine boundary (E11 04:35)
-    # East side: z = -0.8..-8.4 at x = +6.15
-    M.box(S, GRANITE_MID, (6.15, 0.06, -4.60), (0.32, 0.42, 7.80), hit=True)
-    for k in range(11):
-        zz = -0.90 - k * 0.74
-        M.box(S, M.tint(GRANITE_PALE, 0.04), (6.15, 0.72, zz), (0.16, 1.14, 0.16), hit=True, bot_ao=0.82)
-        M.box(S, GRANITE_WARM, (6.15, 1.32, zz), (0.18, 0.08, 0.18))
-    M.box(S, GRANITE_PALE, (6.15, 0.92, -4.60), (0.12, 0.10, 7.60))
-    M.box(S, GRANITE_PALE, (6.15, 0.48, -4.60), (0.12, 0.10, 7.60))
-
-    # West-rear side: z = -4.6..-8.4 at x = -6.15 (starts strictly BEHIND ShrineSteps at z=-3.0!)
-    M.box(S, GRANITE_MID, (-6.15, 0.06, -6.50), (0.32, 0.42, 4.00), hit=True)
-    for k in range(6):
-        zz = -4.70 - k * 0.74
-        M.box(S, M.tint(GRANITE_PALE, 0.04), (-6.15, 0.72, zz), (0.16, 1.14, 0.16), hit=True, bot_ao=0.82)
-        M.box(S, GRANITE_WARM, (-6.15, 1.32, zz), (0.18, 0.08, 0.18))
-    M.box(S, GRANITE_PALE, (-6.15, 0.92, -6.50), (0.12, 0.10, 3.85))
-    M.box(S, GRANITE_PALE, (-6.15, 0.48, -6.50), (0.12, 0.10, 3.85))
+    # The water shelter now has its own recess beyond the line of the east fence.
+    for x, z0, z1, n in ((6.15,-.78,-5.825,8), (7.51,-5.90,-8.595,5)):
+        M.box(S, GRANITE_MID,(x,.058,(z0+z1)/2),(.32,.433,z0-z1+.20),hit=True)
+        for k in range(n):
+            zz = z0 + (z1-z0)*k/(n-1)
+            M.box(S, M.tint(GRANITE_PALE, 0.04), (x, 0.72, zz), (0.175, 1.14, 0.175), hit=True, bot_ao=0.82)
+            M.box(S, GRANITE_WARM, (x, 1.32, zz), (0.18, 0.08, 0.18))
+        for y in (.45,.97):
+            M.box(S, GRANITE_PALE, (x,y,(z0+z1)/2), (.12,.10,z0-z1+.12))
+    # Low cut-stone wall only behind the west entrance. Its footing reaches the sampled hillside.
+    M.box(S,'747167',(-6.15,.072,-6.53),(.311,.98,4.025),hit=True)
+    for i in range(3):
+        count=(7,8,7)[i]
+        for j in range(count):
+            z=-8.54+(j+.5)*4.02/count
+            color=['b0aea1','b0b1ae','b2aca1','a4a092','c4c1b3'][(i*4+j)%5]
+            M.box(S,color,(-6.149,i*.246-.029,z),(.42+.026*sin(i*3+j),.236,4.02/count-.016),bot_ao=.87)
+    for k in range(4):
+        M.box(S,'c6c3b7',(-6.15,.616,-8.04+k*1.005),(.477,.071,.992))
+    for sign in (-1,1):
+        court_lantern(sign*4.75,-.507)
 
     # Anime wooden shrine bench & tall slim white-globe streetlamp on East side (E11 04:35!)
     bx, bz = 4.72, -2.25
@@ -280,8 +615,8 @@ def build_courtyard_details():
     M.tube(MT, "383d42", (lx - 0.56, 4.44, lz), (lx - 0.56, 4.36, lz), 0.08, sides=10, r2=0.18)
     M.sphere(LG, "fff2cd", (lx - 0.56, 4.24, lz), 0.12, 0.13, 0.12, seg=10, rings=7)
 
-    # Wooden Ema Votive Plaque Rack at East side (local x = +4.95, z = -4.65)
-    ex, ez = 4.95, -4.65
+    # Wooden Ema Votive Plaque Rack at East side (local x = +5.53, z = -4.60)
+    ex, ez = 5.53, -4.60
     for oz in (-0.82, 0.82):
         M.box(W, TIMBER_WEATH, (ex, 0.98, ez + oz), (0.11, 1.96, 0.11), hit=True)
     M.kawara_roof_stier(
@@ -308,8 +643,8 @@ def build_haiden_and_inner_sanctuary():
       Front veranda deck: z = -9.00 .. -10.45, x = -6.20 .. +6.20
       Walkable Inner Sanctuary: x = -3.70 .. +3.70, z = -10.45 .. -15.45, floor y = 0.86
       Elevated Altar Dais: x = -3.50 .. +3.50, z = -13.65 .. -15.25, floor y = 1.20
-      Open entrance doorway: x = -0.15 .. +1.75 at z = -10.45 (wide 1.9m walk-in!)
-      Saisen-bako at x = -1.10, z = -9.62 + Omikuji at x = -2.25, z = -9.62
+      Sliding lattice: center at z=-10.26, opens 3.60m; both x=+/-1.15 routes preserved.
+      Saisen-bako at x = 0.0, z = -9.62 + Omikuji at x = -2.25, z = -9.62
     """
     z_step_front = -7.90
     z_porch_front = -9.05
@@ -322,7 +657,7 @@ def build_haiden_and_inner_sanctuary():
     for i in range(4):
         sy = (i + 1) * (PORCH_Y / 4.0)
         sz = z_step_front - i * 0.30
-        M.box(S, M.tint(GRANITE_PALE, 0.03), (0.0, sy - 0.105, sz), (step_w, 0.21, 0.32), bot_ao=0.84)
+        M.box(S, M.tint("a89b8c" if i>0 else "c8baa1", 0.04), (0.0, sy - 0.105, sz), (step_w, 0.21, 0.32), bot_ao=0.84)
     # Convex ramp cresting cleanly at z=-8.95 (in front of porch collider z=-9.05) with gentle 26.5-deg climb!
     vs_st = [
         (-2.20, -0.20, -8.95), (2.20, -0.20, -8.95), (2.20, PORCH_Y + 0.015, -8.95), (-2.20, PORCH_Y + 0.015, -8.95),
@@ -369,8 +704,7 @@ def build_haiden_and_inner_sanctuary():
         px, pz = side * 2.42, -8.38
         M.box(S, GRANITE_PALE, (px, 0.07, pz), (0.64, 0.14, 0.64), hit=True)
         M.tube(S, shade(GRANITE_PALE, 1.04), (px, 0.14, pz), (px, 0.25, pz), 0.26, sides=12, r2=0.20)
-        M.box(W, TIMBER_SUN, (px, 0.96, pz), (0.30, 1.42, 0.30), hit=True, bot_ao=0.88)
-        M.box(W, TIMBER_WEATH, (px, 2.66, pz), (0.30, 1.98, 0.30), hit=True, top_ao=0.82)
+        M.box(W, "695043", (px, 1.95, pz), (0.355, 3.40, 0.355), hit=True, bot_ao=1.38, top_ao=.61)
         M.box(W, TIMBER_DARK, (px, 3.74, pz), (0.56, 0.20, 0.56))
         M.box(W, TIMBER_DARK, (px, 3.90, pz), (0.86, 0.16, 0.64))
 
@@ -391,14 +725,7 @@ def build_haiden_and_inner_sanctuary():
             M.box(W, TIMBER_WEATH, (sx + side * 0.045, 2.52, z_center - 1.25 + k * 0.25), (0.026, 1.46, 0.026))
         for r in range(6):
             M.box(W, TIMBER_WEATH, (sx + side * 0.045, 1.84 + r * 0.27, z_center), (0.026, 0.026, 2.62))
-        # Front translucent wing shoji bay flanking doorway
-        fx_c = side * 3.65
-        M.box(LG, "e5e1d4", (fx_c, 2.40, z_hall_front + 0.02), (2.70, 1.18, 0.025))
-        M.box(W, TIMBER_DARK, (fx_c, 1.36, z_hall_front + 0.03), (2.76, 0.96, 0.05))
-        for c in range(11):
-            M.box(W, TIMBER_WEATH, (fx_c - 1.30 + c * 0.26, 2.40, z_hall_front + 0.045), (0.025, 1.20, 0.028))
-        for r in range(5):
-            M.box(W, TIMBER_WEATH, (fx_c, 1.88 + r * 0.25, z_hall_front + 0.045), (2.74, 0.025, 0.028))
+
 
     # Solid rear sanctuary wall (z = z_hall_back = -15.65, thickness 0.28)
     M.box(W, TIMBER_DARK, (0.0, PORCH_Y + hall_h * 0.5, z_hall_back), (10.40, hall_h, 0.28), hit=True)
@@ -407,56 +734,16 @@ def build_haiden_and_inner_sanctuary():
     # Front header transom above central open doorway (x = -3.8..+3.8, y = 3.06..4.22)
     M.box(W, TIMBER_DARK, (0.0, 3.64, z_hall_front), (7.64, 1.16, 0.20), hit=True)
     M.box(PL, PLASTER_SHR, (0.0, 3.68, z_hall_front + 0.09), (10.46, 0.92, 0.06))
-    # Front timber columns & lintels framing the wide open walk-in doorway!
-    for xx in (-5.20, -3.72, -1.95, 1.95, 3.72, 5.20):
-        M.box(W, TIMBER_DARK, (xx, PORCH_Y + hall_h * 0.5, z_hall_front + 0.04), (0.16, hall_h, 0.16), hit=True)
-    for yy in (3.08, 3.64, 4.16):
-        M.box(W, TIMBER_DARK, (0.0, yy, z_hall_front + 0.06), (10.56, 0.12, 0.15))
+    facade(z_hall_front)
+    saisen_box()
+    sz_b = -9.62
 
-    # Open sliding koushido lattice doors pushed gracefully to the left & right jambs!
-    # Leaves wide x = -1.65..+1.65 (3.30m wide!) open into the sacred purple-draped Inner Sanctuary!
-    for side in (-1, 1):
-        dx = side * 2.15
-        M.box(W, shade(TIMBER_DARK, 0.70), (dx, 1.96, z_hall_front + 0.04), (0.86, 2.22, 0.05), hit=True)
-        for c in range(5):
-            M.box(W, TIMBER_WEATH, (dx - 0.34 + c * 0.17, 2.42, z_hall_front + 0.07), (0.025, 1.24, 0.028))
-        for r in range(6):
-            M.box(W, TIMBER_WEATH, (dx, 1.88 + r * 0.22, z_hall_front + 0.07), (0.82, 0.025, 0.028))
-
-    # 6. Centered Dark-Cedar Slatted Saisen-bako Offering Box directly under Bell Rope (x=0.0, leaves 1.3m aisles on BOTH sides!)
-    sx_b, sz_b = 0.0, -9.62
-    M.box(W, TIMBER_DARK, (sx_b, PORCH_Y + 0.42, sz_b), (1.34, 0.76, 0.62), hit=True)
-    M.box(W, TIMBER_WEATH, (sx_b, PORCH_Y + 0.44, sz_b + 0.315), (1.14, 0.56, 0.025))  # warm dark cedar front plaque
-    M.box(W, TIMBER_SUN, (sx_b, PORCH_Y + 0.44, sz_b + 0.330), (0.46, 0.46, 0.016))    # wooden 「賽」 tablet
-    for fx in (-0.62, 0.62):
-        M.box(W, SAISEN_FRAME, (sx_b + fx, PORCH_Y + 0.05, sz_b), (0.12, 0.10, 0.74))
-    for j in range(7):
-        M.box(W, TIMBER_SUN, (sx_b, PORCH_Y + 0.83, sz_b - 0.24 + j * 0.08), (1.30, 0.05, 0.04))
     # Traditional wooden Omikuji fortune stand tucked left of stairs (x = -2.25)
     M.box(W, TIMBER_WEATH, (-2.25, PORCH_Y + 0.40, sz_b), (0.36, 0.74, 0.32), hit=True)
     M.box(CL, SAISEN_PANEL, (-2.25, PORCH_Y + 0.42, sz_b + 0.165), (0.26, 0.56, 0.016))
     M.box(W, TIMBER_DARK, (-2.25, PORCH_Y + 0.79, sz_b), (0.40, 0.05, 0.36))
 
-    # 7. Brass Suzu Bell, Braided Red-White Rope & Twisted Straw Shimenawa + 4 Zigzag Shide!
-    M.sphere(MT, GOLD_BRASS, (0.0, 3.24, -8.85), 0.18, 0.17, 0.18, seg=12, rings=8)
-    M.tube(MT, shade(GOLD_BRASS, 0.78), (0.0, 3.42, -8.85), (0.0, 3.74, -8.85), 0.025, sides=8)
-    for k in range(11):
-        yy = 3.04 - k * 0.14
-        M.sphere(CL, CRIMSON_SILK if k % 2 == 0 else SHIDE_WHITE, (0.0, yy, -8.85), 0.058, 0.085, 0.058, seg=8, rings=5)
-    for i in range(28):
-        t0, t1 = i / 28.0, (i + 1) / 28.0
-        a0, a1 = t0 * 2.0 - 1.0, t1 * 2.0 - 1.0
-        p0 = (a0 * 2.26, 3.26 + 0.38 * a0 * a0, -8.38)
-        p1 = (a1 * 2.26, 3.26 + 0.38 * a1 * a1, -8.38)
-        rad = 0.065 + 0.062 * sin(pi * (t0 + t1) * 0.5)
-        M.tube(CL, ROPE_STRAW, p0, p1, rad, sides=9)
-    for sx in (-1.38, -0.46, 0.46, 1.38):
-        a = sx / 2.26
-        sy = 3.24 + 0.38 * a * a
-        M.tube(CL, shade(ROPE_STRAW, 0.88), (sx - 0.12, sy - 0.04, -8.38), (sx - 0.12, sy - 0.26, -8.38), 0.032, sides=6, r2=0.055)
-        for seg in range(4):
-            ox = 0.068 * (1 if seg % 2 == 0 else -1)
-            M.box(CL, SHIDE_WHITE, (sx + ox, sy - 0.14 - seg * 0.155, -8.36), (0.145, 0.165, 0.018), yaw=0.22 * (1 if seg % 2 == 0 else -1))
+    shimenawa()
 
     # =========================================================================
     # 8. WALKABLE INNER SANCTUARY (E20 19:05 — Royal Purple Drape, Gold Altar!)
@@ -586,44 +873,7 @@ def build_haiden_and_inner_sanctuary():
         M.beam(W, CYPRESS_PALE, (kx + 0.18, SANCT_Y + 0.01, kz + oz), (kx - 0.18, SANCT_Y + 0.42, kz + oz), 0.032)
     M.box(CL, "e6dfc8", (kx, SANCT_Y + 0.43, kz), (0.38, 0.026, 0.36), hit=True)
 
-    # 9. S-Tier Light-Grey Glazed Kawara Irimoya Main Roof (E15 21:05!)
-    M.kawara_roof_stier(
-        R, W, 0.0, 4.38, z_center,
-        span_along_ridge=11.5, span_across=6.1, rise=2.50, ridge_axis="x",
-        tile_color=TILE_GREY, ridge_color=TILE_RIDGE, eave_wood=TIMBER_DARK,
-        pitch_overhang=0.86, gable_overhang=0.72, tile_pitch=0.22, rafter_pitch=0.38, hip=0.14,
-    )
-
-    # 10. Iconic Curved Front Karahafu Gable Canopy + Carved Phoenix/Cloud Pediment Relief (E15 21:05!)
-    n_k = 20
-    kz_back, kz_front = -10.45, -7.70
-    for i in range(n_k):
-        u0 = -1.0 + 2.0 * i / n_k
-        u1 = -1.0 + 2.0 * (i + 1) / n_k
-        x0, x1 = u0 * 3.18, u1 * 3.18
-
-        def kh(u):
-            au = abs(u)
-            return 3.94 + 1.36 * (cos(au * pi * 0.5) ** 1.45) + 0.12 * max(0.0, au - 0.72) ** 2
-
-        y_k0, y_k1 = kh(u0), kh(u1)
-        M.face(R, M.tint(TILE_GREY, 0.04), [(x0, y_k0, kz_front), (x1, y_k1, kz_front), (x1, y_k1 + 0.22, kz_back), (x0, y_k0 + 0.22, kz_back)])
-        M.face(W, shade(TIMBER_DARK, 0.78), [(x0, y_k0 + 0.13, kz_back), (x1, y_k1 + 0.13, kz_back), (x1, y_k1 - 0.09, kz_front), (x0, y_k0 - 0.09, kz_front)])
-        M.beam(W, TIMBER_DARK, (x0, y_k0 - 0.08, kz_front), (x1, y_k1 - 0.08, kz_front), 0.16, 0.14)
-        M.beam(R, TILE_RIDGE, (x0, y_k0 + 0.06, kz_front + 0.02), (x1, y_k1 + 0.06, kz_front + 0.02), 0.11, 0.16)
-        M.tube(R, M.tint(TILE_GREY, 0.05), (x0, y_k0 + 0.03, kz_front), (x0, y_k0 + 0.25, kz_back), 0.030, sides=6)
-        if abs(u0) < 0.85 and abs(u1) < 0.85:
-            M.face(W, shade(TIMBER_DARK, 0.82), [(x0, 3.94, kz_front - 0.28), (x1, 3.94, kz_front - 0.28), (x1, y_k1 - 0.08, kz_front - 0.28), (x0, y_k0 - 0.08, kz_front - 0.28)])
-
-    # Carved phoenix & cloud relief inside karahafu pediment
-    M.box(W, TIMBER_WEATH, (0.0, 4.56, kz_front - 0.18), (0.48, 0.56, 0.16))
-    for s in (-1, 1):
-        M.beam(W, TIMBER_WEATH, (s * 0.16, 4.62, kz_front - 0.16), (s * 1.12, 4.92, kz_front - 0.16), 0.18, 0.12)
-        M.beam(W, shade(TIMBER_WEATH, 0.90), (s * 0.22, 4.40, kz_front - 0.18), (s * 0.82, 4.48, kz_front - 0.18), 0.14, 0.10)
-        M.sphere(W, TIMBER_WEATH, (s * 0.52, 4.28, kz_front - 0.18), 0.18, 0.14, 0.08, seg=8, rings=5)
-    M.box(R, TILE_RIDGE, (0.0, 5.48, kz_front + 0.04), (0.44, 0.36, 0.16))
-    M.box(R, shade(TILE_RIDGE, 1.06), (0.0, 5.72, kz_front + 0.04), (0.24, 0.20, 0.12))
-
+    shaped_roofs()
 
 def main():
     sprays = []
@@ -632,8 +882,10 @@ def main():
     build_haiden_and_inner_sanctuary()
     out = BASE / "assets/village/CapeShrineHall.glb"
     M.export(out)
-    (BASE / "assets/village/cape_shrine_sprays.json").write_text(json.dumps(sprays))
-    print(f"Saved {len(sprays)} sacred shrine cedar sprays to assets/village/cape_shrine_sprays.json")
+    foliage = BASE / "assets/village/cape_shrine_sprays.json"
+    if foliage.is_file():
+        assert json.loads(foliage.read_text()) == sprays, "Preserve installed foliage data; reconcile changed bounds manually"
+    print(f"Reused {len(sprays)} original foliage markers without rewriting the source.")
 
 
 if __name__ == "__main__":

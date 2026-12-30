@@ -46,3 +46,5 @@ static func apply_to(building: Node3D) -> void:
 	for pattern in ["SchoolPoolNoLanding*", "LadderRail*", "OutlookSill*"]:
 		for node in building.find_children(pattern, "StaticBody3D", true, false):
 			node.set_meta(&"no_landing", true)
+	preload("res://scripts/pool_restroom_trim.gd").dress(building)
+	preload("res://scripts/school_yard_trim.gd").dress(building)

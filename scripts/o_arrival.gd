@@ -30,5 +30,8 @@ static func dress(node:Node3D)->void:
 			part.add_to_group("NorthPaint")
 		else:
 			continue
+		# The original shore pass registers these before the shader swap.
+		if key in ["OReturnHill","OTrack"] and part.is_in_group("NorthPaint"):
+			part.remove_from_group("NorthPaint")
 		part.material_override=mat
-		part.lod_bias=128.0
+		part.lod_bias=3.0 if key=="OReturnHill" else 128.0

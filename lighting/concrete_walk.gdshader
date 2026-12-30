@@ -14,6 +14,7 @@ float grain(vec2 p){
     a=a*a*(3.-2.*a);
     return mix(mix(hash(i),hash(i+vec2(1.,0.)),a.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),a.x),a.y);
 }
+#include "res://lighting/keeper_corner.gdshaderinc"
 void vertex(){land=VERTEX.xz;tint=COLOR.rgb;}
 void fragment(){
     float detail=1.-smoothstep(7.,34.,length(VERTEX));
@@ -60,6 +61,11 @@ void fragment(){
             float breach=smoothstep(.33,.99,travel+.27*rip-.14*chip);
             ALBEDO=mix(mix(ALBEDO,grit,grind),edge,breach);
         }
+    }
+    if(keeper_corner && land.y > 301.16 && land.x < -45.) {
+        vec4 landing=keeper_approach(land,ALBEDO,detail);
+        if(landing.a<.5)discard;
+        ALBEDO=landing.rgb;
     }
     ROUGHNESS=.96;
 }
